@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Use TanStack file routes with shared HBTP navigation/footer in the root shell; this keeps content pages addressable and consistent.
+- Keep site content and Lovable Assets image pointers in `src/lib/site-data.ts` and `src/assets`; this keeps source media centralized and avoids hotlinking.
+- Contact form prepares an email in the visitor's mail application rather than implying an unconnected submission service; no backend is connected.
