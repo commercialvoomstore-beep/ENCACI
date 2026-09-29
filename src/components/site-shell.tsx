@@ -21,7 +21,7 @@ export function SiteHeader() {
       <nav aria-label="Navigation principale" className="hidden items-center gap-5 xl:gap-8 lg:flex">
         {links.map(link => <Link key={link.to} to={link.to} activeProps={{ className: 'text-primary' }} activeOptions={{ exact: true }} className="text-[11px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-primary xl:text-xs">{link.label}</Link>)}
       </nav>
-      <a href="tel:+2250100959595" className="hidden items-center gap-2 text-sm font-bold text-primary xl:inline-flex"><Phone className="size-4" />01 00 95 95 95</a>
+      <a href="tel:+2250100959595" className="hidden items-center gap-2 whitespace-nowrap text-sm font-bold text-primary xl:inline-flex"><Phone className="size-4" />01 00 95 95 95</a>
       <Button asChild className="hidden h-10 rounded-none bg-primary px-5 font-bold uppercase tracking-wide text-primary-foreground hover:bg-primary/90 lg:inline-flex"><Link to="/contacts">Parlons de votre projet <ArrowUpRight /></Link></Button>
       <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(v => !v)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open}>{open ? <X /> : <Menu />}</Button>
     </div>
