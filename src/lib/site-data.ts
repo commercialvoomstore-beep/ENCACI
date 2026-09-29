@@ -2,7 +2,6 @@ import hero from '@/assets/hero.jpg.asset.json';
 import logo from '@/assets/logo-main.png.asset.json';
 import conception from '@/assets/conception.jpg.asset.json';
 import batiment from '@/assets/batiment.jpg.asset.json';
-import vrd from '@/assets/vrd.jpg.asset.json';
 import soustraitance from '@/assets/soustraitance.jpg.asset.json';
 import bouna from '@/assets/bouna.jpg.asset.json';
 import akwaba from '@/assets/akwaba.jpg.asset.json';
@@ -15,10 +14,63 @@ import about from '@/assets/about.jpg.asset.json';
 
 export const images = { hero: hero.url, logo: logo.url, map: map.url, about: about.url };
 export const services = [
-  { title: 'Conception', image: conception.url, intro: 'Des projets imaginés pour durer.', description: 'Conception et construction d’immeubles et de villas pour les particuliers et promoteurs immobiliers. De l’idée à la livraison, nous donnons vie à vos projets clé en main.', number: '01' },
-  { title: 'Bâtiment', image: batiment.url, intro: 'La maîtrise de chaque détail.', description: 'Travaux de gros œuvre et de second œuvre : coffrage, ferraillage, bétonnage, corps d’état techniques et architecturaux. Des bâtiments solides, fonctionnels et esthétiques.', number: '02' },
-  { title: 'VRD', image: vrd.url, intro: 'Construire aussi les espaces autour.', description: 'Voiries et réseaux divers : terrassement, bordures, pavés, dalots, perrés maçonnés et espaces verts. Des aménagements durables au service de la mobilité.', number: '03' },
-  { title: 'Sous-traitance', image: soustraitance.url, intro: 'Un partenaire de confiance sur chantier.', description: 'Travaux de sous-traitance sur les grands projets de bâtiment et de travaux publics. Notre savoir-faire s’adapte à vos délais et à vos exigences.', number: '04' },
+  {
+    title: 'Études et préparation', number: '01', id: 'etudes-et-preparation', image: conception.url,
+    intro: 'Des plans solides avant le premier coup de pelle.',
+    description: 'La conception architecturale, l’étude de structure et les démarches administratives posent les bases de votre projet.',
+    items: [
+      { title: 'Conception architecturale', detail: 'Dessin des plans 2D/3D et distribution des pièces par un architecte.' },
+      { title: 'Étude de structure (béton armé)', detail: 'Calcul du ferraillage et de l’épaisseur du béton par un ingénieur en bâtiment.' },
+      { title: 'Obtention du permis de construire', detail: 'Démarches administratives auprès des autorités urbaines.' },
+    ],
+  },
+  {
+    title: 'Le gros œuvre', number: '02', id: 'gros-oeuvre', image: batiment.url,
+    intro: 'La structure forte de votre bâtiment.',
+    description: 'Cette phase bâtit le squelette de la maison pour la mettre hors d’eau et hors d’air.',
+    items: [
+      { title: 'Aménagement du terrain (terrassement)', detail: 'Nettoyage, dessouchage des arbres, nivellement du sol et fouilles (creusement des tranchées).' },
+      { title: 'Fondations', detail: 'Coulage du béton de propreté, pose du ferraillage et coulage des fondations (semelles).' },
+      { title: 'Soubassement et dallage', detail: 'Élévation des premiers parpaings, remblaiement, pose du film polyane (anti-humidité) et coulage de la dalle de sol.' },
+      { title: 'Élévation des murs (maçonnerie)', detail: 'Montage des murs extérieurs, des poteaux, des poutres et coulage de la dalle supérieure (si maison à étage).' },
+      { title: 'Charpente et couverture', detail: 'Pose de la structure du toit (bois ou métal) et installation de la couverture (tôles, tuiles ou étanchéité de dalle).' },
+      { title: 'Menuiserie extérieure', detail: 'Installation des portes extérieures, des fenêtres et des baies vitrées (aluminium, PVC ou bois).' },
+    ],
+  },
+  {
+    title: 'Le second œuvre', number: '03', id: 'second-oeuvre', image: soustraitance.url,
+    intro: 'Les réseaux et les cloisons qui apportent le confort.',
+    description: 'Cette phase apporte le confort technique à l’intérieur de la structure.',
+    items: [
+      { title: 'Distribution intérieure (cloisonnement)', detail: 'Séparation des pièces avec des briques ou des plaques de plâtre (Placo).' },
+      { title: 'Plomberie', detail: 'Pose des tuyaux d’arrivée d’eau, des systèmes d’évacuation des eaux usées et des colonnes de douche.' },
+      { title: 'Électricité', detail: 'Saignées dans les murs, passage des gaines, tirage des câbles et pose du tableau électrique de distribution.' },
+      { title: 'Climatisation et ventilation (CVC)', detail: 'Pose des lignes de cuivre et des évacuations pour les futurs climatiseurs.' },
+    ],
+  },
+  {
+    title: 'Les finitions', number: '04', id: 'finitions', image: about.url,
+    intro: 'L’habillage du bâtiment, jusque dans les détails.',
+    description: 'C’est l’étape où la maison devient propre et lisse.',
+    items: [
+      { title: 'Crépissage et enduits', detail: 'Application du mortier de ciment ou de plâtre sur les murs pour masquer les briques.' },
+      { title: 'Revêtements des sols et murs', detail: 'Pose du carrelage, du marbre, du parquet et de la faïence dans la cuisine et les douches.' },
+      { title: 'Peinture', detail: 'Application des couches d’impression (sous-couche) puis de la peinture décorative (intérieure et extérieure).' },
+      { title: 'Appareillage final', detail: 'Installation des prises, interrupteurs, spots, WC, lavabos, baignoires et robinets.' },
+      { title: 'Menuiserie intérieure', detail: 'Pose des portes de chambres, des placards et des garde-corps d’escaliers.' },
+    ],
+  },
+  {
+    title: 'Aménagement et décoration', number: '05', id: 'amenagement-et-decoration', image: conception.url,
+    intro: 'Le clé en main, fonctionnel et esthétique.',
+    description: 'Une fois la maison construite, les spécialistes de l’aménagement interviennent pour la rendre fonctionnelle et esthétique.',
+    items: [
+      { title: 'Agencement de cuisine et dressing', detail: 'Conception sur mesure, fabrication et pose des meubles de cuisine, plan de travail (granit/quartz) et placards de rangement.' },
+      { title: 'Aménagement intérieur (décoration)', detail: 'Pose de faux-plafonds lumineux (staff/Placo), habillage mural (papier peint, tasseaux de bois, staff 3D) par un architecte d’intérieur.' },
+      { title: 'Aménagement extérieur (paysagisme)', detail: 'Aménagement de la cour, pose de pavés, création d’un jardin (gazon, plantes), installation de la barrière, du portail (manuel ou automatique) et de l’éclairage extérieur.' },
+      { title: 'Ameublement et décoration finale', detail: 'Installation des rideaux, meubles (canapés, lits, tables) et luminaires décoratifs (lustres).' },
+    ],
+  },
 ];
 export const projects = [
   { title: 'Camps sécurisés de Bouna', detail: 'Construction de camps sécurisés, centres de transfèrement et magasins à Bouna', client: 'Ministère de la Défense', image: bouna.url, category: 'Équipement public' },
