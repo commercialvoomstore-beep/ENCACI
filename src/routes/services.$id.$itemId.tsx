@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
-import { services } from '@/lib/site-data';
+import { serviceInsights, services } from '@/lib/site-data';
 
 export const Route = createFileRoute('/services/$id/$itemId')({
   loader: ({ params }) => {
@@ -56,7 +56,8 @@ function SubServicePage() {
       <div>
         <p className="eyebrow">Expertise ECACI</p>
         <h2 className="section-title mt-4">Une exécution précise et maîtrisée.</h2>
-        <p className="mt-6 text-lg leading-8 text-muted-foreground">Nos équipes organisent cette prestation avec une méthode rigoureuse, des contrôles réguliers et une coordination attentive avec les autres corps d’état. Chaque intervention est adaptée aux caractéristiques de votre projet, aux contraintes du site et aux normes applicables.</p>
+         <p className="mt-6 text-lg leading-8 text-muted-foreground">{serviceInsights[item.id]}</p>
+         <p className="mt-5 leading-8 text-muted-foreground">Pour définir l’intervention, nous échangeons sur vos attentes, les caractéristiques du site et l’avancement de votre projet. Cette prestation s’inscrit dans l’étape « {service.title} » et peut être envisagée avec les autres travaux nécessaires à votre ouvrage.</p>
         <h3 className="mt-12 font-display text-2xl font-bold">Notre intervention comprend</h3>
         <div className="mt-6 grid gap-px bg-border sm:grid-cols-3">
           {item.scope.map((entry, index) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-primary/40">0{index + 1}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}

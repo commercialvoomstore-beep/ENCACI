@@ -3,12 +3,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { ContactBand, PageIntro } from '@/components/site-shell';
 import { services } from '@/lib/site-data';
 export const Route = createFileRoute('/services/')({ head: () => ({ meta: [
-  { title: 'Nos services — ECACI' }, { name: 'description', content: 'De la conception architecturale à l’aménagement clé en main : découvrez les cinq étapes de construction ECACI.' },
+  { title: 'Nos services — ECACI' }, { name: 'description', content: 'Découvrez les 22 prestations de construction et d’aménagement d’ECACI en Côte d’Ivoire, réparties en cinq étapes.' },
   { property: 'og:title', content: 'Nos services — ECACI' }, { property: 'og:description', content: 'Études, gros œuvre, second œuvre, finitions, aménagement et décoration.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
 ] }), component: Services });
 function Services() {
   return <main>
-    <PageIntro eyebrow="Expertises / ECACI" title="Une offre intégrée, de l’étude à la livraison." description="ECACI prend en charge l’ensemble des corps d’état pour vous garantir cohérence technique, maîtrise des coûts et respect des délais." />
+    <PageIntro eyebrow="Expertises / ECACI" title="Construire et aménager, étape par étape." description="À Abidjan, ECACI propose des prestations de construction et d’aménagement en Côte d’Ivoire, des études préalables jusqu’à l’agencement des espaces. Explorez les cinq domaines pour identifier les travaux adaptés à votre projet." />
     <section className="section-pad"><div className="site-container grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {services.map(s => <Link key={s.id} to="/services/$id" params={{ id: s.id }} className="group block border border-border bg-background">
         <div className="aspect-[4/3] overflow-hidden"><img src={s.image} alt={s.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
