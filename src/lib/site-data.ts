@@ -74,6 +74,31 @@ export const services = [
     ],
   },
 ];
+
+export const serviceInsights: Record<string, string> = {
+  'conception-architecturale': 'La conception commence par l’analyse de vos besoins, de la configuration du terrain et des usages attendus. Les plans permettent de visualiser les circulations, les volumes et l’implantation du bâtiment avant de préciser les choix constructifs.',
+  'etude-structure-beton-arme': 'L’étude structurelle traduit le projet architectural en éléments porteurs dimensionnés. Elle prend en compte les charges et les caractéristiques de l’ouvrage pour préparer des plans de coffrage et de ferraillage destinés à l’exécution.',
+  'permis-de-construire': 'Le dossier de permis rassemble les documents graphiques et administratifs nécessaires à l’instruction du projet. Sa préparation s’appuie sur les caractéristiques du terrain et sur les règles applicables à l’emplacement du bâtiment.',
+  'terrassement': 'La préparation du terrain crée les conditions nécessaires à l’implantation de l’ouvrage. Le décapage, le nivellement et les fouilles sont organisés selon la topographie du site et les indications des plans.',
+  'fondations': 'Les fondations transmettent les charges du bâtiment au sol. Leur mise en œuvre suit les dimensions et dispositions prévues dans l’étude de structure, depuis l’implantation jusqu’au coulage du béton.',
+  'soubassement-et-dallage': 'Le soubassement fait la liaison entre les fondations et les niveaux habitables. Le remblaiement, le compactage, la protection contre l’humidité et le dallage préparent une base stable pour la suite du chantier.',
+  'elevation-des-murs': 'L’élévation définit la structure et les volumes du bâtiment. Les murs, poteaux, poutres et chaînages sont réalisés en suivant les plans, avec un contrôle des alignements et des niveaux à chaque étape.',
+  'charpente-et-couverture': 'La charpente et la couverture protègent le bâtiment des intempéries. Le choix du système de toiture, des matériaux et des évacuations d’eau s’adapte à la conception de l’ouvrage.',
+  'menuiserie-exterieure': 'Les ouvertures participent à la lumière, à la ventilation et à la protection des pièces. Leur fabrication et leur pose tiennent compte des dimensions relevées sur place, des modes d’ouverture et des raccords avec la façade.',
+  'cloisonnement': 'Le cloisonnement organise les pièces selon les usages prévus. Le tracé et le type de cloison sont choisis en fonction du plan intérieur, des réseaux à intégrer et des besoins de séparation des espaces.',
+  'plomberie': 'La plomberie relie les points d’eau aux réseaux d’alimentation et d’évacuation. Le passage des canalisations est coordonné avec l’agencement des pièces et vérifié avant la fermeture des ouvrages.',
+  'electricite': 'L’installation électrique est préparée à partir des besoins de chaque espace : éclairage, prises et équipements. L’implantation des circuits et du tableau est coordonnée avec les autres interventions du second œuvre.',
+  'climatisation-et-ventilation': 'Le confort thermique dépend des volumes, des usages et de la circulation de l’air. Les emplacements des équipements et le parcours des liaisons sont anticipés pour faciliter la pose et l’entretien.',
+  'crepissage-et-enduits': 'Les enduits régularisent et protègent les supports avant les finitions. La préparation des surfaces et l’application sont adaptées aux murs intérieurs ou extérieurs et au revêtement prévu ensuite.',
+  'revetements-sols-et-murs': 'Les revêtements sont sélectionnés selon l’usage des pièces, les contraintes d’entretien et le rendu souhaité. La préparation des supports, le calepinage et les joints influencent la qualité du résultat final.',
+  'peinture': 'La peinture donne leur finition aux surfaces intérieures et extérieures. Un support correctement préparé, une sélection cohérente des teintes et une application régulière contribuent à l’harmonie des espaces.',
+  'appareillage-final': 'L’appareillage final rend les installations utilisables au quotidien. La pose des prises, interrupteurs, luminaires et équipements sanitaires intervient après les principaux travaux de finition, avec des essais de fonctionnement.',
+  'menuiserie-interieure': 'Les portes, placards et garde-corps complètent l’agencement intérieur. Leurs dimensions, leur implantation et leurs finitions sont définies en lien avec les circulations et les matériaux du projet.',
+  'cuisine-et-dressing': 'Une cuisine ou un dressing sur mesure commence par l’analyse des habitudes et des rangements nécessaires. Les mesures, le choix des matériaux et l’implantation des équipements guident la fabrication et la pose.',
+  'amenagement-interieur': 'L’aménagement intérieur associe volumes, éclairage, matières et rangements pour répondre aux usages des occupants. Faux-plafonds et habillages sont pensés avec les contraintes techniques du bâtiment.',
+  'amenagement-exterieur': 'Les abords prolongent les espaces de vie et organisent l’accès au bâtiment. Circulations, pavage, végétation, clôtures et éclairage sont étudiés selon la configuration de la parcelle.',
+  'ameublement-et-decoration-finale': 'Le mobilier et les éléments décoratifs achèvent l’identité des lieux. Leur choix tient compte des proportions des pièces, des usages, des matériaux déjà installés et de l’ambiance recherchée.',
+};
 export const projects = [
   { title: 'Camps sécurisés de Bouna', detail: 'Construction de camps sécurisés, centres de transfèrement et magasins à Bouna', client: 'Ministère de la Défense', image: bouna.url, category: 'Équipement public' },
   { title: 'Tour Akwaba', detail: 'Maçonnerie, escaliers préfabriqués, cloisonnement et faux plafonds d’une tour R+16 à Marcory', client: 'PN CI', image: akwaba.url, category: 'Bâtiment' },
