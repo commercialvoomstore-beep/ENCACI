@@ -82,7 +82,6 @@ export const projects = [
   { title: 'Immeuble Cube', detail: 'Construction tous corps d’état d’un immeuble R+5 à Cocody', client: 'Particulier', image: cube.url, category: 'Résidentiel' },
 ];
 export const offices = [
-  { country: 'Côte d’Ivoire', city: 'Abidjan', address: 'Angré 9ème tranche, Immeuble Cube, rond-point CNPS', phones: [{ label: '01 00 95 95 95', href: '+2250100959595' }] },
-  { country: 'Sénégal', city: 'Dakar', address: 'Résidence PLANTA Point E, Rue PE 36X Rue 1', phones: [{ label: '01 00 95 95 95', href: '+2250100959595' }] },
+  { country: 'Côte d’Ivoire', city: 'Abidjan', address: 'Angré Star 14, Abidjan', phones: [{ label: '01 00 95 95 95', href: '+2250100959595' }] },
 ];
 
