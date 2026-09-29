@@ -202,5 +202,5 @@ body { font-family: var(--font-sans); }
 .section-pad { padding-block: clamp(4.5rem, 8vw, 7rem); }
 .eyebrow { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; color: var(--primary); }
 .section-title { max-width: 760px; font-family: var(--font-display); font-size: clamp(2.25rem, 4vw, 3.5rem); font-weight: 700; line-height: 1.15; }
-.bg-hero-shade { background: linear-gradient(90deg, oklch(0.16 0.038 245 / 84%) 0%, oklch(0.20 0.045 245 / 63%) 42%, oklch(0.19 0.038 245 / 18%) 100%); }
+.bg-hero-shade { background: linear-gradient(90deg, oklch(0.12 0 0 / 68%) 0%, oklch(0.12 0 0 / 38%) 39%, oklch(0.12 0 0 / 3%) 75%); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
