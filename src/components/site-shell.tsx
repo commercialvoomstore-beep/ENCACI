@@ -13,14 +13,14 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  return <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
-    <div className="site-container flex h-20 items-center justify-between gap-5 lg:h-24">
-      <Link to="/" aria-label="ECACI — Accueil" className="shrink-0"><img src={images.logo} alt="ECACI" className="h-13 w-auto max-w-32 object-contain lg:h-16 lg:max-w-40" /></Link>
-      <nav aria-label="Navigation principale" className="hidden items-center gap-5 xl:gap-8 lg:flex">
-        {links.map(link => <Link key={link.to} to={link.to} activeProps={{ className: 'text-primary' }} activeOptions={{ exact: true }} className="text-[11px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-primary xl:text-xs">{link.label}</Link>)}
+  return <header className="sticky top-0 z-50 border-b border-border bg-background">
+    <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-9 items-center justify-between gap-4 py-1 text-xs font-semibold"><span>ECACI · Construction & aménagement à Abidjan</span><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 hover:underline"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
+    <div className="site-container flex h-20 items-center justify-between gap-5">
+      <Link to="/" aria-label="ECACI — Accueil" className="shrink-0"><img src={images.logo} alt="ECACI" className="h-14 w-auto max-w-36 object-contain" /></Link>
+      <nav aria-label="Navigation principale" className="hidden items-center gap-7 lg:flex">
+        {links.map(link => <Link key={link.to} to={link.to} activeProps={{ className: 'text-construction' }} activeOptions={{ exact: true }} className="text-sm font-semibold text-foreground transition-colors hover:text-construction">{link.label}</Link>)}
       </nav>
-      <a href="tel:+2250100959595" className="hidden items-center gap-2 whitespace-nowrap text-sm font-bold text-primary xl:inline-flex"><Phone className="size-4" />01 00 95 95 95</a>
-      <Button asChild className="hidden h-10 rounded-none bg-primary px-5 font-bold uppercase tracking-wide text-primary-foreground hover:bg-primary/90 lg:inline-flex"><Link to="/contacts">Parlons de votre projet <ArrowUpRight /></Link></Button>
+      <Button asChild className="hidden h-10 rounded-none bg-primary px-5 text-xs font-bold uppercase text-primary-foreground hover:bg-primary/90 lg:inline-flex"><Link to="/contacts">Demander un devis <ArrowUpRight /></Link></Button>
       <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(v => !v)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open}>{open ? <X /> : <Menu />}</Button>
     </div>
     {open && <nav aria-label="Navigation mobile" className="border-t border-border bg-background px-6 py-3 lg:hidden">{links.map(link => <Link key={link.to} to={link.to} onClick={() => setOpen(false)} className="block border-b border-border py-3 text-sm font-semibold uppercase">{link.label}</Link>)}</nav>}
@@ -37,7 +37,7 @@ export function SiteFooter() {
 }
 
 export function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
-  return <section className="bg-secondary py-16 md:py-24"><div className="site-container"><p className="eyebrow">{eyebrow}</p><h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{title}</h1>{description && <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">{description}</p>}</div></section>;
+  return <section className="border-b-4 border-primary bg-secondary py-16 md:py-24"><div className="site-container"><p className="eyebrow">{eyebrow}</p><h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{title}</h1>{description && <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground md:text-lg">{description}</p>}</div></section>;
 }
 
 export function ContactBand() {
