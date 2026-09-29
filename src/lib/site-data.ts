@@ -1,4 +1,3 @@
-import hero from '@/assets/hero-ecaci.jpg';
 import templateHero from '@/assets/ecaci-template-hero.jpg';
 import logoPng from '@/assets/ecaci-logo.png';
 const logo = { url: logoPng };

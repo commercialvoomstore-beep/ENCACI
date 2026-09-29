@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowRight, ArrowUpRight, Building2, DraftingCompass, Hammer, LayoutGrid, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Building2, DraftingCompass, LayoutGrid } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { images, services } from '@/lib/site-data';
