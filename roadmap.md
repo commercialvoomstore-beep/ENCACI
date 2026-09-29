@@ -2,3 +2,5 @@
 - [x] Relier les sous-services depuis chaque service principal
 - [x] Créer les pages dédiées et leur navigation
 - [x] Vérifier les parcours sur ordinateur et mobile
+- [ ] Préciser le positionnement construction et aménagement d’ECACI en Côte d’Ivoire sur les pages principales
+- [ ] Développer les descriptions des cinq services et des 22 prestations, puis vérifier les parcours

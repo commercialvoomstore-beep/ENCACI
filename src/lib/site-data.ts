@@ -19,7 +19,7 @@ export const services = [
   {
     title: 'Études et préparation', number: '01', id: 'etudes-et-preparation', image: conception.url,
     intro: 'Sécuriser votre projet dès sa conception.',
-    description: 'Nous réalisons les études techniques et réglementaires indispensables pour engager les travaux dans des conditions optimales de sécurité, de coût et de conformité.',
+    description: 'Avant le démarrage du chantier, nous transformons votre besoin en un projet défini et réalisable. Plans architecturaux, étude de structure et préparation du dossier de permis de construire permettent d’anticiper les contraintes du terrain, de préciser les choix techniques et de préparer chaque étape des travaux.',
     items: [
       { id: 'conception-architecturale', title: 'Conception architecturale', detail: 'Élaboration des plans 2D et 3D et optimisation des espaces par nos architectes.', image: conception.url, scope: ['Analyse du programme et des contraintes du site', 'Plans d’esquisse, d’avant-projet et d’exécution', 'Modélisation 3D et optimisation fonctionnelle des espaces'] },
       { id: 'etude-structure-beton-arme', title: 'Étude de structure (béton armé)', detail: 'Dimensionnement des ouvrages en béton armé par nos ingénieurs structure.', image: b5.url, scope: ['Descente de charges et notes de calcul', 'Dimensionnement des fondations et éléments porteurs', 'Plans de coffrage et de ferraillage exploitables sur chantier'] },
@@ -29,7 +29,7 @@ export const services = [
   {
     title: 'Le gros œuvre', number: '02', id: 'gros-oeuvre', image: batiment.url,
     intro: 'Une structure solide et durable.',
-    description: 'Nous réalisons l’ossature de l’ouvrage jusqu’à sa mise hors d’eau et hors d’air, dans le strict respect des règles de l’art.',
+    description: 'Du terrassement à la couverture, le gros œuvre donne sa forme et sa stabilité au bâtiment. Nous coordonnons les fondations, le soubassement, le dallage, l’élévation des murs, la charpente et les menuiseries extérieures en tenant compte des plans d’exécution et des caractéristiques du site.',
     items: [
       { id: 'terrassement', title: 'Aménagement du terrain (terrassement)', detail: 'Débroussaillage, dessouchage, nivellement et exécution des fouilles.', image: vrd.url, scope: ['Préparation et nettoyage de l’emprise', 'Décapage, déblai, remblai et nivellement', 'Ouverture des fouilles selon les plans d’exécution'] },
       { id: 'fondations', title: 'Fondations', detail: 'Béton de propreté, mise en place des armatures et coulage des semelles.', image: bouna.url, scope: ['Implantation précise des axes de l’ouvrage', 'Ferraillage et coffrage suivant l’étude structure', 'Coulage et contrôle du béton des fondations'] },
@@ -42,7 +42,7 @@ export const services = [
   {
     title: 'Le second œuvre', number: '03', id: 'second-oeuvre', image: soustraitance.url,
     intro: 'Des installations techniques fiables.',
-    description: 'Nous mettons en œuvre les réseaux et aménagements intérieurs qui assurent le confort et la sécurité des occupants.',
+    description: 'Le second œuvre rend les espaces fonctionnels et adaptés à leurs futurs usages. Nous intervenons sur la distribution intérieure, la plomberie, l’électricité ainsi que la climatisation et la ventilation, avec une attention particulière aux interfaces entre les différents réseaux et aux finitions à venir.',
     items: [
       { id: 'cloisonnement', title: 'Distribution intérieure (cloisonnement)', detail: 'Cloisons en maçonnerie ou en plaques de plâtre.', image: soustraitance.url, scope: ['Traçage des distributions selon les plans', 'Montage de cloisons maçonnées ou légères', 'Traitement acoustique et préparation des supports'] },
       { id: 'plomberie', title: 'Plomberie', detail: 'Réseaux d’alimentation en eau, d’évacuation des eaux usées et équipements sanitaires.', image: vrd.url, scope: ['Distribution d’eau froide et d’eau chaude', 'Réseaux d’évacuation et traitement des pentes', 'Essais d’étanchéité avant pose des équipements'] },
@@ -53,7 +53,7 @@ export const services = [
   {
     title: 'Les finitions', number: '04', id: 'finitions', image: about.url,
     intro: 'Une exécution soignée, jusqu’au moindre détail.',
-    description: 'Nous assurons des finitions de qualité qui valorisent durablement votre bien.',
+    description: 'Les finitions donnent au bâtiment son aspect final et contribuent au confort quotidien. Enduits, revêtements, peinture, appareillage et menuiseries intérieures sont pensés ensemble pour assurer la cohérence des matériaux, la qualité des raccords et la bonne utilisation des espaces.',
     items: [
       { id: 'crepissage-et-enduits', title: 'Crépissage et enduits', detail: 'Enduits intérieurs et extérieurs au mortier de ciment ou au plâtre.', image: about.url, scope: ['Préparation et nettoyage des supports', 'Application régulière des enduits intérieurs et extérieurs', 'Dressage des surfaces avant revêtement ou peinture'] },
       { id: 'revetements-sols-et-murs', title: 'Revêtements des sols et murs', detail: 'Pose de carrelage, marbre, parquet et faïence.', image: mina.url, scope: ['Calepinage et préparation des supports', 'Pose précise des revêtements sélectionnés', 'Traitement des joints, plinthes et points singuliers'] },
@@ -65,7 +65,7 @@ export const services = [
   {
     title: 'Aménagement et décoration', number: '05', id: 'amenagement-et-decoration', image: conception.url,
     intro: 'Un ouvrage livré clés en main.',
-    description: 'Nos architectes d’intérieur et paysagistes conçoivent des espaces fonctionnels et élégants, prêts à vivre.',
+    description: 'L’aménagement prolonge la construction jusque dans les usages du quotidien. Nous étudions l’agencement des cuisines et dressings, l’organisation et la décoration des espaces intérieurs, les abords extérieurs et le mobilier afin de créer un ensemble cohérent avec votre projet.',
     items: [
       { id: 'cuisine-et-dressing', title: 'Agencement de cuisine et dressing', detail: 'Conception, fabrication et installation sur mesure de cuisines, plans de travail et rangements.', image: mina.url, scope: ['Étude des usages et relevé précis des dimensions', 'Conception des rangements et choix des matériaux', 'Fabrication, pose et réglage des équipements'] },
       { id: 'amenagement-interieur', title: 'Aménagement intérieur (décoration)', detail: 'Faux-plafonds, habillages muraux et décoration conçus par nos architectes d’intérieur.', image: conception.url, scope: ['Définition d’une identité esthétique cohérente', 'Conception des faux-plafonds et habillages', 'Coordination des matières, couleurs et éclairages'] },
