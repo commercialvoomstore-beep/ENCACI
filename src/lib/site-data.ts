@@ -1,5 +1,6 @@
 import hero from '@/assets/hero.jpg.asset.json';
-import logo from '@/assets/logo-main.png.asset.json';
+import logoPng from '@/assets/ecaci-logo.png';
+const logo = { url: logoPng };
 import conception from '@/assets/conception.jpg.asset.json';
 import batiment from '@/assets/batiment.jpg.asset.json';
 import soustraitance from '@/assets/soustraitance.jpg.asset.json';
