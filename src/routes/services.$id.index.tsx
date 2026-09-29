@@ -63,7 +63,7 @@ function ServicePage() {
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
         <h2 className="font-display text-2xl font-bold">Pourquoi choisir ECACI ?</h2>
         <ul className="mt-6 space-y-4 text-sm text-inverse-muted">
-          {['Interlocuteur unique du début à la fin', 'Équipes qualifiées et encadrées', 'Devis détaillé et transparent', 'Respect des délais et des normes'].map(t => <li key={t} className="flex gap-3"><Check className="size-5 shrink-0 text-highlight" />{t}</li>)}
+          {['Étude du besoin et des contraintes du site', 'Articulation des différents travaux', 'Choix techniques adaptés au projet', 'Échange sur le périmètre de l’intervention'].map(t => <li key={t} className="flex gap-3"><Check className="size-5 shrink-0 text-highlight" />{t}</li>)}
         </ul>
         <Button asChild className="mt-8 h-12 w-full rounded-none bg-primary font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/contacts">Demander un devis <ArrowUpRight /></Link></Button>
         <a href="tel:+2250100959595" className="mt-4 flex items-center justify-center gap-2 text-sm font-bold text-inverse hover:underline"><Phone className="size-4" />01 00 95 95 95</a>
