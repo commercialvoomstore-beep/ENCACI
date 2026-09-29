@@ -21,6 +21,7 @@ export function SiteHeader() {
       <nav aria-label="Navigation principale" className="hidden items-center gap-5 xl:gap-8 lg:flex">
         {links.map(link => <Link key={link.to} to={link.to} activeProps={{ className: 'text-primary' }} activeOptions={{ exact: true }} className="text-[11px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-primary xl:text-xs">{link.label}</Link>)}
       </nav>
+      <a href="tel:+2250100959595" className="hidden items-center gap-2 text-sm font-bold text-primary xl:inline-flex"><Phone className="size-4" />01 00 95 95 95</a>
       <Button asChild className="hidden h-10 rounded-none bg-primary px-5 font-bold uppercase tracking-wide text-primary-foreground hover:bg-primary/90 lg:inline-flex"><Link to="/contacts">Parlons de votre projet <ArrowUpRight /></Link></Button>
       <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(v => !v)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open}>{open ? <X /> : <Menu />}</Button>
     </div>
@@ -42,7 +43,7 @@ export function PageIntro({ eyebrow, title, description }: { eyebrow: string; ti
 }
 
 export function ContactBand() {
-  return <section className="bg-primary py-16 text-primary-foreground"><div className="site-container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground/75">Construisons ensemble</p><h2 className="mt-3 font-display text-3xl font-bold md:text-5xl">Vous avez un projet immobilier ?</h2><p className="mt-3 text-primary-foreground/85">Vous recherchez un constructeur professionnel ? Parlons-en.</p></div><Button asChild className="h-12 shrink-0 rounded-none bg-background px-6 font-bold text-foreground hover:bg-background/90"><Link to="/contacts">Contactez-nous <ArrowUpRight /></Link></Button></div></section>;
+  return <section className="bg-primary py-16 text-primary-foreground"><div className="site-container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground/75">Construisons ensemble</p><h2 className="mt-3 font-display text-3xl font-bold md:text-5xl">Vous avez un projet immobilier ?</h2><p className="mt-3 text-primary-foreground/85">Appelez-nous au 01 00 95 95 95 ou écrivez-nous : parlons-en.</p></div><div className="flex flex-wrap gap-3"><Button asChild className="h-12 shrink-0 rounded-none bg-background px-6 font-bold text-foreground hover:bg-background/90"><Link to="/contacts">Contactez-nous <ArrowUpRight /></Link></Button><Button asChild variant="outline" className="h-12 shrink-0 rounded-none border-primary-foreground/60 bg-transparent px-6 font-bold text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="tel:+2250100959595"><Phone className="size-4" />01 00 95 95 95</a></Button></div></div></section>;
 }
 
 export function OfficeCard({ office }: { office: typeof offices[number] }) {
