@@ -42,7 +42,7 @@ function SubServicePage() {
 
   return <main>
     <section className="relative flex min-h-[470px] items-end overflow-hidden bg-ink text-inverse md:min-h-[590px]">
-      <img src={item.image} alt={`${item.title} réalisé par ECACI`} className="absolute inset-0 h-full w-full object-cover" />
+      <img src={item.image} alt={`Illustration de la prestation ${item.title}`} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <Link to="/services/$id" params={{ id: service.id }} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> {service.title}</Link>
@@ -67,7 +67,7 @@ function SubServicePage() {
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
         <h2 className="font-display text-2xl font-bold">Votre projet entre de bonnes mains</h2>
         <ul className="mt-6 space-y-4 text-sm text-inverse-muted">
-          {['Étude attentive de vos besoins', 'Équipe qualifiée et suivi de chantier', 'Matériaux adaptés et mise en œuvre soignée', 'Devis clair et engagement sur les délais'].map(entry => <li key={entry} className="flex gap-3"><Check className="size-5 shrink-0 text-highlight" />{entry}</li>)}
+          {['Échange sur vos besoins', 'Prise en compte des contraintes du site', 'Définition des travaux envisagés', 'Coordination avec les étapes du projet'].map(entry => <li key={entry} className="flex gap-3"><Check className="size-5 shrink-0 text-highlight" />{entry}</li>)}
         </ul>
         <Button asChild className="mt-8 h-12 w-full rounded-none bg-primary font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/contacts">Demander un devis <ArrowUpRight /></Link></Button>
         <a href="tel:+2250100959595" className="mt-4 flex items-center justify-center gap-2 text-sm font-bold text-inverse hover:underline"><Phone className="size-4" />01 00 95 95 95</a>
