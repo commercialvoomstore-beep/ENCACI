@@ -4,12 +4,12 @@ import { Button } from '@/components/ui/button';
 import { ContactBand, PageIntro } from '@/components/site-shell';
 import { services } from '@/lib/site-data';
 export const Route = createFileRoute('/services')({ head: () => ({ meta: [
-  { title: 'Nos services — HBTP' }, { name: 'description', content: 'De la conception architecturale à l’aménagement clé en main : découvrez les cinq étapes de construction HBTP.' },
-  { property: 'og:title', content: 'Nos services — HBTP' }, { property: 'og:description', content: 'Études, gros œuvre, second œuvre, finitions, aménagement et décoration.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
+  { title: 'Nos services — ECACI' }, { name: 'description', content: 'De la conception architecturale à l’aménagement clé en main : découvrez les cinq étapes de construction ECACI.' },
+  { property: 'og:title', content: 'Nos services — ECACI' }, { property: 'og:description', content: 'Études, gros œuvre, second œuvre, finitions, aménagement et décoration.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
 ] }), component: Services });
 function Services() {
   return <main>
-    <PageIntro eyebrow="Expertises / HBTP" title="Un savoir-faire complet pour vos projets." description="Des premières études à l’aménagement final, découvrez chaque étape de votre construction." />
+    <PageIntro eyebrow="Expertises / ECACI" title="Un savoir-faire complet pour vos projets." description="Des premières études à l’aménagement final, découvrez chaque étape de votre construction." />
     <section className="section-pad"><div className="site-container space-y-20 md:space-y-28">
       {services.map((s, i) => <article id={s.id} key={s.id} className="scroll-mt-24 border-t border-border pt-10 md:pt-14">
         <div className="grid items-start gap-9 lg:grid-cols-2 lg:gap-20">

@@ -17,7 +17,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
     <div className="site-container flex h-20 items-center justify-between gap-5 lg:h-24">
-      <Link to="/" aria-label="HBTP — Accueil" className="shrink-0"><img src={images.logo} alt="HBTP" className="h-13 w-auto max-w-32 object-contain lg:h-16 lg:max-w-40" /></Link>
+      <Link to="/" aria-label="ECACI — Accueil" className="shrink-0"><img src={images.logo} alt="ECACI" className="h-13 w-auto max-w-32 object-contain lg:h-16 lg:max-w-40" /></Link>
       <nav aria-label="Navigation principale" className="hidden items-center gap-5 xl:gap-8 lg:flex">
         {links.map(link => <Link key={link.to} to={link.to} activeProps={{ className: 'text-primary' }} activeOptions={{ exact: true }} className="text-[11px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-primary xl:text-xs">{link.label}</Link>)}
       </nav>
@@ -30,11 +30,11 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return <footer className="bg-ink text-inverse"><div className="site-container grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
-    <div className="lg:col-span-1"><Link to="/" className="inline-block bg-background p-2"><img src={images.logo} alt="HBTP" className="h-14 w-auto" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-inverse-muted">Nous bâtissons des ouvrages sur-mesure en Côte d’Ivoire et au Sénégal, avec exigence et engagement.</p></div>
+    <div className="lg:col-span-1"><Link to="/" className="inline-block bg-background p-2"><img src={images.logo} alt="ECACI" className="h-14 w-auto" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-inverse-muted">Nous bâtissons des ouvrages sur-mesure en Côte d’Ivoire et au Sénégal, avec exigence et engagement.</p></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Navigation</h3><div className="grid gap-3">{links.map(link => <Link key={link.to} to={link.to} className="text-sm text-inverse-muted hover:text-inverse">{link.label}</Link>)}</div></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Horaires</h3><p className="text-sm leading-8 text-inverse-muted">Lundi – Vendredi<br /><strong className="text-inverse">08H00 – 16H30</strong><br />Samedi<br /><strong className="text-inverse">09H00 – 13H00</strong></p></div>
-    <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Nous trouver</h3>{offices.map(o => <div key={o.country} className="mb-5 text-sm text-inverse-muted"><strong className="text-inverse">{o.country}</strong><p className="mt-1 leading-6">{o.city} · {o.address}</p>{o.phones[0] && <a className="hover:text-inverse" href={`tel:${o.phones[0].href}`}>{o.phones[0].label}</a>}</div>)}<a href="mailto:infos@h-btp.com" className="text-sm hover:underline">infos@h-btp.com</a></div>
-  </div><div className="border-t border-inverse/15"><div className="site-container flex flex-wrap justify-between gap-3 py-5 text-xs text-inverse-muted"><span>© 2026 HBTP. Tous droits réservés.</span><span>Abidjan · Dakar</span></div></div></footer>;
+    <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Nous trouver</h3>{offices.map(o => <div key={o.country} className="mb-5 text-sm text-inverse-muted"><strong className="text-inverse">{o.country}</strong><p className="mt-1 leading-6">{o.city} · {o.address}</p>{o.phones[0] && <a className="hover:text-inverse" href={`tel:${o.phones[0].href}`}>{o.phones[0].label}</a>}</div>)}<a href="mailto:contact@ecaci.com" className="text-sm hover:underline">contact@ecaci.com</a></div>
+  </div><div className="border-t border-inverse/15"><div className="site-container flex flex-wrap justify-between gap-3 py-5 text-xs text-inverse-muted"><span>© 2026 ECACI. Tous droits réservés.</span><span>Abidjan · Dakar</span></div></div></footer>;
 }
 
 export function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
@@ -46,5 +46,5 @@ export function ContactBand() {
 }
 
 export function OfficeCard({ office }: { office: typeof offices[number] }) {
-  return <div className="border-t-2 border-primary py-6"><p className="eyebrow">HBTP {office.country}</p><h3 className="mt-3 font-display text-3xl font-bold">{office.city}</h3><div className="mt-5 space-y-4 text-sm text-muted-foreground"><p className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-primary" />{office.address}</p>{office.phones.map(p => <a key={p.href} href={`tel:${p.href}`} className="flex items-center gap-3 hover:text-primary"><Phone className="size-5 text-primary" />{p.label}</a>)}<a href="mailto:infos@h-btp.com" className="flex items-center gap-3 hover:text-primary"><Mail className="size-5 text-primary" />infos@h-btp.com</a></div></div>;
+  return <div className="border-t-2 border-primary py-6"><p className="eyebrow">ECACI {office.country}</p><h3 className="mt-3 font-display text-3xl font-bold">{office.city}</h3><div className="mt-5 space-y-4 text-sm text-muted-foreground"><p className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-primary" />{office.address}</p>{office.phones.map(p => <a key={p.href} href={`tel:${p.href}`} className="flex items-center gap-3 hover:text-primary"><Phone className="size-5 text-primary" />{p.label}</a>)}<a href="mailto:contact@ecaci.com" className="flex items-center gap-3 hover:text-primary"><Mail className="size-5 text-primary" />contact@ecaci.com</a></div></div>;
 }
