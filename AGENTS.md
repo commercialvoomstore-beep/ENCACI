@@ -11,5 +11,5 @@
 
 - Use TanStack file routes with shared ECACI navigation/footer in the root shell; this keeps content pages addressable and consistent.
 - Model service and sub-service pages as nested dynamic routes backed by centralized site data; this keeps all 22 offerings linkable and maintainable.
-- Keep site content and Lovable Assets image pointers in `src/lib/site-data.ts` and `src/assets`; this keeps source media centralized and avoids hotlinking.
+- Keep site content and locally imported ECACI visuals in `src/lib/site-data.ts` and `src/assets`; this keeps source media centralized and avoids broken external assets.
 - Contact form prepares an email in the visitor's mail application rather than implying an unconnected submission service; no backend is connected.

@@ -60,7 +60,7 @@ function SubServicePage() {
          <p className="mt-5 leading-8 text-muted-foreground">Pour définir l’intervention, nous échangeons sur vos attentes, les caractéristiques du site et l’avancement de votre projet. Cette prestation s’inscrit dans l’étape « {service.title} » et peut être envisagée avec les autres travaux nécessaires à votre ouvrage.</p>
         <h3 className="mt-12 font-display text-2xl font-bold">Notre intervention comprend</h3>
         <div className="mt-6 grid gap-px bg-border sm:grid-cols-3">
-          {item.scope.map((entry, index) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-primary/40">0{index + 1}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
+          {item.scope.map((entry, index) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-construction/40">0{index + 1}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
         </div>
         <div className="mt-12 overflow-hidden"><img src={item.image} alt={`Travaux de ${item.title.toLocaleLowerCase('fr')}`} loading="lazy" className="aspect-[16/8] h-full w-full object-cover" /></div>
       </div>
@@ -75,8 +75,8 @@ function SubServicePage() {
     </div></section>
 
     <section className="border-t border-border"><div className="site-container grid gap-px py-8 sm:grid-cols-2">
-      {previous ? <Link to="/services/$id/$itemId" params={{ id: service.id, itemId: previous.id }} className="group py-4"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground"><ArrowLeft className="size-4" />Prestation précédente</span><span className="mt-2 block font-display text-xl font-bold group-hover:text-primary">{previous.title}</span></Link> : <span />}
-      {next && <Link to="/services/$id/$itemId" params={{ id: service.id, itemId: next.id }} className="group py-4 sm:text-right"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground sm:justify-end">Prestation suivante<ArrowRight className="size-4" /></span><span className="mt-2 block font-display text-xl font-bold group-hover:text-primary">{next.title}</span></Link>}
+      {previous ? <Link to="/services/$id/$itemId" params={{ id: service.id, itemId: previous.id }} className="group py-4"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground"><ArrowLeft className="size-4" />Prestation précédente</span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{previous.title}</span></Link> : <span />}
+      {next && <Link to="/services/$id/$itemId" params={{ id: service.id, itemId: next.id }} className="group py-4 sm:text-right"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground sm:justify-end">Prestation suivante<ArrowRight className="size-4" /></span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{next.title}</span></Link>}
     </div></section>
     <ContactBand />
   </main>;

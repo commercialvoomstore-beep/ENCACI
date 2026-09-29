@@ -53,10 +53,10 @@ function ServicePage() {
         <p className="mt-6 text-lg leading-8 text-muted-foreground">{s.description}</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
           {s.items.map((item, i) => <Link key={item.id} to="/services/$id/$itemId" params={{ id: s.id, itemId: item.id }} className="group block border-t-2 border-primary bg-secondary p-6 transition-colors hover:bg-accent">
-            <span className="font-display text-2xl font-bold text-primary">{String(i + 1).padStart(2, '0')}</span>
-            <div className="mt-3 flex items-start justify-between gap-4"><h3 className="font-display text-lg font-bold">{item.title}</h3><ArrowUpRight className="size-5 shrink-0 text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div>
+            <span className="font-display text-2xl font-bold text-construction">{String(i + 1).padStart(2, '0')}</span>
+            <div className="mt-3 flex items-start justify-between gap-4"><h3 className="font-display text-lg font-bold">{item.title}</h3><ArrowUpRight className="size-5 shrink-0 text-construction transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.detail}</p>
-            <span className="mt-5 inline-block text-xs font-bold uppercase tracking-wide text-primary">Découvrir cette prestation</span>
+            <span className="mt-5 inline-block text-xs font-bold uppercase tracking-wide text-construction">Découvrir cette prestation</span>
           </Link>)}
         </div>
       </div>
@@ -71,8 +71,8 @@ function ServicePage() {
     </div></section>
 
     <section className="border-t border-border"><div className="site-container grid gap-px py-8 sm:grid-cols-2">
-      {prev ? <Link to="/services/$id" params={{ id: prev.id }} className="group py-4"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground"><ArrowLeft className="size-4" />Étape précédente</span><span className="mt-2 block font-display text-xl font-bold group-hover:text-primary">{prev.title}</span></Link> : <span />}
-      {next && <Link to="/services/$id" params={{ id: next.id }} className="group py-4 sm:text-right"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground sm:justify-end">Étape suivante<ArrowRight className="size-4" /></span><span className="mt-2 block font-display text-xl font-bold group-hover:text-primary">{next.title}</span></Link>}
+      {prev ? <Link to="/services/$id" params={{ id: prev.id }} className="group py-4"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground"><ArrowLeft className="size-4" />Étape précédente</span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{prev.title}</span></Link> : <span />}
+      {next && <Link to="/services/$id" params={{ id: next.id }} className="group py-4 sm:text-right"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground sm:justify-end">Étape suivante<ArrowRight className="size-4" /></span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{next.title}</span></Link>}
     </div></section>
     <ContactBand />
   </main>;
