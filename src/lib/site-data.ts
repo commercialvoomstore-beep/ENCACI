@@ -1,5 +1,6 @@
 import hero from '@/assets/hero.jpg.asset.json';
-import logo from '@/assets/logo-main.png.asset.json';
+import logoPng from '@/assets/ecaci-logo.png';
+const logo = { url: logoPng };
 import conception from '@/assets/conception.jpg.asset.json';
 import batiment from '@/assets/batiment.jpg.asset.json';
 import soustraitance from '@/assets/soustraitance.jpg.asset.json';
@@ -81,6 +82,7 @@ export const projects = [
   { title: 'Immeuble Cube', detail: 'Construction tous corps d’état d’un immeuble R+5 à Cocody', client: 'Particulier', image: cube.url, category: 'Résidentiel' },
 ];
 export const offices = [
-  { country: 'Côte d’Ivoire', city: 'Abidjan', address: 'Angré 9ème tranche, Immeuble Cube, rond-point CNPS', phones: [{ label: '+225 27 22 23 39 18', href: '+2252722233918' }] },
-  { country: 'Sénégal', city: 'Dakar', address: 'Résidence PLANTA Point E, Rue PE 36X Rue 1', phones: [{ label: '+221 33 856 55 00', href: '+221338565500' }, { label: '+221 78 927 18 19', href: '+221789271819' }] },
+  { country: 'Côte d’Ivoire', city: 'Abidjan', address: 'Angré 9ème tranche, Immeuble Cube, rond-point CNPS', phones: [{ label: '01 00 95 95 95', href: '+2250100959595' }] },
+  { country: 'Sénégal', city: 'Dakar', address: 'Résidence PLANTA Point E, Rue PE 36X Rue 1', phones: [{ label: '01 00 95 95 95', href: '+2250100959595' }] },
 ];
+
