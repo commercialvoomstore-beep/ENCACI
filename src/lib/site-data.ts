@@ -1,4 +1,5 @@
 import hero from '@/assets/hero-ecaci.jpg';
+import templateHero from '@/assets/ecaci-template-hero.jpg';
 import logoPng from '@/assets/ecaci-logo.png';
 const logo = { url: logoPng };
 import conception from '@/assets/conception.jpg.asset.json';
@@ -14,7 +15,7 @@ import map from '@/assets/map.png.asset.json';
 import about from '@/assets/about.jpg.asset.json';
 import vrd from '@/assets/vrd.jpg.asset.json';
 
-export const images = { hero, logo: logo.url, map: map.url, about: about.url };
+export const images = { hero: templateHero, logo: logo.url, map: map.url, about: about.url };
 export const services = [
   {
     title: 'Études et préparation', number: '01', id: 'etudes-et-preparation', image: conception.url,

@@ -4,3 +4,5 @@
 - [x] Vérifier les parcours sur ordinateur et mobile
 - [x] Préciser le positionnement construction et aménagement d’ECACI en Côte d’Ivoire sur les pages principales
 - [x] Développer les descriptions des cinq services et des 22 prestations, puis vérifier les parcours
+- [ ] Adapter la présentation d’ECACI au modèle BuildWall Lite, sans reprendre sa marque ni ses chiffres fictifs
+- [ ] Vérifier l’accueil, la navigation et les pages de prestations sur ordinateur et téléphone
