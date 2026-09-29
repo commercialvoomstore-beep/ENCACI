@@ -9,7 +9,7 @@ export const Route = createFileRoute('/services')({ head: () => ({ meta: [
 ] }), component: Services });
 function Services() {
   return <main>
-    <PageIntro eyebrow="Expertises / ECACI" title="Un savoir-faire complet pour vos projets." description="Des premières études à l’aménagement final, découvrez chaque étape de votre construction." />
+    <PageIntro eyebrow="Expertises / ECACI" title="Une offre intégrée, de l’étude à la livraison." description="ECACI prend en charge l’ensemble des corps d’état pour vous garantir cohérence technique, maîtrise des coûts et respect des délais." />
     <section className="section-pad"><div className="site-container space-y-20 md:space-y-28">
       {services.map((s, i) => <article id={s.id} key={s.id} className="scroll-mt-24 border-t border-border pt-10 md:pt-14">
         <div className="grid items-start gap-9 lg:grid-cols-2 lg:gap-20">

@@ -8,8 +8,6 @@ const links = [
   { to: '/', label: 'Accueil' },
   { to: '/qui-sommes-nous', label: 'Qui sommes-nous ?' },
   { to: '/services', label: 'Nos services' },
-  { to: '/nos-implantations', label: 'Nos implantations' },
-  { to: '/realisations', label: 'Nos réalisations' },
   { to: '/contacts', label: 'Contacts' },
 ] as const;
 
@@ -31,7 +29,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return <footer className="bg-ink text-inverse"><div className="site-container grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
-    <div className="lg:col-span-1"><Link to="/" className="inline-block bg-background p-2"><img src={images.logo} alt="ECACI" className="h-14 w-auto" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-inverse-muted">Nous bâtissons des ouvrages sur-mesure en Côte d’Ivoire et au Sénégal, avec exigence et engagement.</p></div>
+    <div className="lg:col-span-1"><Link to="/" className="inline-block bg-background p-2"><img src={images.logo} alt="ECACI" className="h-14 w-auto" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-inverse-muted">Entreprise générale de bâtiment, ECACI accompagne particuliers, entreprises et institutions de l’étude à la livraison clés en main.</p></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Navigation</h3><div className="grid gap-3">{links.map(link => <Link key={link.to} to={link.to} className="text-sm text-inverse-muted hover:text-inverse">{link.label}</Link>)}</div></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Horaires</h3><p className="text-sm leading-8 text-inverse-muted">Lundi – Vendredi<br /><strong className="text-inverse">08H00 – 16H30</strong><br />Samedi<br /><strong className="text-inverse">09H00 – 13H00</strong></p></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Nous trouver</h3>{offices.map(o => <div key={o.country} className="mb-5 text-sm text-inverse-muted"><strong className="text-inverse">{o.country}</strong><p className="mt-1 leading-6">{o.city} · {o.address}</p>{o.phones[0] && <a className="hover:text-inverse" href={`tel:${o.phones[0].href}`}>{o.phones[0].label}</a>}</div>)}<a href="mailto:contact@ecaci.com" className="text-sm hover:underline">contact@ecaci.com</a></div>
@@ -43,7 +41,7 @@ export function PageIntro({ eyebrow, title, description }: { eyebrow: string; ti
 }
 
 export function ContactBand() {
-  return <section className="bg-primary py-16 text-primary-foreground"><div className="site-container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground/75">Construisons ensemble</p><h2 className="mt-3 font-display text-3xl font-bold md:text-5xl">Vous avez un projet immobilier ?</h2><p className="mt-3 text-primary-foreground/85">Appelez-nous au 01 00 95 95 95 ou écrivez-nous : parlons-en.</p></div><div className="flex flex-wrap gap-3"><Button asChild className="h-12 shrink-0 rounded-none bg-background px-6 font-bold text-foreground hover:bg-background/90"><Link to="/contacts">Contactez-nous <ArrowUpRight /></Link></Button><Button asChild variant="outline" className="h-12 shrink-0 rounded-none border-primary-foreground/60 bg-transparent px-6 font-bold text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="tel:+2250100959595"><Phone className="size-4" />01 00 95 95 95</a></Button></div></div></section>;
+  return <section className="bg-primary py-16 text-primary-foreground"><div className="site-container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground/75">Votre projet, notre engagement</p><h2 className="mt-3 font-display text-3xl font-bold md:text-5xl">Un projet de construction à concrétiser ?</h2><p className="mt-3 text-primary-foreground/85">Nos équipes vous répondent au 01 00 95 95 95 pour une étude personnalisée et un devis détaillé.</p></div><div className="flex flex-wrap gap-3"><Button asChild className="h-12 shrink-0 rounded-none bg-background px-6 font-bold text-foreground hover:bg-background/90"><Link to="/contacts">Contactez-nous <ArrowUpRight /></Link></Button><Button asChild variant="outline" className="h-12 shrink-0 rounded-none border-primary-foreground/60 bg-transparent px-6 font-bold text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="tel:+2250100959595"><Phone className="size-4" />01 00 95 95 95</a></Button></div></div></section>;
 }
 
 export function OfficeCard({ office }: { office: typeof offices[number] }) {
