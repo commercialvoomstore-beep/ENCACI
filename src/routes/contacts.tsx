@@ -5,8 +5,8 @@ import { Button } from '@/components/ui/button';
 import { OfficeCard, PageIntro } from '@/components/site-shell';
 import { offices } from '@/lib/site-data';
 export const Route = createFileRoute('/contacts')({ head: () => ({ meta: [
-  { title: 'Contacts — ECACI' }, { name: 'description', content: 'Contactez ECACI à Abidjan ou Dakar pour votre projet de construction, de la conception à l’aménagement.' },
-  { property: 'og:title', content: 'Contacts — ECACI' }, { property: 'og:description', content: 'Parlons de votre projet de construction. Nos équipes vous accueillent à Abidjan et Dakar.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
+  { title: 'Contacts — ECACI' }, { name: 'description', content: 'Contactez ECACI à Abidjan pour votre projet de construction, de la conception à l’aménagement.' },
+  { property: 'og:title', content: 'Contacts — ECACI' }, { property: 'og:description', content: 'Parlons de votre projet de construction. Nos équipes vous accueillent à Abidjan.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
 ] }), component: Contact });
 function Contact() {
   const [sent, setSent] = useState(false);
