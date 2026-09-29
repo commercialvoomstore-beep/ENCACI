@@ -1,4 +1,4 @@
 - [x] Enrichir les 22 sous-services avec identifiants, photos et contenus détaillés
-- [ ] Relier les sous-services depuis chaque service principal
-- [ ] Créer les pages dédiées et leur navigation
+- [x] Relier les sous-services depuis chaque service principal
+- [x] Créer les pages dédiées et leur navigation
 - [ ] Vérifier les parcours sur ordinateur et mobile

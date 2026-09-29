@@ -30,7 +30,8 @@ function ServiceNotFound() {
 
 function ServicePage() {
   const { index } = Route.useLoaderData();
-  const s = services[index]!;
+  const s = services[index];
+  if (!s) return null;
   const prev = services[index - 1];
   const next = services[index + 1];
   return <main>
@@ -51,11 +52,12 @@ function ServicePage() {
         <h2 className="section-title mt-4">Ce que nous réalisons pour vous</h2>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">{s.description}</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {s.items.map((item, i) => <div key={item.title} className="border-t-2 border-primary bg-secondary p-6">
+          {s.items.map((item, i) => <Link key={item.id} to="/services/$id/$itemId" params={{ id: s.id, itemId: item.id }} className="group block border-t-2 border-primary bg-secondary p-6 transition-colors hover:bg-accent">
             <span className="font-display text-2xl font-bold text-primary">{String(i + 1).padStart(2, '0')}</span>
-            <h3 className="mt-3 font-display text-lg font-bold">{item.title}</h3>
+            <div className="mt-3 flex items-start justify-between gap-4"><h3 className="font-display text-lg font-bold">{item.title}</h3><ArrowUpRight className="size-5 shrink-0 text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.detail}</p>
-          </div>)}
+            <span className="mt-5 inline-block text-xs font-bold uppercase tracking-wide text-primary">Découvrir cette prestation</span>
+          </Link>)}
         </div>
       </div>
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">

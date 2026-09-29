@@ -1,0 +1,82 @@
+import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ContactBand } from '@/components/site-shell';
+import { services } from '@/lib/site-data';
+
+export const Route = createFileRoute('/services/$id/$itemId')({
+  loader: ({ params }) => {
+    const serviceIndex = services.findIndex(service => service.id === params.id);
+    const service = services[serviceIndex];
+    const itemIndex = service?.items.findIndex(item => item.id === params.itemId) ?? -1;
+    if (!service || itemIndex === -1) throw notFound();
+    return { serviceIndex, itemIndex };
+  },
+  head: ({ loaderData }) => {
+    const service = loaderData ? services[loaderData.serviceIndex] : undefined;
+    const item = service && loaderData ? service.items[loaderData.itemIndex] : undefined;
+    if (!service || !item) return { meta: [{ title: 'Prestation introuvable — ECACI' }, { name: 'robots', content: 'noindex' }] };
+    const title = `${item.title} à Abidjan — ECACI`;
+    const description = `${item.detail} Découvrez l’accompagnement professionnel d’ECACI à Abidjan.`;
+    return { meta: [
+      { title }, { name: 'description', content: description },
+      { property: 'og:title', content: title }, { property: 'og:description', content: description },
+      { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
+    ] };
+  },
+  notFoundComponent: SubServiceNotFound,
+  component: SubServicePage,
+});
+
+function SubServiceNotFound() {
+  return <main className="section-pad"><div className="site-container"><h1 className="section-title">Prestation introuvable</h1><Button asChild className="mt-6 rounded-none"><Link to="/services">Découvrir nos services</Link></Button></div></main>;
+}
+
+function SubServicePage() {
+  const { serviceIndex, itemIndex } = Route.useLoaderData();
+  const service = services[serviceIndex];
+  const item = service?.items[itemIndex];
+  if (!service || !item) return null;
+  const previous = service.items[itemIndex - 1];
+  const next = service.items[itemIndex + 1];
+
+  return <main>
+    <section className="relative flex min-h-[470px] items-end overflow-hidden bg-ink text-inverse md:min-h-[590px]">
+      <img src={item.image} alt={`${item.title} réalisé par ECACI`} className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute inset-0 bg-hero-shade" />
+      <div className="site-container relative z-10 w-full py-14 md:py-20">
+        <Link to="/services/$id" params={{ id: service.id }} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> {service.title}</Link>
+        <p className="mt-7 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Prestation {String(itemIndex + 1).padStart(2, '0')} / {String(service.items.length).padStart(2, '0')}</p>
+        <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{item.title}</h1>
+        <p className="mt-5 max-w-2xl text-lg leading-8 text-inverse/90">{item.detail}</p>
+      </div>
+    </section>
+
+    <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.25fr_.75fr] lg:gap-20">
+      <div>
+        <p className="eyebrow">Expertise ECACI</p>
+        <h2 className="section-title mt-4">Une exécution précise et maîtrisée.</h2>
+        <p className="mt-6 text-lg leading-8 text-muted-foreground">Nos équipes organisent cette prestation avec une méthode rigoureuse, des contrôles réguliers et une coordination attentive avec les autres corps d’état. Chaque intervention est adaptée aux caractéristiques de votre projet, aux contraintes du site et aux normes applicables.</p>
+        <h3 className="mt-12 font-display text-2xl font-bold">Notre intervention comprend</h3>
+        <div className="mt-6 grid gap-px bg-border sm:grid-cols-3">
+          {item.scope.map((entry, index) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-primary/40">0{index + 1}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
+        </div>
+        <div className="mt-12 overflow-hidden"><img src={item.image} alt={`Travaux de ${item.title.toLocaleLowerCase('fr')}`} loading="lazy" className="aspect-[16/8] h-full w-full object-cover" /></div>
+      </div>
+      <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
+        <h2 className="font-display text-2xl font-bold">Votre projet entre de bonnes mains</h2>
+        <ul className="mt-6 space-y-4 text-sm text-inverse-muted">
+          {['Étude attentive de vos besoins', 'Équipe qualifiée et suivi de chantier', 'Matériaux adaptés et mise en œuvre soignée', 'Devis clair et engagement sur les délais'].map(entry => <li key={entry} className="flex gap-3"><Check className="size-5 shrink-0 text-highlight" />{entry}</li>)}
+        </ul>
+        <Button asChild className="mt-8 h-12 w-full rounded-none bg-primary font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/contacts">Demander un devis <ArrowUpRight /></Link></Button>
+        <a href="tel:+2250100959595" className="mt-4 flex items-center justify-center gap-2 text-sm font-bold text-inverse hover:underline"><Phone className="size-4" />01 00 95 95 95</a>
+      </aside>
+    </div></section>
+
+    <section className="border-t border-border"><div className="site-container grid gap-px py-8 sm:grid-cols-2">
+      {previous ? <Link to="/services/$id/$itemId" params={{ id: service.id, itemId: previous.id }} className="group py-4"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground"><ArrowLeft className="size-4" />Prestation précédente</span><span className="mt-2 block font-display text-xl font-bold group-hover:text-primary">{previous.title}</span></Link> : <span />}
+      {next && <Link to="/services/$id/$itemId" params={{ id: service.id, itemId: next.id }} className="group py-4 sm:text-right"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground sm:justify-end">Prestation suivante<ArrowRight className="size-4" /></span><span className="mt-2 block font-display text-xl font-bold group-hover:text-primary">{next.title}</span></Link>}
+    </div></section>
+    <ContactBand />
+  </main>;
+}
