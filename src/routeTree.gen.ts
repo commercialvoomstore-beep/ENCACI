@@ -13,7 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactsRouteImport } from './routes/contacts'
 import { Route as QuiSommesNousRouteImport } from './routes/qui-sommes-nous'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
-import { Route as ServicesIdRouteImport } from './routes/services.$id'
+import { Route as ServicesIdIndexRouteImport } from './routes/services.$id.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,9 +35,9 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesIdRoute = ServicesIdRouteImport.update({
-  id: '/services/$id',
-  path: '/services/$id',
+const ServicesIdIndexRoute = ServicesIdIndexRouteImport.update({
+  id: '/services/$id/',
+  path: '/services/$id/',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -45,45 +45,45 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
-  '/services/$id': typeof ServicesIdRoute
   '/services/': typeof ServicesIndexRoute
+  '/services/$id/': typeof ServicesIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
-  '/services/$id': typeof ServicesIdRoute
   '/services': typeof ServicesIndexRoute
+  '/services/$id': typeof ServicesIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
-  '/services/$id': typeof ServicesIdRoute
   '/services/': typeof ServicesIndexRoute
+  '/services/$id/': typeof ServicesIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/contacts' | '/qui-sommes-nous' | '/services/$id' | '/services/'
+    '/' | '/contacts' | '/qui-sommes-nous' | '/services/' | '/services/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contacts' | '/qui-sommes-nous' | '/services/$id' | '/services'
+  to: '/' | '/contacts' | '/qui-sommes-nous' | '/services' | '/services/$id'
   id:
     | '__root__'
     | '/'
     | '/contacts'
     | '/qui-sommes-nous'
-    | '/services/$id'
     | '/services/'
+    | '/services/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactsRoute: typeof ContactsRoute
   QuiSommesNousRoute: typeof QuiSommesNousRoute
-  ServicesIdRoute: typeof ServicesIdRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  ServicesIdIndexRoute: typeof ServicesIdIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,11 +116,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/$id': {
-      id: '/services/$id'
+    '/services/$id/': {
+      id: '/services/$id/'
       path: '/services/$id'
-      fullPath: '/services/$id'
-      preLoaderRoute: typeof ServicesIdRouteImport
+      fullPath: '/services/$id/'
+      preLoaderRoute: typeof ServicesIdIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -130,8 +130,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactsRoute: ContactsRoute,
   QuiSommesNousRoute: QuiSommesNousRoute,
-  ServicesIdRoute: ServicesIdRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  ServicesIdIndexRoute: ServicesIdIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

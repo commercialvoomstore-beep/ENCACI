@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { services } from '@/lib/site-data';
 
-export const Route = createFileRoute('/services/$id')({
+export const Route = createFileRoute('/services/$id/')({
   loader: ({ params }) => {
     const index = services.findIndex(s => s.id === params.id);
     if (index === -1) throw notFound();
