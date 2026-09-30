@@ -1,9 +1,17 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Building2, DraftingCompass, LayoutGrid, MapPin, Phone, Ruler, HardHat, Paintbrush, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { images, services } from '@/lib/site-data';
+import heroSlide2 from '@/assets/ecaci-hero-slide-2.jpg';
+import heroSlide3 from '@/assets/ecaci-hero-slide-3.jpg';
+
+const heroSlides = [
+  { src: images.hero, alt: 'Professionnels du bâtiment sur un chantier en Côte d’Ivoire' },
+  { src: heroSlide2, alt: 'Ouvriers maçons en gilets de sécurité sur une construction résidentielle à Abidjan' },
+  { src: heroSlide3, alt: 'Ingénieurs d’ECACI étudiant les plans d’un ouvrage à Abidjan' },
+];
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
