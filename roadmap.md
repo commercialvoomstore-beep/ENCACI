@@ -14,3 +14,4 @@
 - [x] Adapter l’accueil aux écrans Android et iPhone, notamment le cadrage des trois photos et les images des services
 - [x] Vérifier visuellement l’accueil et le diaporama à plusieurs largeurs mobiles et sur ordinateur
 - [x] Compléter les pages de services et prestations selon la liste de 58 activités du document joint, avec les six domaines et leurs liens.
+- [x] Enrichir la page Démarches administratives avec le contenu transmis, relier les prestations voisines et déclarer les pages dans le sitemap.

@@ -14,3 +14,4 @@
 - Keep site content and locally imported ECACI visuals in `src/lib/site-data.ts` and `src/assets`; this keeps source media centralized and avoids broken external assets.
 - Contact form prepares a WhatsApp message for visitor confirmation rather than implying a completed submission; no backend or confirmed email address is connected.
 - Scope scroll-reveal behavior to the home page and progressively enhance only below-fold elements; this keeps server-rendered content visible without JavaScript and respects reduced motion.
+- Keep the public sitemap aligned with the six service families and their leaf pages; static discoverability does not depend on client rendering.
