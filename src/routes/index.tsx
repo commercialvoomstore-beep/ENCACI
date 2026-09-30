@@ -1,9 +1,17 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Building2, DraftingCompass, LayoutGrid, MapPin, Phone, Ruler, HardHat, Paintbrush, ClipboardCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { images, services } from '@/lib/site-data';
+import heroSlide2 from '@/assets/ecaci-hero-slide-2.jpg';
+import heroSlide3 from '@/assets/ecaci-hero-slide-3.jpg';
+
+const heroSlides = [
+  { src: images.hero, alt: 'Professionnels du bâtiment sur un chantier en Côte d’Ivoire' },
+  { src: heroSlide2, alt: 'Ouvriers maçons en gilets de sécurité sur une construction résidentielle à Abidjan' },
+  { src: heroSlide3, alt: 'Ingénieurs d’ECACI étudiant les plans d’un ouvrage à Abidjan' },
+];
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -19,6 +27,12 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   const mainRef = useRef<HTMLElement>(null);
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), 5000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const root = mainRef.current;
@@ -42,7 +56,10 @@ function Home() {
 
   return <main ref={mainRef}>
     <section className="relative flex min-h-[520px] items-center overflow-hidden bg-ink text-inverse md:min-h-[580px]">
-      <img src={images.hero} alt="Professionnels du bâtiment sur un chantier en Côte d’Ivoire" width={1600} height={900} className="absolute inset-0 h-full w-full object-cover object-[65%_center]" />
+      {heroSlides.map((s, i) => <img key={s.src} src={s.src} alt={s.alt} width={1600} height={900} aria-hidden={i === slide ? undefined : true} className={`absolute inset-0 h-full w-full object-cover object-[65%_center] transition-opacity duration-1000 ${i === slide ? 'opacity-100' : 'opacity-0'}`} />)}
+      <div className="absolute bottom-6 right-6 z-20 flex gap-2" role="tablist" aria-label="Photos d’accueil">
+        {heroSlides.map((s, i) => <button key={s.src} type="button" aria-label={`Voir la photo ${i + 1}`} aria-pressed={i === slide} onClick={() => setSlide(i)} className={`h-2 rounded-full transition-all duration-300 ${i === slide ? 'w-8 bg-primary' : 'w-2 bg-white/50 hover:bg-white/80'}`} />)}
+      </div>
       <div className="absolute inset-0 bg-home-shade" />
       <div className="site-container relative z-10 w-full py-20"><div className="max-w-[570px]">
         <p className="flex items-center gap-3 text-xs font-bold uppercase text-inverse"><span className="h-1 w-8 bg-primary" /> ECACI · Abidjan, Côte d’Ivoire</p>
