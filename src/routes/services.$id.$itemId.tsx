@@ -29,11 +29,13 @@ export const Route = createFileRoute('/services/$id/$itemId')({
     const enrichment = subServiceContent[item.id];
     const title = enrichment?.seoTitle ?? `${item.title} à Abidjan — ECACI`;
     const description = enrichment?.metaDescription ?? `${item.detail} Découvrez l’accompagnement professionnel d’ECACI à Abidjan.`;
+    const url = `${SITE_URL}/services/${service.id}/${item.id}`;
     return { meta: [
       { title }, { name: 'description', content: description },
       { property: 'og:title', content: title }, { property: 'og:description', content: description },
+      { property: 'og:url', content: url },
       { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
-    ], scripts: enrichment ? [{
+    ], links: [{ rel: 'canonical', href: url }], scripts: enrichment ? [{
       type: 'application/ld+json',
       children: JSON.stringify({
         '@context': 'https://schema.org', '@type': 'Service',
@@ -103,6 +105,18 @@ function SubServicePage() {
               {enrichment.benefits.map(benefit => <li key={benefit} className="flex gap-3 border-t-2 border-primary bg-secondary p-4 text-sm font-semibold leading-6"><Check className="size-5 shrink-0 text-construction" />{benefit}</li>)}
             </ul>
           </>
+        )}
+        {['demarches-administratives', 'leve-topographique-et-bornage', 'permis-de-construire', 'plans-techniques'].includes(item.id) && (
+          <div className="mt-10 border-t border-border pt-8">
+            <h3 className="font-display text-xl font-bold">Prestations liées</h3>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-construction">
+              {[
+                { id: 'demarches-administratives', label: 'Titre foncier, ACD et raccordements à Abidjan' },
+                { id: 'leve-topographique-et-bornage', label: 'Levé topographique et bornage' },
+                { id: 'permis-de-construire', label: 'Obtention du permis de construire' },
+              ].filter(related => related.id !== item.id).map(related => <Link key={related.id} to="/services/$id/$itemId" params={{ id: service.id, itemId: related.id }} className="hover:underline">{related.label} <ArrowUpRight className="inline size-4" /></Link>)}
+            </div>
+          </div>
         )}
         <div className="mt-12 overflow-hidden"><img src={item.image} alt={`Travaux de ${item.title.toLocaleLowerCase('fr')}`} loading="lazy" className="aspect-[16/8] h-full w-full object-cover" /></div>
       </div>
