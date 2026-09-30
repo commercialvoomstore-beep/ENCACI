@@ -85,7 +85,7 @@ function Home() {
     </div></section>
 
     <section className="section-pad bg-background"><div className="site-container"><div data-scroll-reveal className="mb-10 flex flex-wrap items-end justify-between gap-5"><div><p className="eyebrow">Nos domaines d’intervention</p><h2 className="section-title mt-4">Nos services</h2><p className="mt-4 max-w-xl leading-7 text-muted-foreground">Cinq étapes et 22 prestations pour répondre aux besoins de construction et d’aménagement de votre projet.</p></div><Button asChild variant="link" className="p-0 font-bold text-construction"><Link to="/services">Tous nos services <ArrowUpRight /></Link></Button></div><div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-5">{services.map(s => <Link data-scroll-reveal to="/services/$id" params={{ id: s.id }} key={s.id} className="group flex h-full flex-col bg-secondary"><div className="aspect-[4/3] overflow-hidden"><img src={s.image} alt={s.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div><div className="flex flex-1 flex-col border-b-4 border-primary p-6"><span className="text-xs font-bold text-construction">ÉTAPE {s.number} / 05</span><h3 className="mt-3 font-display text-xl font-bold leading-7">{s.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{s.intro}</p><span className="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-bold uppercase text-construction">Découvrir <ArrowUpRight className="size-4" /></span></div></Link>)}</div></div></section>
-    <section className="bg-background"><div className="site-container grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+    <section className="bg-background"><div className="site-container py-16 md:py-24">
       <div data-scroll-reveal>
         <p className="eyebrow">Nous trouver</p>
         <h2 className="section-title mt-4">ECACI, au cœur d’Angré.</h2>
@@ -96,8 +96,9 @@ function Home() {
         </div>
         <Button asChild variant="outline" className="mt-8 h-11 rounded-none border-construction px-6 text-xs font-bold uppercase text-construction hover:bg-construction hover:text-primary-foreground"><a href="https://www.google.com/maps/search/?api=1&query=Angré+Star+14,+Abidjan" target="_blank" rel="noreferrer">Itinéraire <ArrowUpRight className="size-4" /></a></Button>
       </div>
-      <div data-scroll-reveal className="border border-border p-2"><iframe title="Localisation d’ECACI — Angré Star 14, Abidjan" src="https://www.google.com/maps?q=Angr%C3%A9+Star+14,+Abidjan,+C%C3%B4te+d%E2%80%99Ivoire&output=embed" className="aspect-[4/3] w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>
-    </div></section>
+    </div>
+    <iframe title="Localisation d’ECACI — Angré Star 14, Abidjan" src="https://www.google.com/maps?q=Angr%C3%A9+Star+14,+Abidjan,+C%C3%B4te+d%E2%80%99Ivoire&output=embed" className="block h-[100svh] min-h-[480px] w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+    </section>
     <ContactBand />
   </main>;
 }
