@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { createFileRoute, Link, notFound, redirect } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
@@ -6,6 +6,12 @@ import { serviceInsights, services } from '@/lib/site-data';
 
 export const Route = createFileRoute('/services/$id/$itemId')({
   loader: ({ params }) => {
+    if (params.id === 'amenagement-et-decoration') {
+      const destination = params.itemId === 'amenagement-exterieur' ? 'exterieur-et-vrd' : 'finitions';
+      if (services.some(service => service.id === destination && service.items.some(item => item.id === params.itemId))) {
+        throw redirect({ to: '/services/$id/$itemId', params: { id: destination, itemId: params.itemId }, replace: true });
+      }
+    }
     const serviceIndex = services.findIndex(service => service.id === params.id);
     const service = services[serviceIndex];
     const itemIndex = service?.items.findIndex(item => item.id === params.itemId) ?? -1;

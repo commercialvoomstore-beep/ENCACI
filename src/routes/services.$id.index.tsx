@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { createFileRoute, Link, notFound, redirect } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
@@ -6,6 +6,7 @@ import { services } from '@/lib/site-data';
 
 export const Route = createFileRoute('/services/$id/')({
   loader: ({ params }) => {
+    if (params.id === 'amenagement-et-decoration') throw redirect({ to: '/services/$id', params: { id: 'finitions' }, replace: true });
     const index = services.findIndex(s => s.id === params.id);
     if (index === -1) throw notFound();
     return { index };
