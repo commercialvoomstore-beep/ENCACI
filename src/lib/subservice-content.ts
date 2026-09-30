@@ -20,6 +20,37 @@ export type SubServiceEnrichment = {
 };
 
 export const subServiceContent: Record<string, SubServiceEnrichment> = {
+  'demarches-administratives': {
+    seoTitle: 'Titre foncier, ACD et raccordements à Abidjan | ECACI',
+    metaDescription: 'ECACI vous accompagne dans vos démarches administratives à Abidjan, Côte d’Ivoire : titre foncier, ACD, dossiers de projet et demandes de raccordement.',
+    h1: 'Démarches administratives à Abidjan : titre foncier, ACD et raccordements',
+    tagline: 'Des dossiers bien montés pour avancer sans blocage.',
+    intro: 'Chez ECACI, l’accompagnement administratif à Abidjan porte sur la constitution des dossiers liés à votre projet et à ses raccordements : démarches foncières (titre foncier, ACD) et demandes de raccordement aux réseaux. Les interventions sont définies en fonction du terrain, des caractéristiques de l’ouvrage et des besoins exprimés pour votre projet.',
+    audienceTitle: 'Un accompagnement administratif pour tous vos projets en Côte d’Ivoire',
+    audience: 'Villa, immeuble, local commercial ou bâtiment professionnel : nous échangeons avec vous sur vos attentes, les caractéristiques du site et l’avancement de votre projet. Cette prestation s’inscrit dans notre domaine « Études et préparation » et peut être combinée avec le levé topographique, le permis de construire, la maîtrise d’œuvre et les autres travaux nécessaires à votre ouvrage, jusqu’à la construction clé en main.',
+    scope: [
+      { title: 'Identification des pièces nécessaires selon le projet', detail: 'Liste des documents à réunir selon votre terrain et votre situation.' },
+      { title: 'Préparation des démarches foncières et administratives', detail: 'Constitution des dossiers liés au titre foncier, à l’ACD et au projet de construction.' },
+      { title: 'Suivi des demandes de raccordement aux réseaux', detail: 'Demandes d’accès à l’électricité et à l’eau, suivies jusqu’à leur traitement.' },
+    ],
+    benefitsTitle: 'Pourquoi se faire accompagner dans ses démarches administratives ?',
+    benefits: [
+      'Savoir quelles pièces fournir avant de commencer',
+      'Limiter les allers-retours et les dossiers incomplets',
+      'Sécuriser votre projet sur le plan foncier avant de construire',
+      'Anticiper les raccordements pour que le bâtiment soit utilisable dès la fin des travaux',
+    ],
+    faq: [
+      { q: 'Qu’est-ce qu’un ACD ?', a: 'L’ACD (arrêté de concession définitive) est un document foncier délivré par l’administration, qui atteste de la concession d’un terrain. Il est souvent une étape vers le titre foncier.' },
+      { q: 'Quelle est la différence entre ACD et titre foncier ?', a: 'Ce sont deux documents fonciers distincts, liés à des étapes différentes de la sécurisation d’un terrain. Contactez-nous pour identifier les pièces adaptées à votre situation.' },
+      { q: 'Pourquoi prévoir les raccordements dès l’étude du projet ?', a: 'Les demandes d’accès à l’électricité et à l’eau demandent des pièces et un suivi. Les anticiper évite qu’un bâtiment terminé reste sans réseaux.' },
+      { q: 'Peut-on combiner ces démarches avec les autres prestations ?', a: 'Oui. Elles se combinent avec le levé topographique, le permis de construire et la maîtrise d’œuvre, jusqu’à la construction clé en main.' },
+    ],
+    cta: 'Lancez vos démarches à Abidjan : décrivez-nous votre terrain et votre projet, nous identifions les pièces à réunir.',
+    schemaName: 'Démarches administratives : titre foncier, ACD, raccordements',
+    schemaType: 'Accompagnement administratif et foncier de projet de construction',
+    schemaDescription: 'Identification des pièces, préparation des démarches foncières (titre foncier, ACD) et suivi des demandes de raccordement aux réseaux à Abidjan.',
+  },
   'conception-architecturale': {
     seoTitle: 'Conception architecturale à Abidjan : plans 2D et 3D | ECACI',
     metaDescription: 'ECACI conçoit vos plans 2D et 3D à Abidjan, Côte d’Ivoire : esquisse, avant-projet, exécution et optimisation des espaces par nos architectes.',

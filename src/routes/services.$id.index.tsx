@@ -60,6 +60,7 @@ function ServicePage() {
             <span className="mt-5 inline-block text-xs font-bold uppercase tracking-wide text-construction">Découvrir cette prestation</span>
           </Link>)}
         </div>
+        {s.id === 'etudes-et-preparation' && <p className="mt-8 text-sm leading-7 text-muted-foreground">Vous préparez votre terrain ? Découvrez notre accompagnement pour le <Link to="/services/$id/$itemId" params={{ id: s.id, itemId: 'demarches-administratives' }} className="font-semibold text-construction underline underline-offset-4">titre foncier et l’ACD à Abidjan</Link>.</p>}
       </div>
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
         <h2 className="font-display text-2xl font-bold">Pourquoi choisir ECACI ?</h2>
