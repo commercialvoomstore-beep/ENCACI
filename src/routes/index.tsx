@@ -8,9 +8,9 @@ import heroSlide2 from '@/assets/ecaci-hero-slide-2.jpg';
 import heroSlide3 from '@/assets/ecaci-hero-slide-3.jpg';
 
 const heroSlides = [
-  { src: images.hero, alt: 'Professionnels du bâtiment sur un chantier en Côte d’Ivoire' },
-  { src: heroSlide2, alt: 'Ouvriers maçons en gilets de sécurité sur une construction résidentielle à Abidjan' },
-  { src: heroSlide3, alt: 'Ingénieurs d’ECACI étudiant les plans d’un ouvrage à Abidjan' },
+  { src: images.hero, alt: 'Professionnels du bâtiment sur un chantier en Côte d’Ivoire', position: 'object-[72%_center] md:object-center' },
+  { src: heroSlide2, alt: 'Ouvriers maçons en gilets de sécurité sur une construction résidentielle à Abidjan', position: 'object-[55%_center] md:object-center' },
+  { src: heroSlide3, alt: 'Ingénieurs d’ECACI étudiant les plans d’un ouvrage à Abidjan', position: 'object-[67%_center] md:object-center' },
 ];
 
 export const Route = createFileRoute('/')({
@@ -30,6 +30,7 @@ function Home() {
   const [slide, setSlide] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), 5000);
     return () => window.clearInterval(id);
   }, []);
@@ -55,13 +56,13 @@ function Home() {
   }, []);
 
   return <main ref={mainRef}>
-    <section className="relative flex min-h-[520px] items-center overflow-hidden bg-ink text-inverse md:min-h-[580px]">
-      {heroSlides.map((s, i) => <img key={s.src} src={s.src} alt={s.alt} width={1600} height={900} aria-hidden={i === slide ? undefined : true} className={`absolute inset-0 h-full w-full object-cover object-[65%_center] transition-opacity duration-1000 ${i === slide ? 'opacity-100' : 'opacity-0'}`} />)}
-      <div className="absolute bottom-6 right-6 z-20 flex gap-2" role="tablist" aria-label="Photos d’accueil">
-        {heroSlides.map((s, i) => <button key={s.src} type="button" aria-label={`Voir la photo ${i + 1}`} aria-pressed={i === slide} onClick={() => setSlide(i)} className={`h-2 rounded-full transition-all duration-300 ${i === slide ? 'w-8 bg-primary' : 'w-2 bg-white/50 hover:bg-white/80'}`} />)}
+    <section className="relative flex min-h-[560px] items-center overflow-hidden bg-ink text-inverse md:min-h-[580px]">
+      {heroSlides.map((s, i) => <img key={s.src} src={s.src} alt={s.alt} width={1600} height={900} fetchPriority={i === 0 ? 'high' : undefined} aria-hidden={i === slide ? undefined : true} className={`absolute inset-0 h-full w-full object-cover ${s.position} transition-opacity duration-1000 motion-reduce:transition-none ${i === slide ? 'opacity-100' : 'opacity-0'}`} />)}
+      <div className="absolute bottom-4 right-4 z-20 flex gap-1 sm:bottom-6 sm:right-6" role="group" aria-label="Photos d’accueil">
+        {heroSlides.map((s, i) => <Button key={s.src} variant="ghost" size="icon" type="button" aria-label={`Voir la photo ${i + 1}`} aria-pressed={i === slide} onClick={() => setSlide(i)} className="h-10 w-10 rounded-none p-0 hover:bg-transparent" ><span className={`block h-2 rounded-full transition-all duration-300 ${i === slide ? 'w-7 bg-primary' : 'w-2 bg-inverse/60 group-hover:bg-inverse'}`} /></Button>)}
       </div>
-      <div className="absolute inset-0 bg-home-shade" />
-      <div className="site-container relative z-10 w-full py-20"><div className="max-w-[570px]">
+      <div className="pointer-events-none absolute inset-0 bg-home-shade" />
+      <div className="site-container relative z-10 w-full py-16 sm:py-20"><div className="max-w-[570px]">
         <p className="flex items-center gap-3 text-xs font-bold uppercase text-inverse"><span className="h-1 w-8 bg-primary" /> ECACI · Abidjan, Côte d’Ivoire</p>
         <h1 className="mt-7 font-display text-4xl font-bold leading-[1.12] sm:text-5xl md:text-6xl">Construction et aménagement en Côte d’Ivoire</h1>
         <p className="mt-6 max-w-lg text-base font-medium leading-7 text-inverse md:text-lg">De l’étude de votre projet aux derniers aménagements, ECACI vous accompagne à chaque étape de vos travaux.</p>
