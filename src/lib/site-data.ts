@@ -7,7 +7,7 @@ import interior from '@/assets/ecaci-interior.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 
 export const images = { hero: templateHero, logo: logo.url, about: interior };
-const originalServices = [
+const originalServices: SiteService[] = [
   {
     title: 'Études et préparation', number: '01', id: 'etudes-et-preparation', image: study,
     intro: 'Sécuriser votre projet dès sa conception.',
