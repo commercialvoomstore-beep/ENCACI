@@ -40,7 +40,7 @@ function ServicePage() {
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <Link to="/services" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> Tous nos services</Link>
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Étape {s.number} / 05</p>
+        <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Domaine {s.number} / {String(services.length).padStart(2, '0')}</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{s.title}</h1>
         <p className="mt-5 max-w-2xl text-lg text-inverse/90">{s.intro}</p>
       </div>

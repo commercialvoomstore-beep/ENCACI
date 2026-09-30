@@ -56,11 +56,11 @@ function SubServicePage() {
       <div>
         <p className="eyebrow">Expertise ECACI</p>
         <h2 className="section-title mt-4">Une exécution précise et maîtrisée.</h2>
-         <p className="mt-6 text-lg leading-8 text-muted-foreground">{serviceInsights[item.id]}</p>
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">{serviceInsights[item.id] ?? `${item.detail} Les interventions sont définies en fonction du terrain, des caractéristiques de l’ouvrage et des besoins exprimés pour votre projet.`}</p>
          <p className="mt-5 leading-8 text-muted-foreground">Pour définir l’intervention, nous échangeons sur vos attentes, les caractéristiques du site et l’avancement de votre projet. Cette prestation s’inscrit dans l’étape « {service.title} » et peut être envisagée avec les autres travaux nécessaires à votre ouvrage.</p>
         <h3 className="mt-12 font-display text-2xl font-bold">Notre intervention comprend</h3>
         <div className="mt-6 grid gap-px bg-border sm:grid-cols-3">
-          {item.scope.map((entry, index) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-construction/40">0{index + 1}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
+          {item.scope.map((entry, index) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-construction/40">{String(index + 1).padStart(2, '0')}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
         </div>
         <div className="mt-12 overflow-hidden"><img src={item.image} alt={`Travaux de ${item.title.toLocaleLowerCase('fr')}`} loading="lazy" className="aspect-[16/8] h-full w-full object-cover" /></div>
       </div>

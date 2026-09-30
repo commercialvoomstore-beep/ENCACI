@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, Menu, X, Phone, MapPin, Mail } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { images, offices } from '@/lib/site-data';
+import { images, offices, services } from '@/lib/site-data';
 
 const links = [
   { to: '/', label: 'Accueil' },
@@ -47,7 +47,7 @@ export function SiteFooter() {
   return <footer className="bg-ink text-inverse"><div className="site-container grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
     <div className="lg:col-span-1"><Link to="/" className="inline-block bg-background p-2"><img src={images.logo} alt="ECACI" className="h-14 w-auto" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-inverse-muted"><strong className="font-semibold text-inverse">ECACI</strong> — Entreprise de Construction et d’Aménagement en Côte d’Ivoire. Études, travaux, finitions et agencement des espaces, depuis Abidjan.</p></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Navigation</h3><div className="grid gap-3">{links.map(link => <Link key={link.to} to={link.to} className="text-sm text-inverse-muted hover:text-inverse">{link.label}</Link>)}</div></div>
-    <div><h3 className="mb-6 text-sm font-bold uppercase">Nos domaines</h3><div className="grid gap-3"><Link to="/services/$id" params={{ id: 'etudes-et-preparation' }} className="text-sm text-inverse-muted hover:text-inverse">Études et préparation</Link><Link to="/services/$id" params={{ id: 'gros-oeuvre' }} className="text-sm text-inverse-muted hover:text-inverse">Gros œuvre</Link><Link to="/services/$id" params={{ id: 'second-oeuvre' }} className="text-sm text-inverse-muted hover:text-inverse">Second œuvre</Link><Link to="/services/$id" params={{ id: 'finitions' }} className="text-sm text-inverse-muted hover:text-inverse">Finitions</Link><Link to="/services/$id" params={{ id: 'amenagement-et-decoration' }} className="text-sm text-inverse-muted hover:text-inverse">Aménagement et décoration</Link></div></div>
+    <div><h3 className="mb-6 text-sm font-bold uppercase">Nos domaines</h3><div className="grid gap-3">{services.map(service => <Link key={service.id} to="/services/$id" params={{ id: service.id }} className="text-sm text-inverse-muted hover:text-inverse">{service.title}</Link>)}</div></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase">Nous trouver</h3>{offices.map(o => <div key={o.country} className="mb-5 text-sm text-inverse-muted"><strong className="text-inverse">{o.country}</strong><p className="mt-1 leading-6">{o.city} · {o.address}</p>{o.phones[0] && <a className="hover:text-inverse" href={`tel:${o.phones[0].href}`}>{o.phones[0].label}</a>}{'email' in o && o.email && <p><a className="hover:text-inverse" href={`mailto:${o.email}`}>{o.email}</a></p>}</div>)}<Link to="/contacts" className="text-sm hover:underline">Parler de votre projet <ArrowUpRight className="ml-1 inline size-4" /></Link></div>
   </div><div className="border-t border-inverse/15"><div className="site-container flex flex-wrap justify-between gap-3 py-5 text-xs text-inverse-muted"><span>© 2026 ECACI. Tous droits réservés.</span><span>Angré Star 14, Abidjan · Côte d’Ivoire</span></div></div></footer>;
 }
