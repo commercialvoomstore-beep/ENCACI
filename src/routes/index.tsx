@@ -97,7 +97,13 @@ function Home() {
         <Button asChild variant="outline" className="mt-8 h-11 rounded-none border-construction px-6 text-xs font-bold uppercase text-construction hover:bg-construction hover:text-primary-foreground"><a href="https://www.google.com/maps/search/?api=1&query=Angré+Star+14,+Abidjan" target="_blank" rel="noreferrer">Itinéraire <ArrowUpRight className="size-4" /></a></Button>
       </div>
     </div>
-    <iframe title="Localisation d’ECACI — Angré Star 14, Abidjan" src="https://www.google.com/maps?q=Angr%C3%A9+Star+14,+Abidjan,+C%C3%B4te+d%E2%80%99Ivoire&output=embed" className="block h-[100svh] min-h-[480px] w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+    <div className="relative">
+      <iframe title="Localisation d’ECACI — Angré Star 14, Abidjan" src="https://www.google.com/maps?q=loc:5.381176,-3.970167&z=17&hl=fr&output=embed" className="block h-[100svh] min-h-[480px] w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-[calc(100%+6px)] flex-col items-center">
+        <span className="whitespace-nowrap bg-primary px-4 py-2 font-display text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-lg">ECACI</span>
+        <span className="size-0 border-x-8 border-t-8 border-x-transparent border-t-primary" />
+      </div>
+    </div>
     </section>
     <ContactBand />
   </main>;
