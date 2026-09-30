@@ -16,7 +16,7 @@ const heroSlides = [
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
     { title: 'ECACI — Construction et aménagement en Côte d’Ivoire' },
-    { name: 'description', content: 'ECACI, entreprise de construction et d’aménagement à Abidjan, en Côte d’Ivoire : études, gros œuvre, second œuvre, finitions et agencement.' },
+    { name: 'description', content: 'ECACI, Entreprise de Construction et d’Aménagement en Côte d’Ivoire, à Abidjan : études, gros œuvre, second œuvre, finitions et agencement.' },
     { property: 'og:title', content: 'ECACI — Construction et aménagement en Côte d’Ivoire' },
     { property: 'og:description', content: 'Découvrez les services de construction et d’aménagement d’ECACI à Abidjan.' },
     { property: 'og:type', content: 'website' },
