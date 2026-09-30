@@ -27,6 +27,12 @@ export const Route = createFileRoute('/')({
 
 function Home() {
   const mainRef = useRef<HTMLElement>(null);
+  const [slide, setSlide] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), 5000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const root = mainRef.current;
