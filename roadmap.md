@@ -6,3 +6,5 @@
 - [x] Développer les descriptions des cinq services et des 22 prestations, puis vérifier les parcours
 - [x] Adapter la présentation d’ECACI au modèle BuildWall Lite, sans reprendre sa marque ni ses chiffres fictifs
 - [x] Vérifier l’accueil, la navigation et les pages de prestations sur ordinateur et téléphone
+- [x] Enrichir l’accueil avec un parcours projet et des contenus concrets, sans promesses non vérifiées
+- [x] Faire remonter progressivement textes et images de l’accueil au défilement, et vérifier sur ordinateur et mobile
