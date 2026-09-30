@@ -41,7 +41,7 @@ function SubServicePage() {
   const next = service.items[itemIndex + 1];
 
   return <main>
-    <section className="relative flex min-h-[470px] items-end overflow-hidden bg-ink text-inverse md:min-h-[590px]">
+    <section className="relative flex min-h-[440px] items-end overflow-hidden bg-ink text-inverse md:min-h-[520px]">
       <img src={item.image} alt={`Illustration de la prestation ${item.title}`} className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
@@ -52,7 +52,7 @@ function SubServicePage() {
       </div>
     </section>
 
-    <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.25fr_.75fr] lg:gap-20">
+    <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:gap-20">
       <div>
         <p className="eyebrow">Expertise ECACI</p>
         <h2 className="section-title mt-4">Une exécution précise et maîtrisée.</h2>
@@ -65,9 +65,9 @@ function SubServicePage() {
         <div className="mt-12 overflow-hidden"><img src={item.image} alt={`Travaux de ${item.title.toLocaleLowerCase('fr')}`} loading="lazy" className="aspect-[16/8] h-full w-full object-cover" /></div>
       </div>
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
-        <h2 className="font-display text-2xl font-bold">Votre projet entre de bonnes mains</h2>
+        <h2 className="font-display text-2xl font-bold">Pourquoi choisir ECACI ?</h2>
         <ul className="mt-6 space-y-4 text-sm text-inverse-muted">
-          {['Échange sur vos besoins', 'Prise en compte des contraintes du site', 'Définition des travaux envisagés', 'Coordination avec les étapes du projet'].map(entry => <li key={entry} className="flex gap-3"><Check className="size-5 shrink-0 text-highlight" />{entry}</li>)}
+          {['Étude du besoin et des contraintes du site', 'Articulation des différents travaux', 'Choix techniques adaptés au projet', 'Échange sur le périmètre de l’intervention'].map(t => <li key={t} className="flex gap-3"><Check className="size-5 shrink-0 text-highlight" />{t}</li>)}
         </ul>
         <Button asChild className="mt-8 h-12 w-full rounded-none bg-primary font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/contacts">Demander un devis <ArrowUpRight /></Link></Button>
         <a href="tel:+2250100959595" className="mt-4 flex items-center justify-center gap-2 text-sm font-bold text-inverse hover:underline"><Phone className="size-4" />01 00 95 95 95</a>
