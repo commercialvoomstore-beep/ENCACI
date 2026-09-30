@@ -15,19 +15,21 @@ const links = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return <header className="sticky top-0 z-50 border-b border-border bg-background">
-    <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1 text-xs font-semibold"><a href="mailto:contact@ecaci.ci" className="flex shrink-0 items-center gap-2 hover:underline"><Mail className="size-3.5" />contact@ecaci.ci</a><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 hover:underline"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
+    <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1 text-[11px] font-bold uppercase tracking-[0.08em]"><a href="mailto:contact@ecaci.ci" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Mail className="size-3.5" />contact@ecaci.ci</a><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
     <div className="site-container flex h-28 items-center justify-between gap-5">
       <Link to="/" aria-label="ECACI — Accueil" className="flex shrink-0 flex-col items-center leading-none">
         <img src={logoMark} alt="" className="h-14 w-auto object-contain sm:h-16" />
         <span className="mt-1 font-display text-2xl font-extrabold tracking-[0.06em] text-foreground sm:text-[26px]">ECACI</span>
       </Link>
-      <nav aria-label="Navigation principale" className="hidden items-center gap-7 lg:flex">
-        {links.map(link => <Link key={link.to} to={link.to} activeProps={{ className: 'text-construction' }} activeOptions={{ exact: true }} className="text-sm font-semibold text-foreground transition-colors hover:text-construction">{link.label}</Link>)}
+      <nav aria-label="Navigation principale" className="hidden items-center gap-8 lg:flex">
+        {links.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} className="relative pb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/75 transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-construction hover:after:w-full" activeProps={{ className: 'text-construction after:w-full' }}>{link.label}</Link>)}
       </nav>
-      <Button asChild className="hidden h-10 rounded-none bg-primary px-5 text-xs font-bold uppercase text-primary-foreground hover:bg-primary/90 lg:inline-flex"><Link to="/contacts">Demander un devis <ArrowUpRight /></Link></Button>
-      <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(v => !v)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open}>{open ? <X /> : <Menu />}</Button>
+      <div className="flex items-center gap-5">
+        <Button asChild className="hidden h-11 rounded-none bg-primary px-7 text-xs font-bold uppercase tracking-[0.12em] text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md lg:inline-flex"><Link to="/contacts">Demander un devis <ArrowUpRight className="size-4" /></Link></Button>
+        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(v => !v)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open}>{open ? <X /> : <Menu />}</Button>
+      </div>
     </div>
-    {open && <nav aria-label="Navigation mobile" className="border-t border-border bg-background px-6 py-3 lg:hidden">{links.map(link => <Link key={link.to} to={link.to} onClick={() => setOpen(false)} className="block border-b border-border py-3 text-sm font-semibold uppercase">{link.label}</Link>)}</nav>}
+    {open && <nav aria-label="Navigation mobile" className="border-t border-border bg-background px-6 py-3 lg:hidden">{links.map(link => <Link key={link.to} to={link.to} onClick={() => setOpen(false)} className="block border-b border-border py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-colors last:border-b-0 hover:text-construction">{link.label}</Link>)}</nav>}
   </header>;
 }
 
