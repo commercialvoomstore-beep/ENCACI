@@ -1,6 +1,6 @@
 import templateHero from '@/assets/ecaci-template-hero.jpg';
-import logoPng from '@/assets/ecaci-logo.png';
-const logo = { url: logoPng };
+import logoAsset from '@/assets/ecaci-logo-official.png.asset.json';
+const logo = { url: logoAsset.url };
 import study from '@/assets/ecaci-study.jpg';
 import structure from '@/assets/ecaci-structure.jpg';
 import interior from '@/assets/ecaci-interior.jpg';
