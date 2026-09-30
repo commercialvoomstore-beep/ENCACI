@@ -69,8 +69,9 @@ const originalServices = [
 
 // The catalogue follows the six activity families supplied by ECACI. Existing
 // offering IDs stay stable; only offerings moved between families get a new parent.
-type Offering = (typeof originalServices)[number]['items'][number];
+type Offering = { id: string; title: string; detail: string; image: string; scope: string[] };
 type ExtraOffering = Offering;
+type SiteService = { id: string; number: string; title: string; image: string; intro: string; description: string; items: Offering[] };
 const offering = (id: string, title: string, detail: string, image: string, scope: string[]): ExtraOffering => ({ id, title, detail, image, scope });
 
 const studies: ExtraOffering[] = [
@@ -130,7 +131,7 @@ const complementary: ExtraOffering[] = [
 const byId = (group: number, id: string) => originalServices[group]?.items.find(item => item.id === id);
 const pick = (group: number, ids: string[]) => ids.map(id => byId(group, id)).filter((item): item is Offering => Boolean(item));
 
-export const services = [
+export const services: SiteService[] = [
   { ...originalServices[0], description: 'Plans architecturaux, études techniques, relevés de terrain, estimation et démarches : ECACI prépare les décisions nécessaires avant le début des travaux et accompagne le suivi du chantier.', items: [...pick(0, ['conception-architecturale', 'etude-structure-beton-arme', 'permis-de-construire']), ...studies] },
   { ...originalServices[1], description: 'Du chantier préparatoire à l’assainissement, nous réalisons les ouvrages qui portent, protègent et structurent le bâtiment : terrassement, fondations, ossature, maçonnerie, planchers et couverture.', items: [...structureExtras.slice(0, 1), ...pick(1, ['terrassement']), ...structureExtras.slice(1, 2), ...pick(1, ['fondations', 'soubassement-et-dallage']), ...structureExtras.slice(2, 4), ...pick(1, ['elevation-des-murs']), ...structureExtras.slice(4, 5), ...pick(1, ['charpente-et-couverture']), ...structureExtras.slice(5), ...pick(1, ['menuiserie-exterieure'])] },
   { ...originalServices[2], description: 'Distribution intérieure, plomberie, électricité, climatisation et équipements spécialisés rendent le bâtiment fonctionnel. Nous préparons les réseaux et coordonnons les installations selon les besoins du projet.', items: [...pick(2, ['cloisonnement']), ...technicalExtras.slice(0, 1), ...pick(2, ['plomberie', 'electricite', 'climatisation-et-ventilation']), ...technicalExtras.slice(1)] },
