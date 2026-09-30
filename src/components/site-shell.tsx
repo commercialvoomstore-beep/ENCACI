@@ -3,6 +3,7 @@ import { ArrowUpRight, Menu, X, Phone, MapPin, Mail } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { images, offices, services } from '@/lib/site-data';
+import logoMark from '@/assets/ecaci-mark.png';
 
 const links = [
   { to: '/', label: 'Accueil' },
@@ -15,8 +16,11 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return <header className="sticky top-0 z-50 border-b border-border bg-background">
     <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-9 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-1 text-xs font-semibold"><a href="mailto:contact@ecaci.ci" className="flex shrink-0 items-center gap-2 hover:underline"><Mail className="size-3.5" />contact@ecaci.ci</a><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 hover:underline"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
-    <div className="site-container flex h-24 items-center justify-between gap-5">
-      <Link to="/" aria-label="ECACI — Accueil" className="shrink-0"><img src={images.logo} alt="ECACI" className="h-20 w-auto max-w-52 object-contain" /></Link>
+    <div className="site-container flex h-28 items-center justify-between gap-5">
+      <Link to="/" aria-label="ECACI — Accueil" className="flex shrink-0 flex-col items-center leading-none">
+        <img src={logoMark} alt="" className="h-14 w-auto object-contain sm:h-16" />
+        <span className="mt-1 font-display text-2xl font-extrabold tracking-[0.06em] text-foreground sm:text-[26px]">ECACI</span>
+      </Link>
       <nav aria-label="Navigation principale" className="hidden items-center gap-7 lg:flex">
         {links.map(link => <Link key={link.to} to={link.to} activeProps={{ className: 'text-construction' }} activeOptions={{ exact: true }} className="text-sm font-semibold text-foreground transition-colors hover:text-construction">{link.label}</Link>)}
       </nav>
