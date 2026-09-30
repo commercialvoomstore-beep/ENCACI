@@ -62,11 +62,11 @@ function Home() {
         {heroSlides.map((s, i) => <Button key={s.src} variant="ghost" size="icon" type="button" aria-label={`Voir la photo ${i + 1}`} aria-pressed={i === slide} onClick={() => setSlide(i)} className="h-10 w-10 rounded-none p-0 hover:bg-transparent" ><span className={`block h-2 rounded-full transition-all duration-300 ${i === slide ? 'w-7 bg-primary' : 'w-2 bg-inverse/60 group-hover:bg-inverse'}`} /></Button>)}
       </div>
       <div className="pointer-events-none absolute inset-0 bg-home-shade" />
-      <div className="site-container relative z-10 w-full py-16 sm:py-20"><div className="max-w-[570px]">
+      <div className="site-container relative z-10 w-full py-8 min-[360px]:py-16 sm:py-20"><div className="max-w-[570px]">
         <p className="flex items-center gap-3 text-xs font-bold uppercase text-inverse"><span className="h-1 w-8 bg-primary" /> ECACI · Abidjan, Côte d’Ivoire</p>
-        <h1 className="mt-7 font-display text-4xl font-bold leading-[1.12] sm:text-5xl md:text-6xl">Construction et aménagement en Côte d’Ivoire</h1>
-        <p className="mt-6 max-w-lg text-base font-medium leading-7 text-inverse md:text-lg">De l’étude de votre projet aux derniers aménagements, ECACI vous accompagne à chaque étape de vos travaux.</p>
-        <div className="mt-9 flex flex-wrap gap-3"><Button asChild className="h-12 rounded-none bg-primary px-6 text-xs font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/services">Nos services <ArrowRight className="size-4" /></Link></Button><Button asChild className="h-12 rounded-none bg-background px-6 text-xs font-bold uppercase text-foreground hover:bg-background/90"><Link to="/qui-sommes-nous">Découvrir ECACI <ArrowUpRight className="size-4" /></Link></Button></div>
+        <h1 className="mt-5 font-display text-3xl font-bold leading-[1.12] min-[360px]:mt-7 min-[360px]:text-4xl sm:text-5xl md:text-6xl">Construction et aménagement en Côte d’Ivoire</h1>
+        <p className="mt-4 max-w-lg text-base font-medium leading-7 text-inverse min-[360px]:mt-6 md:text-lg">De l’étude de votre projet aux derniers aménagements, ECACI vous accompagne à chaque étape de vos travaux.</p>
+        <div className="mt-6 flex flex-wrap gap-3 min-[360px]:mt-9"><Button asChild className="h-12 rounded-none bg-primary px-6 text-xs font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/services">Nos services <ArrowRight className="size-4" /></Link></Button><Button asChild className="h-12 rounded-none bg-background px-6 text-xs font-bold uppercase text-foreground hover:bg-background/90"><Link to="/qui-sommes-nous">Découvrir ECACI <ArrowUpRight className="size-4" /></Link></Button></div>
       </div></div>
     </section>
 
