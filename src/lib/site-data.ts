@@ -7,7 +7,7 @@ import interior from '@/assets/ecaci-interior.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 
 export const images = { hero: templateHero, logo: logo.url, about: interior };
-export const services = [
+const originalServices: [SiteService, SiteService, SiteService, SiteService, SiteService] = [
   {
     title: 'Études et préparation', number: '01', id: 'etudes-et-preparation', image: study,
     intro: 'Sécuriser votre projet dès sa conception.',
@@ -66,6 +66,80 @@ export const services = [
     ],
   },
 ];
+
+// The catalogue follows the six activity families supplied by ECACI. Existing
+// offering IDs stay stable; only offerings moved between families get a new parent.
+type Offering = { id: string; title: string; detail: string; image: string; scope: string[] };
+type ExtraOffering = Offering;
+type SiteService = { id: string; number: string; title: string; image: string; intro: string; description: string; items: Offering[] };
+const offering = (id: string, title: string, detail: string, image: string, scope: string[]): ExtraOffering => ({ id, title, detail, image, scope });
+
+const studies: ExtraOffering[] = [
+  offering('leve-topographique-et-bornage', 'Levé topographique et bornage', 'Relevés du terrain et repérage des limites de la parcelle pour préparer l’implantation.', study, ['Relevé des niveaux et caractéristiques du terrain', 'Repérage des limites et points de référence', 'Plan topographique utile aux études et à l’implantation']),
+  offering('etude-de-sol-geotechnique', 'Étude de sol (géotechnique)', 'Analyse des caractéristiques du sol pour orienter le choix des fondations.', structure, ['Reconnaissance du terrain et des couches de sol', 'Analyse de la portance et des contraintes géotechniques', 'Préconisations pour le dimensionnement des fondations']),
+  offering('plans-techniques', 'Plans techniques (électricité, plomberie, CVC)', 'Préparation des plans de réseaux et d’équipements avant les travaux.', technical, ['Implantation des circuits électriques et des points d’eau', 'Étude des réseaux de plomberie et de ventilation', 'Coordination des plans techniques avec l’architecture']),
+  offering('metre-et-devis', 'Métré, devis quantitatif et estimatif', 'Évaluation des quantités de travaux et estimation du budget selon les plans.', study, ['Décomposition des ouvrages en postes de travaux', 'Calcul des quantités à partir des plans', 'Établissement d’un estimatif adapté au périmètre du projet']),
+  offering('maitrise-oeuvre-et-suivi', 'Maîtrise d’œuvre et suivi de chantier', 'Organisation et suivi des interventions jusqu’à la réception des travaux.', study, ['Planification des phases et coordination des intervenants', 'Suivi de l’avancement et des points techniques', 'Vérification de la conformité des travaux aux plans']),
+  offering('coordination-securite', 'Coordination sécurité sur chantier', 'Préparation des mesures de santé et de sécurité adaptées aux travaux.', structure, ['Identification des risques liés aux interventions', 'Organisation des accès et des zones de travail', 'Suivi des mesures de prévention sur le chantier']),
+  offering('demarches-administratives', 'Démarches administratives (titre foncier, ACD, raccordements)', 'Accompagnement dans la constitution des dossiers liés au projet et aux raccordements.', study, ['Identification des pièces nécessaires selon le projet', 'Préparation des démarches foncières et administratives', 'Suivi des demandes de raccordement aux réseaux']),
+];
+
+const structureExtras: ExtraOffering[] = [
+  offering('installation-de-chantier', 'Installation de chantier et clôture provisoire', 'Mise en place des accès, zones de travail et protections avant le démarrage.', structure, ['Organisation des accès et des circulations', 'Installation des zones de stockage et de travail', 'Pose de la clôture provisoire et des protections']),
+  offering('demolition-et-debroussaillage', 'Démolition et débroussaillage', 'Libération et préparation du terrain selon les contraintes de l’existant.', structure, ['Reconnaissance des ouvrages et de la végétation', 'Dépose ou démolition des éléments concernés', 'Évacuation des déblais et préparation de l’emprise']),
+  offering('ossature-beton-arme', 'Poteaux, poutres et chaînages (ossature béton armé)', 'Réalisation des éléments porteurs conformément aux plans de structure.', structure, ['Implantation et coffrage des éléments porteurs', 'Pose des armatures suivant les plans de ferraillage', 'Coulage du béton et contrôle des niveaux']),
+  offering('planchers-et-escaliers', 'Planchers et escaliers béton', 'Construction des dalles, planchers à hourdis et escaliers en béton.', structure, ['Préparation des supports, coffrages et étaiements', 'Pose des armatures ou des hourdis selon les plans', 'Coulage et contrôle des dimensions et niveaux']),
+  offering('etancheite', 'Étanchéité (toiture-terrasse, fondations)', 'Protection des ouvrages enterrés et des toitures-terrasses contre les infiltrations.', structure, ['Préparation des supports et traitement des points sensibles', 'Application des systèmes d’étanchéité adaptés', 'Contrôle des relevés et de l’évacuation des eaux']),
+  offering('assainissement', 'Assainissement (fosse septique, puisard, drainage, caniveaux)', 'Mise en place des ouvrages d’évacuation et de gestion des eaux.', structure, ['Étude des écoulements et des contraintes du terrain', 'Réalisation des fosses, puisards et caniveaux', 'Pose des drains et raccordement des évacuations']),
+  offering('citerne-forage-chateau-eau', 'Citerne, forage et château d’eau', 'Solutions de stockage et d’alimentation en eau selon les besoins du site.', structure, ['Étude de l’alimentation et des besoins en eau', 'Implantation des ouvrages de captage ou de stockage', 'Installation des équipements et raccordements nécessaires']),
+];
+
+const technicalExtras: ExtraOffering[] = [
+  offering('cloisons-et-faux-plafonds', 'Cloisons et faux plafonds', 'Création des séparations et plafonds en briques ou plaques de plâtre.', technical, ['Traçage des implantations intérieures', 'Montage des cloisons et des ossatures', 'Pose des plaques et préparation des finitions']),
+  offering('courant-faible', 'Courant faible (réseau, interphone, vidéosurveillance, alarme)', 'Installation des réseaux de communication et équipements de sûreté.', technical, ['Préparation des chemins de câbles et des prises réseau', 'Pose des équipements d’interphonie et de surveillance', 'Raccordement et essais des systèmes']),
+  offering('securite-incendie', 'Sécurité incendie', 'Intégration des équipements de détection et de protection incendie adaptés au bâtiment.', technical, ['Étude des besoins selon les usages des espaces', 'Implantation des détecteurs et équipements de sécurité', 'Essais et vérification du fonctionnement']),
+  offering('energie-solaire-et-secours', 'Énergie solaire, onduleurs et groupe électrogène', 'Étude et mise en place de solutions de production et de secours électrique.', technical, ['Évaluation des besoins et des puissances', 'Installation des équipements de production ou de secours', 'Raccordement, protections et essais de fonctionnement']),
+  offering('chauffe-eau-solaire', 'Chauffe-eau solaire', 'Intégration d’une solution de production d’eau chaude par énergie solaire.', technical, ['Étude des besoins en eau chaude', 'Positionnement des capteurs et du ballon', 'Raccordement hydraulique et mise en service']),
+  offering('ascenseur', 'Ascenseur (pour les immeubles)', 'Préparation et coordination de l’installation d’un ascenseur dans un immeuble.', technical, ['Étude de la gaine et des accès aux niveaux', 'Coordination des réservations et alimentations', 'Installation et essais des équipements']),
+  offering('ferronnerie-serrurerie', 'Ferronnerie, serrurerie, garde-corps et portails', 'Fabrication et pose d’ouvrages métalliques, y compris les portails motorisés.', structure, ['Relevé des dimensions et choix des ouvrages', 'Fabrication et pose des garde-corps et portails', 'Réglage des fermetures et des motorisations prévues']),
+  offering('vitrerie-et-aluminium', 'Vitrerie et aluminium', 'Pose d’ouvrages vitrés et de profilés aluminium adaptés aux ouvertures.', interior, ['Relevé des ouvertures et choix des vitrages', 'Fabrication et installation des ensembles aluminium', 'Contrôle des joints, ouvrants et finitions']),
+];
+
+const finishingExtras: ExtraOffering[] = [
+  offering('chape-et-ragreage', 'Chape et ragréage', 'Préparation des sols pour recevoir les revêtements définitifs.', interior, ['Contrôle des niveaux et de l’état du support', 'Réalisation de la chape ou du ragréage', 'Vérification de la planéité avant la pose']),
+  offering('nettoyage-fin-de-chantier', 'Nettoyage de fin de chantier', 'Remise en propreté des espaces après les interventions.', interior, ['Évacuation des résidus et protections de chantier', 'Nettoyage des sols, vitrages et surfaces', 'Préparation des pièces pour la visite de réception']),
+  offering('reception-et-livraison', 'Réception des travaux et livraison', 'Visite de contrôle et remise de l’ouvrage au terme du chantier.', interior, ['Visite des espaces et vérification des prestations', 'Identification et suivi des éventuelles réserves', 'Remise des espaces et des documents disponibles']),
+];
+
+const exteriorExtras: ExtraOffering[] = [
+  offering('voirie-et-reseaux-divers', 'Voirie et réseaux divers (VRD), parking et pavage', 'Aménagement des accès, stationnements et réseaux extérieurs.', structure, ['Préparation des plateformes et circulations', 'Pose des réseaux et ouvrages de surface', 'Réalisation des parkings, pavages et finitions']),
+  offering('cloture-et-portail', 'Clôture définitive et portail', 'Délimitation et sécurisation de la propriété avec des accès adaptés.', structure, ['Implantation et réalisation des fondations de clôture', 'Élévation de la clôture et des piliers', 'Pose et réglage du portail']),
+  offering('piscine', 'Piscine', 'Étude et construction d’un bassin adapté à la parcelle et à ses usages.', structure, ['Étude de l’implantation et des dimensions', 'Réalisation du bassin et de son étanchéité', 'Installation des réseaux, filtration et abords']),
+  offering('eclairage-exterieur', 'Éclairage extérieur', 'Mise en lumière des accès, façades et espaces paysagers.', technical, ['Définition des zones à éclairer', 'Pose des réseaux et luminaires extérieurs', 'Réglage et essais des installations']),
+];
+
+const complementary: ExtraOffering[] = [
+  offering('renovation-et-rehabilitation', 'Rénovation et réhabilitation', 'Remise en état et adaptation de bâtiments existants à de nouveaux usages.', interior, ['Diagnostic de l’existant et définition des travaux', 'Reprise des éléments dégradés ou inadaptés', 'Coordination des interventions et des finitions']),
+  offering('extension-et-surelevation', 'Extension et surélévation', 'Étude et réalisation d’espaces supplémentaires sur un bâtiment existant.', structure, ['Analyse de la structure et des possibilités du site', 'Conception des nouveaux volumes et raccords', 'Réalisation de l’extension ou de la surélévation']),
+  offering('expertise-et-diagnostic', 'Expertise et diagnostic de bâtiment', 'Évaluation de l’état d’un bâtiment avant travaux ou réhabilitation.', study, ['Inspection visuelle des ouvrages et désordres', 'Identification des points nécessitant une étude', 'Proposition de pistes d’intervention adaptées']),
+  offering('entretien-et-maintenance', 'Entretien et maintenance', 'Interventions planifiées ou ponctuelles pour préserver les ouvrages et équipements.', technical, ['Examen des installations et points d’usure', 'Travaux d’entretien et réparations ciblées', 'Suivi des interventions réalisées']),
+  offering('gestion-immobiliere', 'Gestion immobilière', 'Accompagnement dans le suivi technique et l’entretien des biens immobiliers.', interior, ['État des lieux techniques des biens', 'Planification des interventions nécessaires', 'Suivi des travaux d’entretien et de remise en état']),
+  offering('fourniture-de-materiaux', 'Fourniture de matériaux', 'Recherche et approvisionnement en matériaux adaptés aux travaux.', structure, ['Identification des besoins et spécifications', 'Sélection des matériaux selon le projet', 'Organisation de l’approvisionnement du chantier']),
+  offering('location-engins', 'Location d’engins', 'Mise à disposition d’engins adaptés aux opérations de chantier.', structure, ['Identification des besoins en matériel', 'Choix des engins selon les travaux et accès', 'Organisation de la mise à disposition']),
+];
+
+const byId = (group: number, id: string) => originalServices[group]?.items.find(item => item.id === id);
+const pick = (group: number, ids: string[]) => ids.map(id => byId(group, id)).filter((item): item is Offering => Boolean(item));
+
+export const services: SiteService[] = [
+  { ...originalServices[0], description: 'Plans architecturaux, études techniques, relevés de terrain, estimation et démarches : ECACI prépare les décisions nécessaires avant le début des travaux et accompagne le suivi du chantier.', items: [...pick(0, ['conception-architecturale', 'etude-structure-beton-arme', 'permis-de-construire']), ...studies] },
+  { ...originalServices[1], description: 'Du chantier préparatoire à l’assainissement, nous réalisons les ouvrages qui portent, protègent et structurent le bâtiment : terrassement, fondations, ossature, maçonnerie, planchers et couverture.', items: [...structureExtras.slice(0, 1), ...pick(1, ['terrassement']), ...structureExtras.slice(1, 2), ...pick(1, ['fondations', 'soubassement-et-dallage']), ...structureExtras.slice(2, 4), ...pick(1, ['elevation-des-murs']), ...structureExtras.slice(4, 5), ...pick(1, ['charpente-et-couverture']), ...structureExtras.slice(5), ...pick(1, ['menuiserie-exterieure'])] },
+  { ...originalServices[2], description: 'Distribution intérieure, plomberie, électricité, climatisation et équipements spécialisés rendent le bâtiment fonctionnel. Nous préparons les réseaux et coordonnons les installations selon les besoins du projet.', items: [...pick(2, ['cloisonnement']), ...technicalExtras.slice(0, 1), ...pick(2, ['plomberie', 'electricite', 'climatisation-et-ventilation']), ...technicalExtras.slice(1)] },
+  { ...originalServices[3], description: 'Des supports aux derniers réglages, les finitions donnent leur qualité d’usage aux espaces : enduits, sols, peinture, menuiseries, agencements, décoration et réception des travaux.', items: [...pick(3, ['crepissage-et-enduits']), ...finishingExtras.slice(0, 1), ...pick(3, ['revetements-sols-et-murs', 'peinture', 'appareillage-final', 'menuiserie-interieure']), ...pick(4, ['cuisine-et-dressing', 'amenagement-interieur', 'ameublement-et-decoration-finale']), ...finishingExtras.slice(1)] },
+  { title: 'Extérieur et VRD', number: '05', id: 'exterieur-et-vrd', image: structure, intro: 'Des abords fonctionnels, accueillants et durables.', description: 'Nous aménageons les espaces extérieurs du bâtiment : accès et réseaux, pavage, clôture, piscine, éclairage et paysage, en tenant compte de la configuration du terrain.', items: [...pick(4, ['amenagement-exterieur']), ...exteriorExtras] },
+  { title: 'Services complémentaires', number: '06', id: 'services-complementaires', image: technical, intro: 'Des réponses adaptées aux bâtiments existants et aux besoins du chantier.', description: 'Rénovation, extension, diagnostic, entretien et accompagnement technique complètent nos interventions en construction et aménagement. Chaque demande est étudiée selon la situation de l’ouvrage.', items: complementary },
+];
+export const serviceCount = services.reduce((total, service) => total + service.items.length, 0);
 
 export const serviceInsights: Record<string, string> = {
   'conception-architecturale': 'La conception commence par l’analyse de vos besoins, de la configuration du terrain et des usages attendus. Les plans permettent de visualiser les circulations, les volumes et l’implantation du bâtiment avant de préciser les choix constructifs.',

@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { createFileRoute, Link, notFound, redirect } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
@@ -6,6 +6,12 @@ import { serviceInsights, services } from '@/lib/site-data';
 
 export const Route = createFileRoute('/services/$id/$itemId')({
   loader: ({ params }) => {
+    if (params.id === 'amenagement-et-decoration') {
+      const destination = params.itemId === 'amenagement-exterieur' ? 'exterieur-et-vrd' : 'finitions';
+      if (services.some(service => service.id === destination && service.items.some(item => item.id === params.itemId))) {
+        throw redirect({ to: '/services/$id/$itemId', params: { id: destination, itemId: params.itemId }, replace: true });
+      }
+    }
     const serviceIndex = services.findIndex(service => service.id === params.id);
     const service = services[serviceIndex];
     const itemIndex = service?.items.findIndex(item => item.id === params.itemId) ?? -1;
@@ -56,11 +62,11 @@ function SubServicePage() {
       <div>
         <p className="eyebrow">Expertise ECACI</p>
         <h2 className="section-title mt-4">Une exécution précise et maîtrisée.</h2>
-         <p className="mt-6 text-lg leading-8 text-muted-foreground">{serviceInsights[item.id]}</p>
-         <p className="mt-5 leading-8 text-muted-foreground">Pour définir l’intervention, nous échangeons sur vos attentes, les caractéristiques du site et l’avancement de votre projet. Cette prestation s’inscrit dans l’étape « {service.title} » et peut être envisagée avec les autres travaux nécessaires à votre ouvrage.</p>
+         <p className="mt-6 text-lg leading-8 text-muted-foreground">{serviceInsights[item.id] ?? `${item.detail} Les interventions sont définies en fonction du terrain, des caractéristiques de l’ouvrage et des besoins exprimés pour votre projet.`}</p>
+         <p className="mt-5 leading-8 text-muted-foreground">Pour définir l’intervention, nous échangeons sur vos attentes, les caractéristiques du site et l’avancement de votre projet. Cette prestation s’inscrit dans le domaine « {service.title} » et peut être envisagée avec les autres travaux nécessaires à votre ouvrage.</p>
         <h3 className="mt-12 font-display text-2xl font-bold">Notre intervention comprend</h3>
         <div className="mt-6 grid gap-px bg-border sm:grid-cols-3">
-          {item.scope.map((entry, index) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-construction/40">0{index + 1}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
+          {item.scope.map((entry, index) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-construction/40">{String(index + 1).padStart(2, '0')}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
         </div>
         <div className="mt-12 overflow-hidden"><img src={item.image} alt={`Travaux de ${item.title.toLocaleLowerCase('fr')}`} loading="lazy" className="aspect-[16/8] h-full w-full object-cover" /></div>
       </div>

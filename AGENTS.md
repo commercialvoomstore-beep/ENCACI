@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 
 - Use TanStack file routes with shared ECACI navigation/footer in the root shell; this keeps content pages addressable and consistent.
-- Model service and sub-service pages as nested dynamic routes backed by centralized site data; this keeps all 22 offerings linkable and maintainable.
+- Model service and sub-service pages as nested dynamic routes backed by centralized site data; this keeps all 58 offerings in six domains linkable and maintainable.
 - Keep site content and locally imported ECACI visuals in `src/lib/site-data.ts` and `src/assets`; this keeps source media centralized and avoids broken external assets.
 - Contact form prepares a WhatsApp message for visitor confirmation rather than implying a completed submission; no backend or confirmed email address is connected.
 - Scope scroll-reveal behavior to the home page and progressively enhance only below-fold elements; this keeps server-rendered content visible without JavaScript and respects reduced motion.

@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from '@tanstack/react-router';
+import { createFileRoute, Link, notFound, redirect } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
@@ -6,6 +6,7 @@ import { services } from '@/lib/site-data';
 
 export const Route = createFileRoute('/services/$id/')({
   loader: ({ params }) => {
+    if (params.id === 'amenagement-et-decoration') throw redirect({ to: '/services/$id', params: { id: 'finitions' }, replace: true });
     const index = services.findIndex(s => s.id === params.id);
     if (index === -1) throw notFound();
     return { index };
@@ -40,7 +41,7 @@ function ServicePage() {
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <Link to="/services" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> Tous nos services</Link>
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Étape {s.number} / 05</p>
+        <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Domaine {s.number} / {String(services.length).padStart(2, '0')}</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{s.title}</h1>
         <p className="mt-5 max-w-2xl text-lg text-inverse/90">{s.intro}</p>
       </div>
@@ -71,8 +72,8 @@ function ServicePage() {
     </div></section>
 
     <section className="border-t border-border"><div className="site-container grid gap-px py-8 sm:grid-cols-2">
-      {prev ? <Link to="/services/$id" params={{ id: prev.id }} className="group py-4"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground"><ArrowLeft className="size-4" />Étape précédente</span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{prev.title}</span></Link> : <span />}
-      {next && <Link to="/services/$id" params={{ id: next.id }} className="group py-4 sm:text-right"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground sm:justify-end">Étape suivante<ArrowRight className="size-4" /></span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{next.title}</span></Link>}
+       {prev ? <Link to="/services/$id" params={{ id: prev.id }} className="group py-4"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground"><ArrowLeft className="size-4" />Domaine précédent</span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{prev.title}</span></Link> : <span />}
+       {next && <Link to="/services/$id" params={{ id: next.id }} className="group py-4 sm:text-right"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground sm:justify-end">Domaine suivant<ArrowRight className="size-4" /></span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{next.title}</span></Link>}
     </div></section>
     <ContactBand />
   </main>;
