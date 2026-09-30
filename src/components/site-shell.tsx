@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { ArrowUpRight, Menu, X, Mail, Phone, MapPin } from 'lucide-react';
+import { ArrowUpRight, Menu, X, Phone, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { images, offices } from '@/lib/site-data';
@@ -47,8 +47,8 @@ export function SiteFooter() {
   return <footer className="bg-ink text-inverse"><div className="site-container grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
     <div className="lg:col-span-1"><Link to="/" className="inline-block bg-background p-2"><img src={images.logo} alt="ECACI" className="h-14 w-auto" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-inverse-muted">ECACI, entreprise de construction et d’aménagement basée à Abidjan, en Côte d’Ivoire. Études, travaux, finitions et agencement des espaces.</p></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Navigation</h3><div className="grid gap-3">{links.map(link => <Link key={link.to} to={link.to} className="text-sm text-inverse-muted hover:text-inverse">{link.label}</Link>)}</div></div>
-    <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Horaires</h3><p className="text-sm leading-8 text-inverse-muted">Lundi – Vendredi<br /><strong className="text-inverse">08H00 – 16H30</strong><br />Samedi<br /><strong className="text-inverse">09H00 – 13H00</strong></p></div>
-    <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Nous trouver</h3>{offices.map(o => <div key={o.country} className="mb-5 text-sm text-inverse-muted"><strong className="text-inverse">{o.country}</strong><p className="mt-1 leading-6">{o.city} · {o.address}</p>{o.phones[0] && <a className="hover:text-inverse" href={`tel:${o.phones[0].href}`}>{o.phones[0].label}</a>}</div>)}<a href="mailto:contact@ecaci.com" className="text-sm hover:underline">contact@ecaci.com</a></div>
+    <div><h3 className="mb-6 text-sm font-bold uppercase">Nos domaines</h3><div className="grid gap-3"><Link to="/services/etudes-et-preparation" className="text-sm text-inverse-muted hover:text-inverse">Études et préparation</Link><Link to="/services/gros-oeuvre" className="text-sm text-inverse-muted hover:text-inverse">Gros œuvre</Link><Link to="/services/second-oeuvre" className="text-sm text-inverse-muted hover:text-inverse">Second œuvre</Link><Link to="/services/finitions" className="text-sm text-inverse-muted hover:text-inverse">Finitions</Link><Link to="/services/amenagement-et-decoration" className="text-sm text-inverse-muted hover:text-inverse">Aménagement et décoration</Link></div></div>
+    <div><h3 className="mb-6 text-sm font-bold uppercase">Nous trouver</h3>{offices.map(o => <div key={o.country} className="mb-5 text-sm text-inverse-muted"><strong className="text-inverse">{o.country}</strong><p className="mt-1 leading-6">{o.city} · {o.address}</p>{o.phones[0] && <a className="hover:text-inverse" href={`tel:${o.phones[0].href}`}>{o.phones[0].label}</a>}</div>)}<Link to="/contacts" className="text-sm hover:underline">Parler de votre projet <ArrowUpRight className="ml-1 inline size-4" /></Link></div>
   </div><div className="border-t border-inverse/15"><div className="site-container flex flex-wrap justify-between gap-3 py-5 text-xs text-inverse-muted"><span>© 2026 ECACI. Tous droits réservés.</span><span>Angré Star 14, Abidjan · Côte d’Ivoire</span></div></div></footer>;
 }
 
@@ -61,5 +61,5 @@ export function ContactBand() {
 }
 
 export function OfficeCard({ office }: { office: typeof offices[number] }) {
-  return <div className="border-t-2 border-primary py-6"><p className="eyebrow">ECACI {office.country}</p><h3 className="mt-3 font-display text-3xl font-bold">{office.city}</h3><div className="mt-5 space-y-4 text-sm text-muted-foreground"><p className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-construction" />{office.address}</p>{office.phones.map(p => <a key={p.href} href={`tel:${p.href}`} className="flex items-center gap-3 hover:text-construction"><Phone className="size-5 text-construction" />{p.label}</a>)}<a href="mailto:contact@ecaci.com" className="flex items-center gap-3 hover:text-construction"><Mail className="size-5 text-construction" />contact@ecaci.com</a></div></div>;
+  return <div className="border-t-2 border-primary py-6"><p className="eyebrow">ECACI {office.country}</p><h3 className="mt-3 font-display text-3xl font-bold">{office.city}</h3><div className="mt-5 space-y-4 text-sm text-muted-foreground"><p className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-construction" />{office.address}</p>{office.phones.map(p => <a key={p.href} href={`tel:${p.href}`} className="flex items-center gap-3 hover:text-construction"><Phone className="size-5 text-construction" />{p.label}</a>)}</div></div>;
 }
