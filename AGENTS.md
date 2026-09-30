@@ -13,3 +13,4 @@
 - Model service and sub-service pages as nested dynamic routes backed by centralized site data; this keeps all 22 offerings linkable and maintainable.
 - Keep site content and locally imported ECACI visuals in `src/lib/site-data.ts` and `src/assets`; this keeps source media centralized and avoids broken external assets.
 - Contact form prepares an email in the visitor's mail application rather than implying an unconnected submission service; no backend is connected.
+- Scope scroll-reveal behavior to the home page and progressively enhance only below-fold elements; this keeps server-rendered content visible without JavaScript and respects reduced motion.
