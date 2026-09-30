@@ -11,5 +11,5 @@
 - [x] Harmoniser les cinq étapes et la présentation sur toutes les pages
 - [x] Retirer les coordonnées et horaires non confirmés ; rendre la prise de contact utilisable
 - [x] Vérifier les parcours sur ordinateur et téléphone
-- [ ] Adapter l’accueil aux écrans Android et iPhone, notamment le cadrage des trois photos et les images des services
-- [ ] Vérifier visuellement l’accueil et le diaporama à plusieurs largeurs mobiles et sur ordinateur
+- [x] Adapter l’accueil aux écrans Android et iPhone, notamment le cadrage des trois photos et les images des services
+- [x] Vérifier visuellement l’accueil et le diaporama à plusieurs largeurs mobiles et sur ordinateur
