@@ -14,7 +14,7 @@ const links = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return <header className="sticky top-0 z-50 border-b border-border bg-background">
-    <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-9 items-center justify-between gap-4 py-1 text-xs font-semibold"><span>ECACI · Construction & aménagement à Abidjan</span><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 hover:underline"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
+    <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-9 items-center justify-end gap-4 py-1 text-xs font-semibold"><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 hover:underline"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
     <div className="site-container flex h-20 items-center justify-between gap-5">
       <Link to="/" aria-label="ECACI — Accueil" className="shrink-0"><img src={images.logo} alt="ECACI" className="h-14 w-auto max-w-36 object-contain" /></Link>
       <nav aria-label="Navigation principale" className="hidden items-center gap-7 lg:flex">
