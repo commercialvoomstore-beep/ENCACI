@@ -8,3 +8,6 @@
 - [x] Vérifier l’accueil, la navigation et les pages de prestations sur ordinateur et téléphone
 - [x] Enrichir l’accueil avec un parcours projet et des contenus concrets, sans promesses non vérifiées
 - [x] Faire remonter progressivement textes et images de l’accueil au défilement, et vérifier sur ordinateur et mobile
+- [x] Harmoniser les cinq étapes et la présentation sur toutes les pages
+- [x] Retirer les coordonnées et horaires non confirmés ; rendre la prise de contact utilisable
+- [x] Vérifier les parcours sur ordinateur et téléphone
