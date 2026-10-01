@@ -14,6 +14,7 @@ import { Route as ContactsRouteImport } from './routes/contacts'
 import { Route as QuiSommesNousRouteImport } from './routes/qui-sommes-nous'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesIdRouteImport } from './routes/services.$id'
+import { Route as ServicesAmenagementTerrainTerrassementRouteImport } from './routes/services.amenagement-terrain-terrassement'
 import { Route as ServicesIdIndexRouteImport } from './routes/services.$id.index'
 import { Route as ServicesIdItemIdRouteImport } from './routes/services.$id.$itemId'
 
@@ -42,6 +43,12 @@ const ServicesIdRoute = ServicesIdRouteImport.update({
   path: '/services/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesAmenagementTerrainTerrassementRoute =
+  ServicesAmenagementTerrainTerrassementRouteImport.update({
+    id: '/services/amenagement-terrain-terrassement',
+    path: '/services/amenagement-terrain-terrassement',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesIdIndexRoute = ServicesIdIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/contacts': typeof ContactsRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
   '/services/$id': typeof ServicesIdRouteWithChildren
+  '/services/amenagement-terrain-terrassement': typeof ServicesAmenagementTerrainTerrassementRoute
   '/services/': typeof ServicesIndexRoute
   '/services/$id/$itemId': typeof ServicesIdItemIdRoute
   '/services/$id/': typeof ServicesIdIndexRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/services/amenagement-terrain-terrassement': typeof ServicesAmenagementTerrainTerrassementRoute
   '/services': typeof ServicesIndexRoute
   '/services/$id/$itemId': typeof ServicesIdItemIdRoute
   '/services/$id': typeof ServicesIdIndexRoute
@@ -76,6 +85,7 @@ export interface FileRoutesById {
   '/contacts': typeof ContactsRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
   '/services/$id': typeof ServicesIdRouteWithChildren
+  '/services/amenagement-terrain-terrassement': typeof ServicesAmenagementTerrainTerrassementRoute
   '/services/': typeof ServicesIndexRoute
   '/services/$id/$itemId': typeof ServicesIdItemIdRoute
   '/services/$id/': typeof ServicesIdIndexRoute
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/contacts'
     | '/qui-sommes-nous'
     | '/services/$id'
+    | '/services/amenagement-terrain-terrassement'
     | '/services/'
     | '/services/$id/$itemId'
     | '/services/$id/'
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/contacts'
     | '/qui-sommes-nous'
+    | '/services/amenagement-terrain-terrassement'
     | '/services'
     | '/services/$id/$itemId'
     | '/services/$id'
@@ -104,6 +116,7 @@ export interface FileRouteTypes {
     | '/contacts'
     | '/qui-sommes-nous'
     | '/services/$id'
+    | '/services/amenagement-terrain-terrassement'
     | '/services/'
     | '/services/$id/$itemId'
     | '/services/$id/'
@@ -114,6 +127,7 @@ export interface RootRouteChildren {
   ContactsRoute: typeof ContactsRoute
   QuiSommesNousRoute: typeof QuiSommesNousRoute
   ServicesIdRoute: typeof ServicesIdRouteWithChildren
+  ServicesAmenagementTerrainTerrassementRoute: typeof ServicesAmenagementTerrainTerrassementRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
@@ -154,6 +168,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/amenagement-terrain-terrassement': {
+      id: '/services/amenagement-terrain-terrassement'
+      path: '/services/amenagement-terrain-terrassement'
+      fullPath: '/services/amenagement-terrain-terrassement'
+      preLoaderRoute: typeof ServicesAmenagementTerrainTerrassementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/$id/': {
       id: '/services/$id/'
       path: '/'
@@ -190,6 +211,8 @@ const rootRouteChildren: RootRouteChildren = {
   ContactsRoute: ContactsRoute,
   QuiSommesNousRoute: QuiSommesNousRoute,
   ServicesIdRoute: ServicesIdRouteWithChildren,
+  ServicesAmenagementTerrainTerrassementRoute:
+    ServicesAmenagementTerrainTerrassementRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
