@@ -69,7 +69,7 @@ function Home() {
 
   return <main ref={mainRef}>
     <section className="relative flex min-h-[560px] items-center overflow-hidden bg-ink text-inverse md:min-h-[580px]">
-      {heroSlides.map((s, i) => <img key={s.src} src={s.src} alt={s.alt} width={1600} height={900} fetchPriority={i === 0 ? 'high' : undefined} aria-hidden={i === slide ? undefined : true} className={`absolute inset-0 h-full w-full object-cover ${s.position} transition-opacity duration-1000 motion-reduce:transition-none ${i === slide ? 'opacity-100' : 'opacity-0'}`} />)}
+      {heroSlides.map((s, i) => <img key={s.src} src={s.src} alt={s.alt} width={1600} height={900} fetchPriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" aria-hidden={i === slide ? undefined : true} className={`absolute inset-0 h-full w-full object-cover ${s.position} transition-opacity duration-1000 motion-reduce:transition-none ${i === slide ? 'opacity-100' : 'opacity-0'}`} />)}
       <div className="absolute bottom-4 right-4 z-20 flex gap-1 sm:bottom-6 sm:right-6" role="group" aria-label="Photos d’accueil">
         {heroSlides.map((s, i) => <Button key={s.src} variant="ghost" size="icon" type="button" aria-label={`Voir la photo ${i + 1}`} aria-pressed={i === slide} onClick={() => setSlide(i)} className="h-10 w-10 rounded-none p-0 hover:bg-transparent" ><span className={`block h-2 rounded-full transition-all duration-300 ${i === slide ? 'w-7 bg-primary' : 'w-2 bg-inverse/60 group-hover:bg-inverse'}`} /></Button>)}
       </div>
