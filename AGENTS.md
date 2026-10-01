@@ -16,3 +16,4 @@
 - Contact form prepares a WhatsApp message for visitor confirmation rather than implying a completed submission; no backend or confirmed email address is connected.
 - Scope scroll-reveal behavior to the home page and progressively enhance only below-fold elements; this keeps server-rendered content visible without JavaScript and respects reduced motion.
 - Keep the public sitemap aligned with the six service families and their leaf pages; static discoverability does not depend on client rendering.
+- Remaining offering pages use generated SEO content and a central related-offerings map in `src/lib/extra-content.ts`; one template keeps internal linking consistent across all 58 pages.

@@ -6,8 +6,11 @@ import { ContactBand } from '@/components/site-shell';
 import { serviceInsights, services } from '@/lib/site-data';
 import { subServiceContent } from '@/lib/subservice-content';
 import { grosOeuvreContent } from '@/lib/gros-oeuvre-content';
+import { extraContent, relatedOfferings } from '@/lib/extra-content';
 
 const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+const getEnrichment = (serviceId: string, itemId: string) =>
+  subServiceContent[itemId] ?? (serviceId === 'gros-oeuvre' ? grosOeuvreContent[itemId] : undefined) ?? extraContent[itemId];
 
 export const Route = createFileRoute('/services/$id/$itemId')({
   loader: ({ params }) => {
@@ -27,7 +30,7 @@ export const Route = createFileRoute('/services/$id/$itemId')({
     const service = loaderData ? services[loaderData.serviceIndex] : undefined;
     const item = service && loaderData ? service.items[loaderData.itemIndex] : undefined;
     if (!service || !item) return { meta: [{ title: 'Prestation introuvable — ECACI' }, { name: 'robots', content: 'noindex' }] };
-    const enrichment = subServiceContent[item.id] ?? (service.id === 'gros-oeuvre' ? grosOeuvreContent[item.id] : undefined);
+    const enrichment = getEnrichment(service.id, item.id);
     const title = enrichment?.seoTitle ?? `${item.title} à Abidjan — ECACI`;
     const description = enrichment?.metaDescription ?? `${item.detail} Découvrez l’accompagnement professionnel d’ECACI à Abidjan.`;
     const url = `${SITE_URL}/services/${service.id}/${item.id}`;
@@ -63,7 +66,11 @@ function SubServicePage() {
   if (!service || !item) return null;
   const previous = service.items[itemIndex - 1];
   const next = service.items[itemIndex + 1];
-  const enrichment = subServiceContent[item.id] ?? (service.id === 'gros-oeuvre' ? grosOeuvreContent[item.id] : undefined);
+  const enrichment = getEnrichment(service.id, item.id);
+  const related = (relatedOfferings[item.id] ?? []).flatMap(rid => {
+    for (const s of services) { const it = s.items.find(i => i.id === rid); if (it) return [{ serviceId: s.id, serviceTitle: s.title, item: it }]; }
+    return [];
+  });
   const heroTitle = enrichment?.h1 ?? item.title;
   const heroLead = enrichment?.tagline ?? item.detail;
   const lead = enrichment?.intro ?? serviceInsights[item.id] ?? `${item.detail} Les interventions sont définies en fonction du terrain, des caractéristiques de l’ouvrage et des besoins exprimés pour votre projet.`;
@@ -115,30 +122,13 @@ function SubServicePage() {
             </ul>
           </>
         )}
-        {['demarches-administratives', 'leve-topographique-et-bornage', 'permis-de-construire', 'plans-techniques'].includes(item.id) && (
+        {related.length > 0 && (
           <div className="mt-10 border-t border-border pt-8">
-            <h3 className="font-display text-xl font-bold">Prestations liées</h3>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-construction">
-              {[
-                { id: 'demarches-administratives', label: 'Titre foncier, ACD et raccordements à Abidjan' },
-                { id: 'leve-topographique-et-bornage', label: 'Levé topographique et bornage' },
-                { id: 'permis-de-construire', label: 'Obtention du permis de construire' },
-              ].filter(related => related.id !== item.id).map(related => <Link key={related.id} to="/services/$id/$itemId" params={{ id: service.id, itemId: related.id }} className="hover:underline">{related.label} <ArrowUpRight className="inline size-4" /></Link>)}
-              {item.id === 'leve-topographique-et-bornage' && <Link to="/services/$id/$itemId" params={{ id: 'gros-oeuvre', itemId: 'terrassement' }} className="hover:underline">Terrassement et nivellement <ArrowUpRight className="inline size-4" /></Link>}
+            <h3 className="font-display text-xl font-bold">Prestations liées à Abidjan</h3>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {related.map(r => <Link key={r.item.id} to="/services/$id/$itemId" params={{ id: r.serviceId, itemId: r.item.id }} className="group flex items-start justify-between gap-3 border border-border p-4 hover:border-primary hover:bg-accent"><span><span className="block text-xs font-bold uppercase tracking-wide text-muted-foreground">{r.serviceTitle}</span><span className="mt-1 block text-sm font-semibold">{r.item.title}</span></span><ArrowUpRight className="size-4 shrink-0 text-construction" /></Link>)}
             </div>
-          </div>
-        )}
-        {item.id === 'terrassement' && service.id === 'gros-oeuvre' && (
-          <div className="mt-10 border-t border-border pt-8">
-            <h3 className="font-display text-xl font-bold">Prestations liées</h3>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-construction">
-              {[
-                { id: 'demolition-et-debroussaillage', label: 'Démolition et débroussaillage', domain: 'gros-oeuvre' },
-                { id: 'leve-topographique-et-bornage', label: 'Levé topographique et bornage', domain: 'etudes-et-preparation' },
-                { id: 'fondations', label: 'Fondations', domain: 'gros-oeuvre' },
-                { id: 'assainissement', label: 'Assainissement', domain: 'gros-oeuvre' },
-              ].map(related => <Link key={related.id} to="/services/$id/$itemId" params={{ id: related.domain, itemId: related.id }} className="hover:underline">{related.label} <ArrowUpRight className="inline size-4" /></Link>)}
-            </div>
+            <p className="mt-5 text-sm leading-7 text-muted-foreground">Découvrez toutes nos prestations du domaine <Link to="/services/$id" params={{ id: service.id }} className="font-semibold text-construction underline underline-offset-4">{service.title}</Link> ou l’ensemble de <Link to="/services" className="font-semibold text-construction underline underline-offset-4">nos services de construction à Abidjan</Link>.</p>
           </div>
         )}
         <div className="mt-12 overflow-hidden"><img src={item.image} alt={`Travaux de ${item.title.toLocaleLowerCase('fr')}`} loading="lazy" className="aspect-[16/8] h-full w-full object-cover" /></div>
