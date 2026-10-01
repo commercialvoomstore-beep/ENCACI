@@ -32,7 +32,7 @@ export const Route = createFileRoute('/services/$id/$itemId')({
     if (!service || !item) return { meta: [{ title: 'Prestation introuvable — ECACI' }, { name: 'robots', content: 'noindex' }] };
     const enrichment = getEnrichment(service.id, item.id);
     const title = enrichment?.seoTitle ?? `${item.title} à Abidjan — ECACI`;
-    const description = enrichment?.metaDescription ?? `${item.detail} Découvrez l’accompagnement professionnel d’ECACI à Abidjan.`;
+    const description = `${enrichment?.metaDescription ?? `${item.detail} Découvrez l’accompagnement professionnel d’ECACI à Abidjan.`} Intervention à Abidjan et partout en Côte d’Ivoire.`;
     const url = `${SITE_URL}/services/${service.id}/${item.id}`;
     return { meta: [
       { title }, { name: 'description', content: description },
@@ -83,7 +83,8 @@ function SubServicePage() {
         <Link to="/services/$id" params={{ id: service.id }} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> {service.title}</Link>
         <p className="mt-7 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Prestation {String(itemIndex + 1).padStart(2, '0')} / {String(service.items.length).padStart(2, '0')}</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{heroTitle}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-inverse/90">{heroLead}</p>
+         <p className="mt-5 max-w-2xl text-lg leading-8 text-inverse/90">{heroLead}</p>
+         <p className="mt-3 text-sm font-semibold text-inverse/90">ECACI intervient à Abidjan et partout en Côte d’Ivoire.</p>
       </div>
     </section>
 
@@ -124,7 +125,7 @@ function SubServicePage() {
         )}
         {related.length > 0 && (
           <div className="mt-10 border-t border-border pt-8">
-            <h3 className="font-display text-xl font-bold">Prestations liées à Abidjan</h3>
+             <h3 className="font-display text-xl font-bold">Prestations liées à Abidjan et partout en Côte d’Ivoire</h3>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {related.map(r => <Link key={r.item.id} to="/services/$id/$itemId" params={{ id: r.serviceId, itemId: r.item.id }} className="group flex items-start justify-between gap-3 border border-border p-4 hover:border-primary hover:bg-accent"><span><span className="block text-xs font-bold uppercase tracking-wide text-muted-foreground">{r.serviceTitle}</span><span className="mt-1 block text-sm font-semibold">{r.item.title}</span></span><ArrowUpRight className="size-4 shrink-0 text-construction" /></Link>)}
             </div>
