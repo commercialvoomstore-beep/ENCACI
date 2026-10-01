@@ -15,5 +15,5 @@
 - [x] Vérifier visuellement l’accueil et le diaporama à plusieurs largeurs mobiles et sur ordinateur
 - [x] Compléter les pages de services et prestations selon la liste de 58 activités du document joint, avec les six domaines et leurs liens.
 - [x] Enrichir la page Démarches administratives avec le contenu transmis, relier les prestations voisines et déclarer les pages dans le sitemap.
-- [ ] Enrichir les prestations de gros œuvre transmises et relier le terrassement aux étapes voisines.
-- [ ] Vérifier l’icône ECACI dans l’onglet et le parcours des nouvelles pages.
+- [x] Enrichir les prestations de gros œuvre transmises et relier le terrassement aux étapes voisines.
+- [x] Vérifier l’icône ECACI dans l’onglet et le parcours des nouvelles pages.
