@@ -124,6 +124,20 @@ function SubServicePage() {
                 { id: 'leve-topographique-et-bornage', label: 'Levé topographique et bornage' },
                 { id: 'permis-de-construire', label: 'Obtention du permis de construire' },
               ].filter(related => related.id !== item.id).map(related => <Link key={related.id} to="/services/$id/$itemId" params={{ id: service.id, itemId: related.id }} className="hover:underline">{related.label} <ArrowUpRight className="inline size-4" /></Link>)}
+              {item.id === 'leve-topographique-et-bornage' && <Link to="/services/$id/$itemId" params={{ id: 'gros-oeuvre', itemId: 'terrassement' }} className="hover:underline">Terrassement et nivellement <ArrowUpRight className="inline size-4" /></Link>}
+            </div>
+          </div>
+        )}
+        {item.id === 'terrassement' && service.id === 'gros-oeuvre' && (
+          <div className="mt-10 border-t border-border pt-8">
+            <h3 className="font-display text-xl font-bold">Prestations liées</h3>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-construction">
+              {[
+                { id: 'demolition-et-debroussaillage', label: 'Démolition et débroussaillage', domain: 'gros-oeuvre' },
+                { id: 'leve-topographique-et-bornage', label: 'Levé topographique et bornage', domain: 'etudes-et-preparation' },
+                { id: 'fondations', label: 'Fondations', domain: 'gros-oeuvre' },
+                { id: 'assainissement', label: 'Assainissement', domain: 'gros-oeuvre' },
+              ].map(related => <Link key={related.id} to="/services/$id/$itemId" params={{ id: related.domain, itemId: related.id }} className="hover:underline">{related.label} <ArrowUpRight className="inline size-4" /></Link>)}
             </div>
           </div>
         )}
