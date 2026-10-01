@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { serviceInsights, services } from '@/lib/site-data';
 import { subServiceContent } from '@/lib/subservice-content';
+import { grosOeuvreContent } from '@/lib/gros-oeuvre-content';
 
 const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
 
@@ -26,7 +27,7 @@ export const Route = createFileRoute('/services/$id/$itemId')({
     const service = loaderData ? services[loaderData.serviceIndex] : undefined;
     const item = service && loaderData ? service.items[loaderData.itemIndex] : undefined;
     if (!service || !item) return { meta: [{ title: 'Prestation introuvable — ECACI' }, { name: 'robots', content: 'noindex' }] };
-    const enrichment = subServiceContent[item.id];
+    const enrichment = subServiceContent[item.id] ?? (service.id === 'gros-oeuvre' ? grosOeuvreContent[item.id] : undefined);
     const title = enrichment?.seoTitle ?? `${item.title} à Abidjan — ECACI`;
     const description = enrichment?.metaDescription ?? `${item.detail} Découvrez l’accompagnement professionnel d’ECACI à Abidjan.`;
     const url = `${SITE_URL}/services/${service.id}/${item.id}`;
@@ -62,7 +63,7 @@ function SubServicePage() {
   if (!service || !item) return null;
   const previous = service.items[itemIndex - 1];
   const next = service.items[itemIndex + 1];
-  const enrichment = subServiceContent[item.id];
+  const enrichment = subServiceContent[item.id] ?? (service.id === 'gros-oeuvre' ? grosOeuvreContent[item.id] : undefined);
   const heroTitle = enrichment?.h1 ?? item.title;
   const heroLead = enrichment?.tagline ?? item.detail;
   const lead = enrichment?.intro ?? serviceInsights[item.id] ?? `${item.detail} Les interventions sont définies en fonction du terrain, des caractéristiques de l’ouvrage et des besoins exprimés pour votre projet.`;
@@ -98,6 +99,14 @@ function SubServicePage() {
             ? enrichment.scope.map((entry, index) => <div key={entry.title} className="bg-background p-6"><span className="font-display text-3xl font-bold text-construction/40">{String(index + 1).padStart(2, '0')}</span><p className="mt-5 text-sm font-semibold leading-6">{entry.title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{entry.detail}</p></div>)
             : item.scope.map((entry, index) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-construction/40">{String(index + 1).padStart(2, '0')}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
         </div>
+        {enrichment?.glossaryTitle && enrichment.glossary && (
+          <div className="mt-12 border-l-4 border-primary bg-secondary p-6 md:p-8">
+            <h3 className="font-display text-xl font-bold">{enrichment.glossaryTitle}</h3>
+            <ul className="mt-5 space-y-3 text-sm leading-7 text-muted-foreground">
+              {enrichment.glossary.map(entry => <li key={entry}>{entry}</li>)}
+            </ul>
+          </div>
+        )}
         {enrichment && (
           <>
             <h3 className="mt-12 font-display text-2xl font-bold">{enrichment.benefitsTitle}</h3>

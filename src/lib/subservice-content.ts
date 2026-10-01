@@ -10,6 +10,8 @@ export type SubServiceEnrichment = {
   audienceTitle: string;
   audience: string;
   scope: { title: string; detail: string }[];
+  glossaryTitle?: string;
+  glossary?: string[];
   benefitsTitle: string;
   benefits: string[];
   faq: { q: string; a: string }[];
