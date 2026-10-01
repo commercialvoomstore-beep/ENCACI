@@ -14,10 +14,10 @@ export const Route = createFileRoute('/services/$id/')({
   head: ({ loaderData }) => {
     const s = loaderData ? services[loaderData.index] : undefined;
     if (!s) return { meta: [{ title: 'Service introuvable — ECACI' }, { name: 'robots', content: 'noindex' }] };
-    const title = `${s.title} — Services ECACI Abidjan`;
+    const title = `${s.title} — ECACI Abidjan et Côte d’Ivoire`;
     return { meta: [
-      { title }, { name: 'description', content: s.description },
-      { property: 'og:title', content: title }, { property: 'og:description', content: s.description },
+       { title }, { name: 'description', content: `${s.description} ECACI intervient à Abidjan et partout en Côte d’Ivoire.` },
+       { property: 'og:title', content: title }, { property: 'og:description', content: `${s.description} À Abidjan et partout en Côte d’Ivoire.` },
       { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
     ] };
   },
@@ -43,7 +43,7 @@ function ServicePage() {
         <Link to="/services" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> Tous nos services</Link>
         <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Domaine {s.number} / {String(services.length).padStart(2, '0')}</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{s.title}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-inverse/90">{s.intro}</p>
+         <p className="mt-5 max-w-2xl text-lg text-inverse/90">{s.intro} À Abidjan et partout en Côte d’Ivoire.</p>
       </div>
     </section>
 
