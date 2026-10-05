@@ -2,9 +2,9 @@
 - [x] Relier les sous-services depuis chaque service principal
 - [x] Créer les pages dédiées et leur navigation
 - [x] Vérifier les parcours sur ordinateur et mobile
-- [x] Préciser le positionnement construction et aménagement d’ECACI en Côte d’Ivoire sur les pages principales
+- [x] Préciser le positionnement construction et aménagement d’ENCACI en Côte d’Ivoire sur les pages principales
 - [x] Développer les descriptions des cinq services et des 22 prestations, puis vérifier les parcours
-- [x] Adapter la présentation d’ECACI au modèle BuildWall Lite, sans reprendre sa marque ni ses chiffres fictifs
+- [x] Adapter la présentation d’ENCACI au modèle BuildWall Lite, sans reprendre sa marque ni ses chiffres fictifs
 - [x] Vérifier l’accueil, la navigation et les pages de prestations sur ordinateur et téléphone
 - [x] Enrichir l’accueil avec un parcours projet et des contenus concrets, sans promesses non vérifiées
 - [x] Faire remonter progressivement textes et images de l’accueil au défilement, et vérifier sur ordinateur et mobile
@@ -16,4 +16,4 @@
 - [x] Compléter les pages de services et prestations selon la liste de 58 activités du document joint, avec les six domaines et leurs liens.
 - [x] Enrichir la page Démarches administratives avec le contenu transmis, relier les prestations voisines et déclarer les pages dans le sitemap.
 - [x] Enrichir les prestations de gros œuvre transmises et relier le terrassement aux étapes voisines.
-- [x] Vérifier l’icône ECACI dans l’onglet et le parcours des nouvelles pages.
+- [x] Vérifier l’icône ENCACI dans l’onglet et le parcours des nouvelles pages.

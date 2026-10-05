@@ -3,7 +3,7 @@ import { ArrowUpRight, Menu, X, Phone, MapPin, Mail } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { images, offices, services } from '@/lib/site-data';
-import officialLogo from '@/assets/ecaci-logo-official.png.asset.json';
+import officialLogo from '@/assets/encaci-logo-official.png';
 
 const links = [
   { to: '/', label: 'Accueil' },
@@ -15,10 +15,10 @@ const links = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return <header className="sticky top-0 z-50 border-b border-border bg-background">
-    <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1 text-[11px] font-bold uppercase tracking-[0.08em]"><a href="mailto:contact@ecaci.ci" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Mail className="size-3.5" />contact@ecaci.ci</a><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
+    <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1 text-[11px] font-bold uppercase tracking-[0.08em]"><a href="mailto:contact@encaci.ci" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Mail className="size-3.5" />contact@encaci.ci</a><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
     <div className="site-container flex h-28 items-center justify-between gap-5">
-      <Link to="/" aria-label="ECACI — Accueil" className="flex shrink-0 items-center">
-        <img src={officialLogo.url} alt="ECACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" className="h-20 w-auto object-contain sm:h-24" />
+      <Link to="/" aria-label="ENCACI — Accueil" className="flex shrink-0 items-center">
+        <img src={officialLogo.url} alt="ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" className="h-20 w-auto object-contain sm:h-24" />
       </Link>
       <nav aria-label="Navigation principale" className="hidden items-center gap-8 lg:flex">
         {links.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} className="relative pb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/75 transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-construction hover:after:w-full" activeProps={{ className: 'text-construction after:w-full' }}>{link.label}</Link>)}
@@ -35,10 +35,10 @@ export function SiteHeader() {
 export function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/2250100959595?text=Bonjour%20ECACI%2C%20je%20souhaite%20un%20renseignement%20sur%20vos%20services."
+      href="https://wa.me/2250100959595?text=Bonjour%20ENCACI%2C%20je%20souhaite%20un%20renseignement%20sur%20vos%20services."
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Contactez ECACI sur WhatsApp"
+      aria-label="Contactez ENCACI sur WhatsApp"
       className="whatsapp-float"
     >
       <svg viewBox="0 0 32 32" aria-hidden="true" className="size-7 fill-current">
@@ -50,11 +50,11 @@ export function WhatsAppFloat() {
 
 export function SiteFooter() {
   return <footer className="bg-ink text-inverse"><div className="site-container grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
-    <div className="lg:col-span-1"><Link to="/" className="inline-block bg-background p-2"><img src={images.logo} alt="ECACI" className="h-14 w-auto" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-inverse-muted"><strong className="font-semibold text-inverse">ECACI</strong> — Entreprise de Construction et d’Aménagement en Côte d’Ivoire. Basée à Abidjan, ECACI intervient à Abidjan et partout en Côte d’Ivoire.</p></div>
+    <div className="lg:col-span-1"><Link to="/" className="inline-block bg-background p-2"><img src={images.logo} alt="ENCACI" className="h-14 w-auto" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-inverse-muted"><strong className="font-semibold text-inverse">ENCACI</strong> — Entreprise de Construction et d’Aménagement en Côte d’Ivoire. Basée à Abidjan, ENCACI intervient à Abidjan et partout en Côte d’Ivoire.</p></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Navigation</h3><div className="grid gap-3">{links.map(link => <Link key={link.to} to={link.to} className="text-sm text-inverse-muted hover:text-inverse">{link.label}</Link>)}</div></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase">Nos domaines</h3><div className="grid gap-3">{services.map(service => <Link key={service.id} to="/services/$id" params={{ id: service.id }} className="text-sm text-inverse-muted hover:text-inverse">{service.title}</Link>)}</div></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase">Nous trouver</h3>{offices.map(o => <div key={o.country} className="mb-5 text-sm text-inverse-muted"><strong className="text-inverse">{o.country}</strong><p className="mt-1 leading-6">{o.city} · {o.address}</p>{o.phones[0] && <a className="hover:text-inverse" href={`tel:${o.phones[0].href}`}>{o.phones[0].label}</a>}{'email' in o && o.email && <p><a className="hover:text-inverse" href={`mailto:${o.email}`}>{o.email}</a></p>}</div>)}<Link to="/contacts" className="text-sm hover:underline">Parler de votre projet <ArrowUpRight className="ml-1 inline size-4" /></Link></div>
-  </div><div className="border-t border-inverse/15"><div className="site-container flex flex-wrap justify-between gap-3 py-5 text-xs text-inverse-muted"><span>© 2026 ECACI. Tous droits réservés.</span><span>Angré Star 14, Abidjan · Côte d’Ivoire</span></div></div></footer>;
+  </div><div className="border-t border-inverse/15"><div className="site-container flex flex-wrap justify-between gap-3 py-5 text-xs text-inverse-muted"><span>© 2026 ENCACI. Tous droits réservés.</span><span>Angré Star 14, Abidjan · Côte d’Ivoire</span></div></div></footer>;
 }
 
 export function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
@@ -66,5 +66,5 @@ export function ContactBand() {
 }
 
 export function OfficeCard({ office }: { office: typeof offices[number] }) {
-  return <div className="border-t-2 border-primary py-6"><p className="eyebrow">ECACI {office.country}</p><h3 className="mt-3 font-display text-3xl font-bold">{office.city}</h3><div className="mt-5 space-y-4 text-sm text-muted-foreground"><p className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-construction" />{office.address}</p>{office.phones.map(p => <a key={p.href} href={`tel:${p.href}`} className="flex items-center gap-3 hover:text-construction"><Phone className="size-5 text-construction" />{p.label}</a>)}{'email' in office && office.email && <a href={`mailto:${office.email}`} className="flex items-center gap-3 hover:text-construction"><Mail className="size-5 text-construction" />{office.email}</a>}</div></div>;
+  return <div className="border-t-2 border-primary py-6"><p className="eyebrow">ENCACI {office.country}</p><h3 className="mt-3 font-display text-3xl font-bold">{office.city}</h3><div className="mt-5 space-y-4 text-sm text-muted-foreground"><p className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-construction" />{office.address}</p>{office.phones.map(p => <a key={p.href} href={`tel:${p.href}`} className="flex items-center gap-3 hover:text-construction"><Phone className="size-5 text-construction" />{p.label}</a>)}{'email' in office && office.email && <a href={`mailto:${office.email}`} className="flex items-center gap-3 hover:text-construction"><Mail className="size-5 text-construction" />{office.email}</a>}</div></div>;
 }

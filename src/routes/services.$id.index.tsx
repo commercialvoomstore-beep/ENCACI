@@ -13,10 +13,10 @@ export const Route = createFileRoute('/services/$id/')({
   },
   head: ({ loaderData }) => {
     const s = loaderData ? services[loaderData.index] : undefined;
-    if (!s) return { meta: [{ title: 'Service introuvable — ECACI' }, { name: 'robots', content: 'noindex' }] };
-    const title = `${s.title} — ECACI Abidjan et Côte d’Ivoire`;
+    if (!s) return { meta: [{ title: 'Service introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
+    const title = `${s.title} — ENCACI Abidjan et Côte d’Ivoire`;
     return { meta: [
-       { title }, { name: 'description', content: `${s.description} ECACI intervient à Abidjan et partout en Côte d’Ivoire.` },
+       { title }, { name: 'description', content: `${s.description} ENCACI intervient à Abidjan et partout en Côte d’Ivoire.` },
        { property: 'og:title', content: title }, { property: 'og:description', content: `${s.description} À Abidjan et partout en Côte d’Ivoire.` },
       { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
     ] };
@@ -63,7 +63,7 @@ function ServicePage() {
         {s.id === 'etudes-et-preparation' && <p className="mt-8 text-sm leading-7 text-muted-foreground">Vous préparez votre terrain ? Découvrez notre accompagnement pour le <Link to="/services/$id/$itemId" params={{ id: s.id, itemId: 'demarches-administratives' }} className="font-semibold text-construction underline underline-offset-4">titre foncier et l’ACD à Abidjan</Link>.</p>}
       </div>
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
-        <h2 className="font-display text-2xl font-bold">Pourquoi choisir ECACI ?</h2>
+        <h2 className="font-display text-2xl font-bold">Pourquoi choisir ENCACI ?</h2>
         <ul className="mt-6 space-y-4 text-sm text-inverse-muted">
           {['Étude du besoin et des contraintes du site', 'Articulation des différents travaux', 'Choix techniques adaptés au projet', 'Échange sur le périmètre de l’intervention'].map(t => <li key={t} className="flex gap-3"><Check className="size-5 shrink-0 text-highlight" />{t}</li>)}
         </ul>
