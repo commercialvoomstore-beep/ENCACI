@@ -1,0 +1,85 @@
+# ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire
+
+> Entreprise de BTP basée à Angré Star 14, Abidjan, intervenant partout en Côte d'Ivoire : études, gros œuvre, second œuvre, finitions, extérieur et VRD. Téléphone / WhatsApp : 01 00 95 95 95 (+225 01 00 95 95 95). Email : contact@encaci.ci.
+
+## Pages principales
+- [Accueil](https://build-buddy-pro-12.lovable.app/)
+- [Qui sommes-nous ?](https://build-buddy-pro-12.lovable.app/qui-sommes-nous)
+- [Nos services](https://build-buddy-pro-12.lovable.app/services)
+- [Contacts et devis](https://build-buddy-pro-12.lovable.app/contacts)
+
+## Études et préparation
+- [Études et préparation](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation)
+- [Conception architecturale](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation/conception-architecturale)
+- [Étude de structure (béton armé)](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation/etude-structure-beton-arme)
+- [Obtention du permis de construire](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation/permis-de-construire)
+- [Levé topographique et bornage](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation/leve-topographique-et-bornage)
+- [Étude de sol (géotechnique)](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation/etude-de-sol-geotechnique)
+- [Plans techniques (électricité, plomberie, CVC)](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation/plans-techniques)
+- [Métré, devis quantitatif et estimatif](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation/metre-et-devis)
+- [Maîtrise d’œuvre et suivi de chantier](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation/maitrise-oeuvre-et-suivi)
+- [Coordination sécurité sur chantier](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation/coordination-securite)
+- [Démarches administratives (titre foncier, ACD, raccordements)](https://build-buddy-pro-12.lovable.app/services/etudes-et-preparation/demarches-administratives)
+
+## Le gros œuvre
+- [Le gros œuvre](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre)
+- [Installation de chantier et clôture provisoire](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/installation-de-chantier)
+- [Aménagement du terrain (terrassement)](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/terrassement)
+- [Démolition et débroussaillage](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/demolition-et-debroussaillage)
+- [Fondations](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/fondations)
+- [Soubassement et dallage](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/soubassement-et-dallage)
+- [Poteaux, poutres et chaînages (ossature béton armé)](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/ossature-beton-arme)
+- [Planchers et escaliers béton](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/planchers-et-escaliers)
+- [Élévation des murs (maçonnerie)](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/elevation-des-murs)
+- [Étanchéité (toiture-terrasse, fondations)](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/etancheite)
+- [Charpente et couverture](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/charpente-et-couverture)
+- [Assainissement (fosse septique, puisard, drainage, caniveaux)](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/assainissement)
+- [Citerne, forage et château d’eau](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/citerne-forage-chateau-eau)
+- [Menuiserie extérieure](https://build-buddy-pro-12.lovable.app/services/gros-oeuvre/menuiserie-exterieure)
+
+## Le second œuvre
+- [Le second œuvre](https://build-buddy-pro-12.lovable.app/services/second-oeuvre)
+- [Distribution intérieure (cloisonnement)](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/cloisonnement)
+- [Cloisons et faux plafonds](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/cloisons-et-faux-plafonds)
+- [Plomberie](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/plomberie)
+- [Électricité](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/electricite)
+- [Climatisation et ventilation (CVC)](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/climatisation-et-ventilation)
+- [Courant faible (réseau, interphone, vidéosurveillance, alarme)](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/courant-faible)
+- [Sécurité incendie](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/securite-incendie)
+- [Énergie solaire, onduleurs et groupe électrogène](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/energie-solaire-et-secours)
+- [Chauffe-eau solaire](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/chauffe-eau-solaire)
+- [Ascenseur (pour les immeubles)](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/ascenseur)
+- [Ferronnerie, serrurerie, garde-corps et portails](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/ferronnerie-serrurerie)
+- [Vitrerie et aluminium](https://build-buddy-pro-12.lovable.app/services/second-oeuvre/vitrerie-et-aluminium)
+
+## Les finitions
+- [Les finitions](https://build-buddy-pro-12.lovable.app/services/finitions)
+- [Crépissage et enduits](https://build-buddy-pro-12.lovable.app/services/finitions/crepissage-et-enduits)
+- [Chape et ragréage](https://build-buddy-pro-12.lovable.app/services/finitions/chape-et-ragreage)
+- [Revêtements des sols et murs](https://build-buddy-pro-12.lovable.app/services/finitions/revetements-sols-et-murs)
+- [Peinture](https://build-buddy-pro-12.lovable.app/services/finitions/peinture)
+- [Appareillage final](https://build-buddy-pro-12.lovable.app/services/finitions/appareillage-final)
+- [Menuiserie intérieure](https://build-buddy-pro-12.lovable.app/services/finitions/menuiserie-interieure)
+- [Agencement de cuisine et dressing](https://build-buddy-pro-12.lovable.app/services/finitions/cuisine-et-dressing)
+- [Aménagement intérieur (décoration)](https://build-buddy-pro-12.lovable.app/services/finitions/amenagement-interieur)
+- [Ameublement et décoration finale](https://build-buddy-pro-12.lovable.app/services/finitions/ameublement-et-decoration-finale)
+- [Nettoyage de fin de chantier](https://build-buddy-pro-12.lovable.app/services/finitions/nettoyage-fin-de-chantier)
+- [Réception des travaux et livraison](https://build-buddy-pro-12.lovable.app/services/finitions/reception-et-livraison)
+
+## Extérieur et VRD
+- [Extérieur et VRD](https://build-buddy-pro-12.lovable.app/services/exterieur-et-vrd)
+- [Aménagement extérieur (paysagisme)](https://build-buddy-pro-12.lovable.app/services/exterieur-et-vrd/amenagement-exterieur)
+- [Voirie et réseaux divers (VRD), parking et pavage](https://build-buddy-pro-12.lovable.app/services/exterieur-et-vrd/voirie-et-reseaux-divers)
+- [Clôture définitive et portail](https://build-buddy-pro-12.lovable.app/services/exterieur-et-vrd/cloture-et-portail)
+- [Piscine](https://build-buddy-pro-12.lovable.app/services/exterieur-et-vrd/piscine)
+- [Éclairage extérieur](https://build-buddy-pro-12.lovable.app/services/exterieur-et-vrd/eclairage-exterieur)
+
+## Services complémentaires
+- [Services complémentaires](https://build-buddy-pro-12.lovable.app/services/services-complementaires)
+- [Rénovation et réhabilitation](https://build-buddy-pro-12.lovable.app/services/services-complementaires/renovation-et-rehabilitation)
+- [Extension et surélévation](https://build-buddy-pro-12.lovable.app/services/services-complementaires/extension-et-surelevation)
+- [Expertise et diagnostic de bâtiment](https://build-buddy-pro-12.lovable.app/services/services-complementaires/expertise-et-diagnostic)
+- [Entretien et maintenance](https://build-buddy-pro-12.lovable.app/services/services-complementaires/entretien-et-maintenance)
+- [Gestion immobilière](https://build-buddy-pro-12.lovable.app/services/services-complementaires/gestion-immobiliere)
+- [Fourniture de matériaux](https://build-buddy-pro-12.lovable.app/services/services-complementaires/fourniture-de-materiaux)
+- [Location d’engins](https://build-buddy-pro-12.lovable.app/services/services-complementaires/location-engins)
