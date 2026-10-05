@@ -3,7 +3,7 @@ import { ArrowUpRight, Menu, X, Phone, MapPin, Mail } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { images, offices, services } from '@/lib/site-data';
-import officialLogo from '@/assets/ecaci-logo-official.png.asset.json';
+import officialLogo from '@/assets/encaci-logo-official.png';
 
 const links = [
   { to: '/', label: 'Accueil' },

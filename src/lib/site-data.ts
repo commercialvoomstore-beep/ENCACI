@@ -1,5 +1,5 @@
 import templateHero from '@/assets/ecaci-template-hero.jpg';
-import logoAsset from '@/assets/ecaci-logo-official.png.asset.json';
+import logoAsset from '@/assets/encaci-logo-official.png';
 const logo = { url: logoAsset.url };
 import study from '@/assets/ecaci-study.jpg';
 import structure from '@/assets/ecaci-structure.jpg';
