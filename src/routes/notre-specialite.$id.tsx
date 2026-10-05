@@ -61,7 +61,7 @@ function SpecialtyPage() {
   const next = specialties[index + 1];
   return <main>
     <section className="relative flex min-h-[440px] items-end overflow-hidden bg-ink text-inverse md:min-h-[520px]">
-      <img src={s.image} alt={s.title} className="absolute inset-0 h-full w-full object-cover" />
+      <img src={s.image} alt={s.title} width={1600} height={900} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <Link to="/notre-specialite" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> Notre spécialité</Link>

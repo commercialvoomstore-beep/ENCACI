@@ -5,8 +5,21 @@ import study from '@/assets/ecaci-study.jpg';
 import structure from '@/assets/ecaci-structure.jpg';
 import interior from '@/assets/ecaci-interior.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
-import extVrdService from '@/assets/exterieur-vrd-service.jpg.asset.json';
-import servicesCompService from '@/assets/services-complementaires-service.jpg.asset.json';
+import extVrdServiceAsset from '@/assets/exterieur-vrd-service.png';
+import servicesCompServiceAsset from '@/assets/services-complementaires-service.png';
+const extVrdService = { url: extVrdServiceAsset };
+const servicesCompService = { url: servicesCompServiceAsset };
+import charpenterieSpecialty from '@/assets/charpenterie-specialty.jpg';
+import electriciteSpecialty from '@/assets/electricite-specialty.jpg';
+import plomberieSpecialty from '@/assets/plomberie-specialty.jpg';
+import menuiserieSpecialty from '@/assets/menuiserie-specialty.webp';
+import etancheiteSpecialty from '@/assets/etancheite-specialty.jpg';
+import vitrerieSpecialty from '@/assets/vitrerie-specialty.jpg';
+import plaquisterieSpecialty from '@/assets/plaquisterie-specialty.jpg';
+import carrelageSpecialty from '@/assets/carrelage-specialty.jpg';
+import platrerieSpecialty from '@/assets/platrerie-specialty.png';
+import ferraillageSpecialty from '@/assets/ferraillage-specialty.jpg';
+import maconnerieSpecialty from '@/assets/maconnerie-specialty.jpg';
 
 export const images = { hero: templateHero, logo: logo.url, about: interior };
 const originalServices: [SiteService, SiteService, SiteService, SiteService, SiteService] = [
@@ -183,47 +196,47 @@ export type Specialty = { id: string; number: string; title: string; role: strin
 const specialty = (number: string, id: string, title: string, role: string, metaTitle: string, image: string, summary: string, description: string, scope: string[]): Specialty => ({ number, id, title, role, metaTitle, image, summary, description, scope });
 
 export const specialties: Specialty[] = [
-  specialty('01', 'charpenterie', 'Charpenterie (bois et métallique)', 'Charpentier bois / Charpentier métallique', 'Charpenterie & Charpentier à Abidjan, Côte d’Ivoire', structure,
+  specialty('01', 'charpenterie', 'Charpenterie (bois et métallique)', 'Charpentier bois / Charpentier métallique', 'Charpenterie & Charpentier à Abidjan, Côte d’Ivoire', charpenterieSpecialty,
     'Les ouvrages porteurs de toiture et les structures spécifiques en bois ou en métal.',
     'Nos charpentiers bois et métalliques conçoivent et montent les ossatures qui portent la couverture du bâtiment. Le choix du matériau, du type de ferme et des assemblages dépend de la portée, des charges prévues et de l’usage des espaces couverts.',
     ['Étude de la structure et choix du système porteur', 'Taille, assemblage et montage de la charpente', 'Contrôle des niveaux, aplombs et fixations avant couverture']),
-  specialty('02', 'electricite-du-batiment', 'Électricité du bâtiment', 'Électricien du bâtiment', 'Électricien Bâtiment à Abidjan, Côte d’Ivoire', study,
+  specialty('02', 'electricite-du-batiment', 'Électricité du bâtiment', 'Électricien du bâtiment', 'Électricien Bâtiment à Abidjan, Côte d’Ivoire', electriciteSpecialty,
     'La conception et la pose des réseaux électriques, du tableau de distribution aux points d’usage.',
     'Nos électriciens du bâtiment implantent les circuits, posent les gaines et câblages et installent les tableaux de protection. Chaque installation est pensée selon les usages des pièces et vérifiée avant sa mise en service.',
     ['Étude et implantation des circuits électriques', 'Pose des gaines, câbles et tableaux de protection', 'Essais et contrôle de conformité de l’installation']),
-  specialty('03', 'plomberie-sanitaire', 'Plomberie sanitaire', 'Plombier sanitaire', 'Plomberie & Plombier Sanitaire à Abidjan, Côte d’Ivoire', structure,
+  specialty('03', 'plomberie-sanitaire', 'Plomberie sanitaire', 'Plombier sanitaire', 'Plomberie & Plombier Sanitaire à Abidjan, Côte d’Ivoire', plomberieSpecialty,
     'Les réseaux d’eau et les équipements sanitaires, de l’alimentation à l’évacuation.',
     'Nos plombiers sanitaires installent les réseaux d’alimentation en eau froide et chaude ainsi que les évacuations des eaux usées. Les pentes, raccords et essais d’étanchéité précèdent la pose des équipements définitifs.',
     ['Distribution d’eau froide et d’eau chaude', 'Réseaux d’évacuation et raccordement des équipements', 'Essais d’étanchéité et de bon fonctionnement']),
-  specialty('04', 'menuiserie', 'Menuiserie (bois, aluminium, PVC)', 'Menuisier (bois, aluminium, PVC)', 'Menuiserie Bois, Alu et PVC à Abidjan, Côte d’Ivoire', interior,
+  specialty('04', 'menuiserie', 'Menuiserie (bois, aluminium, PVC)', 'Menuisier (bois, aluminium, PVC)', 'Menuiserie Bois, Alu et PVC à Abidjan, Côte d’Ivoire', menuiserieSpecialty,
     'La fabrication et la pose de portes, fenêtres et aménagements sur mesure.',
     'Nos menuisiers fabriquent et posent les ouvrages en bois, aluminium ou PVC : portes, fenêtres, placards et agencements intérieurs. Les dimensions relevées sur site garantissent un ajustement précis à chaque ouverture.',
     ['Prise de mesures et fabrication sur mesure', 'Pose des ouvrages et réglage des ouvrants', 'Contrôle de l’étanchéité et des finitions']),
-  specialty('05', 'etancheite', 'Étanchéité', 'Étancheur', 'Travaux d’Étanchéité et Étancheur à Abidjan, Côte d’Ivoire', structure,
+  specialty('05', 'etancheite', 'Étanchéité', 'Étancheur', 'Travaux d’Étanchéité et Étancheur à Abidjan, Côte d’Ivoire', etancheiteSpecialty,
     'La protection des toitures-terrasses et des ouvrages enterrés contre les infiltrations.',
     'Nos étancheurs traitent les points sensibles du bâtiment exposés à l’eau : toitures-terrasses, fondations et ouvrages enterrés. Le système appliqué est choisi selon le support, l’exposition et l’usage de la surface.',
     ['Préparation des supports et traitement des points singuliers', 'Application du système d’étanchéité adapté', 'Contrôle des relevés et de l’évacuation des eaux']),
-  specialty('06', 'vitrerie-miroiterie', 'Vitrerie / Miroiterie', 'Vitrier / Miroitier', 'Vitrerie & Miroiterie à Abidjan, Côte d’Ivoire', interior,
+  specialty('06', 'vitrerie-miroiterie', 'Vitrerie / Miroiterie', 'Vitrier / Miroitier', 'Vitrerie & Miroiterie à Abidjan, Côte d’Ivoire', vitrerieSpecialty,
     'La pose de vitrages, miroirs et ensembles vitrés sur mesure.',
     'Nos vitriers et miroitiers posent les vitrages des ouvertures ainsi que les miroirs et habillages en verre. Le choix du verre et des fixations tient compte des dimensions, de la sécurité et de l’usage de chaque espace.',
     ['Relevé des ouvertures et choix du vitrage', 'Découpe et pose des vitrages et miroirs', 'Contrôle des fixations et des finitions']),
-  specialty('07', 'plaquisterie', 'Plaquisterie', 'Plaquiste', 'Plaquiste & Plaquisterie à Abidjan, Côte d’Ivoire', technical,
+  specialty('07', 'plaquisterie', 'Plaquisterie', 'Plaquiste', 'Plaquiste & Plaquisterie à Abidjan, Côte d’Ivoire', plaquisterieSpecialty,
     'Le montage de cloisons et plafonds en plaques de plâtre.',
     'Nos plaquistes montent les cloisons et faux plafonds en plaques de plâtre, du traçage des implantations à la préparation des surfaces avant peinture. L’ossature et l’isolation sont adaptées à l’usage des pièces.',
     ['Traçage des implantations et montage des ossatures', 'Pose des plaques et traitement des joints', 'Préparation des surfaces avant finition']),
-  specialty('08', 'carrelage', 'Carrelage', 'Carreleur', 'Pose de Carrelage & Carreleur à Abidjan, Côte d’Ivoire', interior,
+  specialty('08', 'carrelage', 'Carrelage', 'Carreleur', 'Pose de Carrelage & Carreleur à Abidjan, Côte d’Ivoire', carrelageSpecialty,
     'La pose de revêtements en carrelage sur sols et murs.',
     'Nos carreleurs posent les revêtements de sols et de murs en carrelage, faïence ou grès. Le calepinage, la préparation des supports et le traitement des joints assurent la régularité et la durabilité du revêtement.',
     ['Calepinage et préparation des supports', 'Pose précise du carrelage sélectionné', 'Traitement des joints et points singuliers']),
-  specialty('09', 'platrerie-faux-plafonds', 'Plâtrerie et faux-plafonds', 'Plâtrier / Faux-plafonniste', 'Plâtrerie & Artisan Plâtrier à Abidjan, Côte d’Ivoire', study,
+  specialty('09', 'platrerie-faux-plafonds', 'Plâtrerie et faux-plafonds', 'Plâtrier / Faux-plafonniste', 'Plâtrerie & Artisan Plâtrier à Abidjan, Côte d’Ivoire', platrerieSpecialty,
     'Les enduits au plâtre et les plafonds suspendus pour des finitions soignées.',
     'Nos plâtriers et faux-plafonniers réalisent les enduits au plâtre et les plafonds suspendus qui préparent ou achèvent les finitions intérieures. Le choix de la technique dépend du support et du rendu recherché.',
     ['Préparation et nettoyage des supports', 'Application des enduits ou pose des faux plafonds', 'Dressage des surfaces avant peinture']),
-  specialty('10', 'ferraillage', 'Ferraillage', 'Ferrailleur', 'Ferraillage & Ferrailleur à Abidjan, Côte d’Ivoire', structure,
+  specialty('10', 'ferraillage', 'Ferraillage', 'Ferrailleur', 'Ferraillage & Ferrailleur à Abidjan, Côte d’Ivoire', ferraillageSpecialty,
     'La préparation et la pose des armatures des ouvrages en béton armé.',
-    'Nos ferrailleurs façonnent et posent les armatures métalliques des fondations, poteaux, poutres et dalles. Le respect des plans de ferraillage conditionne la résistance et la durabilité des ouvrages en béton armé.',
+    'Nos ferrailleurs façonnent et posent les armatures métalliques des fondations, poteaux, poutres et dalles. Le respect des plans de ferraillage conditionne la résistance et la durabilité des ouvrages en béton arm��.',
     ['Façonnage des armatures selon les plans', 'Pose et ligature des aciers avant coulage', 'Contrôle des enrobages et des dispositions prévues']),
-  specialty('11', 'maconnerie', 'Maçonnerie', 'Maçon', 'Maçonnerie & Artisan Maçon à Abidjan, Côte d’Ivoire', structure,
+  specialty('11', 'maconnerie', 'Maçonnerie', 'Maçon', 'Maçonnerie & Artisan Maçon à Abidjan, Côte d’Ivoire', maconnerieSpecialty,
     'L’élévation des murs, poteaux et ouvrages de structure courants.',
     'Nos maçons élèvent les murs, poteaux et ouvrages de soubassement conformément aux plans d’exécution. Le contrôle constant des niveaux, aplombs et dimensions garantit la régularité de la structure du bâtiment.',
     ['Implantation et réalisation des fondations ou murs', 'Élévation maçonnée conforme aux plans', 'Contrôle des niveaux, aplombs et dimensions']),

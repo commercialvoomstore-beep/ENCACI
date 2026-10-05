@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { services } from '@/lib/site-data';
 
+const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+
 export const Route = createFileRoute('/services/$id/')({
   loader: ({ params }) => {
     if (params.id === 'amenagement-et-decoration') throw redirect({ to: '/services/$id', params: { id: 'finitions' }, replace: true });
@@ -15,11 +17,32 @@ export const Route = createFileRoute('/services/$id/')({
     const s = loaderData ? services[loaderData.index] : undefined;
     if (!s) return { meta: [{ title: 'Service introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
     const title = `${s.title} — ENCACI Abidjan et Côte d’Ivoire`;
+    const description = `${s.description} ENCACI intervient à Abidjan et partout en Côte d’Ivoire.`;
+    const url = `${SITE_URL}/services/${s.id}`;
     return { meta: [
-       { title }, { name: 'description', content: `${s.description} ENCACI intervient à Abidjan et partout en Côte d’Ivoire.` },
+       { title }, { name: 'description', content: description },
        { property: 'og:title', content: title }, { property: 'og:description', content: `${s.description} À Abidjan et partout en Côte d’Ivoire.` },
-      { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
-    ] };
+      { property: 'og:url', content: url }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
+    ], links: [{ rel: 'canonical', href: url }], scripts: [{
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`,
+        name: s.title, description, url,
+        provider: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/` },
+        areaServed: { '@type': 'Country', name: 'Côte d’Ivoire' },
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: s.title, itemListElement: s.items.map((item) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: item.title, url: `${url}/${item.id}` } })) },
+      }),
+    }, {
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Nos services', item: `${SITE_URL}/services` },
+          { '@type': 'ListItem', position: 3, name: s.title, item: url },
+        ],
+      }),
+    }] };
   },
   notFoundComponent: ServiceNotFound,
   component: ServicePage,
@@ -37,7 +60,7 @@ function ServicePage() {
   const next = services[index + 1];
   return <main>
     <section className="relative flex min-h-[440px] items-end overflow-hidden bg-ink text-inverse md:min-h-[520px]">
-      <img src={s.image} alt={s.title} className="absolute inset-0 h-full w-full object-cover" />
+      <img src={s.image} alt={s.title} width={1600} height={900} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <Link to="/services" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> Tous nos services</Link>
