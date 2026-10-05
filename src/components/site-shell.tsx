@@ -16,14 +16,16 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return <header className="sticky top-0 z-50 border-b border-border bg-background">
     <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1 text-[11px] font-bold uppercase tracking-[0.08em]"><a href="mailto:contact@encaci.ci" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Mail className="size-3.5" />contact@encaci.ci</a><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
-    <div className="site-container flex h-36 items-center justify-between gap-5 md:h-40">
-      <Link to="/" aria-label="ENCACI — Accueil" className="flex shrink-0 items-center">
+    <div className="site-container grid h-36 grid-cols-[1fr_auto_1fr] items-center gap-4 md:h-40 lg:flex lg:justify-between lg:gap-5">
+      <div aria-hidden="true" className="lg:hidden" />
+      <Link to="/" aria-label="ENCACI — Accueil" className="flex shrink-0 items-center justify-self-center lg:justify-self-auto">
         <img src={officialLogo} alt="ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" className="h-24 w-auto object-contain sm:h-28 md:h-32" />
       </Link>
       <nav aria-label="Navigation principale" className="hidden items-center gap-8 lg:flex">
         {links.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} className="relative pb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/75 transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-construction hover:after:w-full" activeProps={{ className: 'text-construction after:w-full' }}>{link.label}</Link>)}
       </nav>
-      <div className="flex items-center gap-5">
+      <div className="flex items-center justify-self-end gap-5 lg:justify-self-auto">
+
         <Button asChild className="hidden h-11 rounded-none bg-primary px-7 text-xs font-bold uppercase tracking-[0.12em] text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md lg:inline-flex"><Link to="/contacts">Demander un devis <ArrowUpRight className="size-4" /></Link></Button>
         <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(v => !v)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open}>{open ? <X /> : <Menu />}</Button>
       </div>
