@@ -15,7 +15,7 @@ export const Route = createFileRoute('/notre-specialite/$id')({
   head: ({ loaderData }) => {
     const s = loaderData ? specialties[loaderData.index] : undefined;
     if (!s) return { meta: [{ title: 'Métier introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
-    const title = `${s.title} — ${s.role} à Abidjan, Côte d’Ivoire | ENCACI`;
+    const title = `${s.metaTitle} | ENCACI`;
     const description = `${s.summary} ENCACI met à votre disposition des ${s.role.toLocaleLowerCase('fr')} qualifiés à Abidjan et partout en Côte d’Ivoire.`;
     const url = `${SITE_URL}/notre-specialite/${s.id}`;
     return { meta: [
