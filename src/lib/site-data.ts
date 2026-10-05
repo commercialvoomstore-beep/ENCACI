@@ -5,6 +5,8 @@ import study from '@/assets/ecaci-study.jpg';
 import structure from '@/assets/ecaci-structure.jpg';
 import interior from '@/assets/ecaci-interior.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
+import extVrdService from '@/assets/exterieur-vrd-service.jpg.asset.json';
+import servicesCompService from '@/assets/services-complementaires-service.jpg.asset.json';
 
 export const images = { hero: templateHero, logo: logo.url, about: interior };
 const originalServices: [SiteService, SiteService, SiteService, SiteService, SiteService] = [
@@ -136,8 +138,8 @@ export const services: SiteService[] = [
   { ...originalServices[1], description: 'Du chantier préparatoire à l’assainissement, nous réalisons les ouvrages qui portent, protègent et structurent le bâtiment : terrassement, fondations, ossature, maçonnerie, planchers et couverture.', items: [...structureExtras.slice(0, 1), ...pick(1, ['terrassement']), ...structureExtras.slice(1, 2), ...pick(1, ['fondations', 'soubassement-et-dallage']), ...structureExtras.slice(2, 4), ...pick(1, ['elevation-des-murs']), ...structureExtras.slice(4, 5), ...pick(1, ['charpente-et-couverture']), ...structureExtras.slice(5), ...pick(1, ['menuiserie-exterieure'])] },
   { ...originalServices[2], description: 'Distribution intérieure, plomberie, électricité, climatisation et équipements spécialisés rendent le bâtiment fonctionnel. Nous préparons les réseaux et coordonnons les installations selon les besoins du projet.', items: [...pick(2, ['cloisonnement']), ...technicalExtras.slice(0, 1), ...pick(2, ['plomberie', 'electricite', 'climatisation-et-ventilation']), ...technicalExtras.slice(1)] },
   { ...originalServices[3], description: 'Des supports aux derniers réglages, les finitions donnent leur qualité d’usage aux espaces : enduits, sols, peinture, menuiseries, agencements, décoration et réception des travaux.', items: [...pick(3, ['crepissage-et-enduits']), ...finishingExtras.slice(0, 1), ...pick(3, ['revetements-sols-et-murs', 'peinture', 'appareillage-final', 'menuiserie-interieure']), ...pick(4, ['cuisine-et-dressing', 'amenagement-interieur', 'ameublement-et-decoration-finale']), ...finishingExtras.slice(1)] },
-  { title: 'Extérieur et VRD', number: '05', id: 'exterieur-et-vrd', image: structure, intro: 'Des abords fonctionnels, accueillants et durables.', description: 'Nous aménageons les espaces extérieurs du bâtiment : accès et réseaux, pavage, clôture, piscine, éclairage et paysage, en tenant compte de la configuration du terrain.', items: [...pick(4, ['amenagement-exterieur']), ...exteriorExtras] },
-  { title: 'Services complémentaires', number: '06', id: 'services-complementaires', image: technical, intro: 'Des réponses adaptées aux bâtiments existants et aux besoins du chantier.', description: 'Rénovation, extension, diagnostic, entretien et accompagnement technique complètent nos interventions en construction et aménagement. Chaque demande est étudiée selon la situation de l’ouvrage.', items: complementary },
+  { title: 'Extérieur et VRD', number: '05', id: 'exterieur-et-vrd', image: extVrdService.url, intro: 'Des abords fonctionnels, accueillants et durables.', description: 'Nous aménageons les espaces extérieurs du bâtiment : accès et réseaux, pavage, clôture, piscine, éclairage et paysage, en tenant compte de la configuration du terrain.', items: [...pick(4, ['amenagement-exterieur']), ...exteriorExtras] },
+  { title: 'Services complémentaires', number: '06', id: 'services-complementaires', image: servicesCompService.url, intro: 'Des réponses adaptées aux bâtiments existants et aux besoins du chantier.', description: 'Rénovation, extension, diagnostic, entretien et accompagnement technique complètent nos interventions en construction et aménagement. Chaque demande est étudiée selon la situation de l’ouvrage.', items: complementary },
 ];
 export const serviceCount = services.reduce((total, service) => total + service.items.length, 0);
 
