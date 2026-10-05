@@ -29,10 +29,10 @@ export const Route = createFileRoute('/services/$id/$itemId')({
   head: ({ loaderData }) => {
     const service = loaderData ? services[loaderData.serviceIndex] : undefined;
     const item = service && loaderData ? service.items[loaderData.itemIndex] : undefined;
-    if (!service || !item) return { meta: [{ title: 'Prestation introuvable — ECACI' }, { name: 'robots', content: 'noindex' }] };
+    if (!service || !item) return { meta: [{ title: 'Prestation introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
     const enrichment = getEnrichment(service.id, item.id);
-    const title = enrichment?.seoTitle ?? `${item.title} à Abidjan — ECACI`;
-    const description = `${enrichment?.metaDescription ?? `${item.detail} Découvrez l’accompagnement professionnel d’ECACI à Abidjan.`} Intervention à Abidjan et partout en Côte d’Ivoire.`;
+    const title = enrichment?.seoTitle ?? `${item.title} à Abidjan — ENCACI`;
+    const description = `${enrichment?.metaDescription ?? `${item.detail} Découvrez l’accompagnement professionnel d’ENCACI à Abidjan.`} Intervention à Abidjan et partout en Côte d’Ivoire.`;
     const url = `${SITE_URL}/services/${service.id}/${item.id}`;
     return { meta: [
       { title }, { name: 'description', content: description },
@@ -44,7 +44,7 @@ export const Route = createFileRoute('/services/$id/$itemId')({
       children: JSON.stringify({
         '@context': 'https://schema.org', '@type': 'Service',
         name: enrichment.schemaName, serviceType: enrichment.schemaType,
-        provider: { '@type': 'Organization', name: 'ECACI', url: SITE_URL },
+        provider: { '@type': 'Organization', name: 'ENCACI', url: SITE_URL },
         areaServed: { '@type': 'Country', name: 'Côte d’Ivoire' },
         description: enrichment.schemaDescription,
         url: `${SITE_URL}/services/${service.id}/${item.id}`,
@@ -84,13 +84,13 @@ function SubServicePage() {
         <p className="mt-7 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Prestation {String(itemIndex + 1).padStart(2, '0')} / {String(service.items.length).padStart(2, '0')}</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{heroTitle}</h1>
          <p className="mt-5 max-w-2xl text-lg leading-8 text-inverse/90">{heroLead}</p>
-         <p className="mt-3 text-sm font-semibold text-inverse/90">ECACI intervient à Abidjan et partout en Côte d’Ivoire.</p>
+         <p className="mt-3 text-sm font-semibold text-inverse/90">ENCACI intervient à Abidjan et partout en Côte d’Ivoire.</p>
       </div>
     </section>
 
     <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:gap-20">
       <div>
-        <p className="eyebrow">Expertise ECACI</p>
+        <p className="eyebrow">Expertise ENCACI</p>
         <h2 className="section-title mt-4">Une exécution précise et maîtrisée.</h2>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">{lead}</p>
         {enrichment ? (
@@ -135,7 +135,7 @@ function SubServicePage() {
         <div className="mt-12 overflow-hidden"><img src={item.image} alt={`Travaux de ${item.title.toLocaleLowerCase('fr')}`} loading="lazy" className="aspect-[16/8] h-full w-full object-cover" /></div>
       </div>
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
-        <h2 className="font-display text-2xl font-bold">Pourquoi choisir ECACI ?</h2>
+        <h2 className="font-display text-2xl font-bold">Pourquoi choisir ENCACI ?</h2>
         <ul className="mt-6 space-y-4 text-sm text-inverse-muted">
           {['Étude du besoin et des contraintes du site', 'Articulation des différents travaux', 'Choix techniques adaptés au projet', 'Échange sur le périmètre de l’intervention'].map(t => <li key={t} className="flex gap-3"><Check className="size-5 shrink-0 text-highlight" />{t}</li>)}
         </ul>

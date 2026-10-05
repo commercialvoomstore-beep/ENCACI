@@ -3,12 +3,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { ContactBand, PageIntro } from '@/components/site-shell';
 import { serviceCount, services } from '@/lib/site-data';
 export const Route = createFileRoute('/services/')({ head: () => ({ meta: [
-  { title: 'Nos services — ECACI Abidjan et Côte d’Ivoire' }, { name: 'description', content: `Découvrez les ${serviceCount} prestations de construction et d’aménagement d’ECACI à Abidjan et partout en Côte d’Ivoire, réparties en six domaines.` },
-  { property: 'og:title', content: 'Nos services — ECACI Abidjan et Côte d’Ivoire' }, { property: 'og:description', content: 'Études, gros œuvre, second œuvre, finitions et extérieur à Abidjan et partout en Côte d’Ivoire.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
+  { title: 'Nos services — ENCACI Abidjan et Côte d’Ivoire' }, { name: 'description', content: `Découvrez les ${serviceCount} prestations de construction et d’aménagement d’ENCACI à Abidjan et partout en Côte d’Ivoire, réparties en six domaines.` },
+  { property: 'og:title', content: 'Nos services — ENCACI Abidjan et Côte d’Ivoire' }, { property: 'og:description', content: 'Études, gros œuvre, second œuvre, finitions et extérieur à Abidjan et partout en Côte d’Ivoire.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
 ] }), component: Services });
 function Services() {
   return <main>
-    <PageIntro eyebrow="Expertises / ECACI" title="Construire et aménager, étape par étape." description="À Abidjan et partout en Côte d’Ivoire, ECACI propose des prestations de construction et d’aménagement, des études préalables aux finitions, aux aménagements extérieurs et à l’entretien. Explorez les six domaines pour identifier les travaux adaptés à votre projet." />
+    <PageIntro eyebrow="Expertises / ENCACI" title="Construire et aménager, étape par étape." description="À Abidjan et partout en Côte d’Ivoire, ENCACI propose des prestations de construction et d’aménagement, des études préalables aux finitions, aux aménagements extérieurs et à l’entretien. Explorez les six domaines pour identifier les travaux adaptés à votre projet." />
     <section className="section-pad"><div className="site-container grid gap-6 md:grid-cols-2 lg:grid-cols-6">
       {services.map(s => <Link key={s.id} to="/services/$id" params={{ id: s.id }} className="group flex h-full flex-col border border-border bg-background lg:col-span-2">
         <div className="aspect-[4/3] overflow-hidden"><img src={s.image} alt={s.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>

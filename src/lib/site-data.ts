@@ -67,7 +67,7 @@ const originalServices: [SiteService, SiteService, SiteService, SiteService, Sit
   },
 ];
 
-// The catalogue follows the six activity families supplied by ECACI. Existing
+// The catalogue follows the six activity families supplied by ENCACI. Existing
 // offering IDs stay stable; only offerings moved between families get a new parent.
 type Offering = { id: string; title: string; detail: string; image: string; scope: string[] };
 type ExtraOffering = Offering;
@@ -132,7 +132,7 @@ const byId = (group: number, id: string) => originalServices[group]?.items.find(
 const pick = (group: number, ids: string[]) => ids.map(id => byId(group, id)).filter((item): item is Offering => Boolean(item));
 
 export const services: SiteService[] = [
-  { ...originalServices[0], description: 'Plans architecturaux, études techniques, relevés de terrain, estimation et démarches : ECACI prépare les décisions nécessaires avant le début des travaux et accompagne le suivi du chantier.', items: [...pick(0, ['conception-architecturale', 'etude-structure-beton-arme', 'permis-de-construire']), ...studies] },
+  { ...originalServices[0], description: 'Plans architecturaux, études techniques, relevés de terrain, estimation et démarches : ENCACI prépare les décisions nécessaires avant le début des travaux et accompagne le suivi du chantier.', items: [...pick(0, ['conception-architecturale', 'etude-structure-beton-arme', 'permis-de-construire']), ...studies] },
   { ...originalServices[1], description: 'Du chantier préparatoire à l’assainissement, nous réalisons les ouvrages qui portent, protègent et structurent le bâtiment : terrassement, fondations, ossature, maçonnerie, planchers et couverture.', items: [...structureExtras.slice(0, 1), ...pick(1, ['terrassement']), ...structureExtras.slice(1, 2), ...pick(1, ['fondations', 'soubassement-et-dallage']), ...structureExtras.slice(2, 4), ...pick(1, ['elevation-des-murs']), ...structureExtras.slice(4, 5), ...pick(1, ['charpente-et-couverture']), ...structureExtras.slice(5), ...pick(1, ['menuiserie-exterieure'])] },
   { ...originalServices[2], description: 'Distribution intérieure, plomberie, électricité, climatisation et équipements spécialisés rendent le bâtiment fonctionnel. Nous préparons les réseaux et coordonnons les installations selon les besoins du projet.', items: [...pick(2, ['cloisonnement']), ...technicalExtras.slice(0, 1), ...pick(2, ['plomberie', 'electricite', 'climatisation-et-ventilation']), ...technicalExtras.slice(1)] },
   { ...originalServices[3], description: 'Des supports aux derniers réglages, les finitions donnent leur qualité d’usage aux espaces : enduits, sols, peinture, menuiseries, agencements, décoration et réception des travaux.', items: [...pick(3, ['crepissage-et-enduits']), ...finishingExtras.slice(0, 1), ...pick(3, ['revetements-sols-et-murs', 'peinture', 'appareillage-final', 'menuiserie-interieure']), ...pick(4, ['cuisine-et-dressing', 'amenagement-interieur', 'ameublement-et-decoration-finale']), ...finishingExtras.slice(1)] },
@@ -174,6 +174,6 @@ export const projects = [
   { title: 'Immeuble Cube', detail: 'Construction tous corps d’état d’un immeuble R+5 à Cocody', client: 'Particulier', image: interior, category: 'Résidentiel' },
 ];
 export const offices = [
-  { country: 'Côte d’Ivoire', city: 'Abidjan', address: 'Angré Star 14, Abidjan', phones: [{ label: '01 00 95 95 95', href: '+2250100959595' }], email: 'contact@ecaci.ci' },
+  { country: 'Côte d’Ivoire', city: 'Abidjan', address: 'Angré Star 14, Abidjan', phones: [{ label: '01 00 95 95 95', href: '+2250100959595' }], email: 'contact@encaci.ci' },
 ];
 
