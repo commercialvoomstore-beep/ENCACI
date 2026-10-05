@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { services } from '@/lib/site-data';
 
+const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+
 export const Route = createFileRoute('/services/$id/')({
   loader: ({ params }) => {
     if (params.id === 'amenagement-et-decoration') throw redirect({ to: '/services/$id', params: { id: 'finitions' }, replace: true });
@@ -15,11 +17,32 @@ export const Route = createFileRoute('/services/$id/')({
     const s = loaderData ? services[loaderData.index] : undefined;
     if (!s) return { meta: [{ title: 'Service introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
     const title = `${s.title} — ENCACI Abidjan et Côte d’Ivoire`;
+    const description = `${s.description} ENCACI intervient à Abidjan et partout en Côte d’Ivoire.`;
+    const url = `${SITE_URL}/services/${s.id}`;
     return { meta: [
-       { title }, { name: 'description', content: `${s.description} ENCACI intervient à Abidjan et partout en Côte d’Ivoire.` },
+       { title }, { name: 'description', content: description },
        { property: 'og:title', content: title }, { property: 'og:description', content: `${s.description} À Abidjan et partout en Côte d’Ivoire.` },
-      { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
-    ] };
+      { property: 'og:url', content: url }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
+    ], links: [{ rel: 'canonical', href: url }], scripts: [{
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`,
+        name: s.title, description, url,
+        provider: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/` },
+        areaServed: { '@type': 'Country', name: 'Côte d’Ivoire' },
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: s.title, itemListElement: s.items.map((item) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: item.title, url: `${url}/${item.id}` } })) },
+      }),
+    }, {
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Nos services', item: `${SITE_URL}/services` },
+          { '@type': 'ListItem', position: 3, name: s.title, item: url },
+        ],
+      }),
+    }] };
   },
   notFoundComponent: ServiceNotFound,
   component: ServicePage,

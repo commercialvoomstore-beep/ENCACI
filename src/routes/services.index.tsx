@@ -2,10 +2,36 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { ContactBand, PageIntro } from '@/components/site-shell';
 import { serviceCount, services } from '@/lib/site-data';
+
+const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+const LIST_URL = `${SITE_URL}/services`;
+
 export const Route = createFileRoute('/services/')({ head: () => ({ meta: [
   { title: 'Nos services — ENCACI Abidjan et Côte d’Ivoire' }, { name: 'description', content: `Découvrez les ${serviceCount} prestations de construction et d’aménagement d’ENCACI à Abidjan et partout en Côte d’Ivoire, réparties en six domaines.` },
-  { property: 'og:title', content: 'Nos services — ENCACI Abidjan et Côte d’Ivoire' }, { property: 'og:description', content: 'Études, gros œuvre, second œuvre, finitions et extérieur à Abidjan et partout en Côte d’Ivoire.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
-] }), component: Services });
+  { property: 'og:title', content: 'Nos services — ENCACI Abidjan et Côte d’Ivoire' }, { property: 'og:description', content: 'Études, gros œuvre, second œuvre, finitions et extérieur à Abidjan et partout en Côte d’Ivoire.' }, { property: 'og:url', content: LIST_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
+], links: [{ rel: 'canonical', href: LIST_URL }], scripts: [{
+  type: 'application/ld+json',
+  children: JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${LIST_URL}#collection`,
+    name: 'Nos services — ENCACI', url: LIST_URL,
+    about: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: services.map((s, i) => ({
+        '@type': 'ListItem', position: i + 1, name: s.title, url: `${SITE_URL}/services/${s.id}`,
+      })),
+    },
+  }),
+}, {
+  type: 'application/ld+json',
+  children: JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Nos services', item: LIST_URL },
+    ],
+  }),
+}] }), component: Services });
 function Services() {
   return <main>
     <PageIntro eyebrow="Expertises / ENCACI" title="Construire et aménager, étape par étape." description="À Abidjan et partout en Côte d’Ivoire, ENCACI propose des prestations de construction et d’aménagement, des études préalables aux finitions, aux aménagements extérieurs et à l’entretien. Explorez les six domaines pour identifier les travaux adaptés à votre projet." />

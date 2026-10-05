@@ -4,10 +4,30 @@ import { Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { OfficeCard, PageIntro } from '@/components/site-shell';
 import { offices } from '@/lib/site-data';
+
+const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+const PAGE_URL = `${SITE_URL}/contacts`;
+
 export const Route = createFileRoute('/contacts')({ head: () => ({ meta: [
-  { title: 'Contacts — ENCACI' }, { name: 'description', content: 'Contactez ENCACI pour votre projet de construction ou d’aménagement à Abidjan et partout en Côte d’Ivoire.' },
-  { property: 'og:title', content: 'Contacts — ENCACI' }, { property: 'og:description', content: 'Parlons de votre projet à Abidjan ou partout en Côte d’Ivoire. Retrouvez ENCACI à Angré Star 14.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
-] }), component: Contact });
+  { title: 'Contacts — ENCACI, Entreprise de Construction à Abidjan, Côte d’Ivoire' }, { name: 'description', content: 'Contactez ENCACI pour votre projet de construction, rénovation ou aménagement à Abidjan et partout en Côte d’Ivoire. Devis au 01 00 95 95 95.' },
+  { property: 'og:title', content: 'Contacts — ENCACI' }, { property: 'og:description', content: 'Parlons de votre projet à Abidjan ou partout en Côte d’Ivoire. Retrouvez ENCACI à Angré Star 14.' }, { property: 'og:url', content: PAGE_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
+], links: [{ rel: 'canonical', href: PAGE_URL }], scripts: [{
+  type: 'application/ld+json',
+  children: JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${PAGE_URL}#contact`,
+    name: 'Contacts — ENCACI', url: PAGE_URL,
+    mainEntity: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/`, telephone: '+2250100959595', address: { '@type': 'PostalAddress', streetAddress: 'Angré Star 14', addressLocality: 'Abidjan', addressCountry: 'CI' } },
+  }),
+}, {
+  type: 'application/ld+json',
+  children: JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: 'Contacts', item: PAGE_URL },
+    ],
+  }),
+}] }), component: Contact });
 function Contact() {
   const [sent, setSent] = useState(false);
   function submit(e: FormEvent<HTMLFormElement>) {
