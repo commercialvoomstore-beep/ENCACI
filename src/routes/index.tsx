@@ -25,14 +25,40 @@ const heroSlides = [
   },
 ];
 
+const SITE = 'https://build-buddy-pro-12.lovable.app';
+const homeFaq = [
+  { q: 'Qui est ENCACI ?', a: 'ENCACI (Entreprise de Construction et d’Aménagement en Côte d’Ivoire) est une entreprise de BTP basée à Angré Star 14, Abidjan. Elle accompagne particuliers, entreprises et investisseurs de l’étude du projet jusqu’aux finitions.' },
+  { q: 'Dans quelles villes ENCACI intervient-elle ?', a: 'ENCACI intervient à Abidjan (Cocody, Angré, Riviera, Yopougon, Abobo, Marcory, Bingerville…) et partout en Côte d’Ivoire : Yamoussoukro, Bouaké, San-Pédro, Grand-Bassam, Assinie et les autres villes du pays.' },
+  { q: 'Quels travaux de construction réalise ENCACI ?', a: `ENCACI propose ${serviceCount} prestations en six domaines : études et préparation (plans, permis de construire, topographie), gros œuvre (terrassement, fondations, béton armé, maçonnerie), second œuvre (électricité, plomberie, climatisation), finitions (carrelage, peinture, menuiserie), extérieur et VRD, et services complémentaires.` },
+  { q: 'Comment obtenir un devis de construction à Abidjan ?', a: 'Appelez ENCACI au 01 00 95 95 95, écrivez sur WhatsApp ou remplissez le formulaire de la page Contacts. Nous étudions votre terrain, vos plans et votre budget pour établir un devis détaillé.' },
+  { q: 'ENCACI accompagne-t-elle les démarches administratives ?', a: 'Oui. ENCACI aide à constituer les dossiers de permis de construire, de titre foncier (ACD) et de raccordement aux réseaux d’eau et d’électricité en Côte d’Ivoire.' },
+];
+
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
-    { title: 'ENCACI — Construction et aménagement en Côte d’Ivoire' },
-    { name: 'description', content: 'ENCACI, entreprise de construction et d’aménagement basée à Abidjan, intervient partout en Côte d’Ivoire : études, gros œuvre, second œuvre et finitions.' },
-    { property: 'og:title', content: 'ENCACI — Construction et aménagement en Côte d’Ivoire' },
-    { property: 'og:description', content: 'Découvrez les services de construction et d’aménagement d’ENCACI à Abidjan et partout en Côte d’Ivoire.' },
+    { title: 'ENCACI — Entreprise de construction BTP à Abidjan, Côte d’Ivoire' },
+    { name: 'description', content: 'ENCACI, entreprise de construction et d’aménagement basée à Angré Star 14, Abidjan, intervient partout en Côte d’Ivoire : plans, gros œuvre, second œuvre, finitions. Devis : 01 00 95 95 95.' },
+    { property: 'og:title', content: 'ENCACI — Entreprise de construction BTP à Abidjan, Côte d’Ivoire' },
+    { property: 'og:description', content: 'Construction, rénovation et aménagement à Abidjan et partout en Côte d’Ivoire. Devis : 01 00 95 95 95.' },
     { property: 'og:type', content: 'website' },
+    { property: 'og:url', content: `${SITE}/` },
+    { property: 'og:locale', content: 'fr_CI' },
     { name: 'twitter:card', content: 'summary_large_image' },
+  ],
+  links: [{ rel: 'canonical', href: `${SITE}/` }],
+  scripts: [
+    { type: 'application/ld+json', children: JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'GeneralContractor', '@id': `${SITE}/#entreprise`,
+      name: 'ENCACI', legalName: 'Entreprise de Construction et d’Aménagement en Côte d’Ivoire',
+      url: `${SITE}/`, logo: `${SITE}/favicon.png`, image: `${SITE}/favicon.png`,
+      telephone: '+2250100959595', email: 'contact@encaci.ci',
+      address: { '@type': 'PostalAddress', streetAddress: 'Angré Star 14', addressLocality: 'Abidjan', addressRegion: 'Cocody', addressCountry: 'CI' },
+      geo: { '@type': 'GeoCoordinates', latitude: 5.381176, longitude: -3.970167 },
+      areaServed: [{ '@type': 'City', name: 'Abidjan' }, { '@type': 'Country', name: 'Côte d’Ivoire' }],
+      knowsAbout: services.map((s) => s.title),
+      hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Services de construction ENCACI', itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, url: `${SITE}/services/${s.id}` } })) },
+    }) },
+    { type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'ENCACI', url: `${SITE}/`, inLanguage: 'fr-CI' }) },
   ] }),
   component: Home,
 });
@@ -118,6 +144,13 @@ function Home() {
       </div>
     </div>
     </section>
+    <section className="section-pad border-t border-border" aria-labelledby="faq-title"><div className="site-container max-w-4xl">
+      <p className="eyebrow">Questions fréquentes</p>
+      <h2 id="faq-title" className="section-title mt-4">Construire avec ENCACI à Abidjan et en Côte d’Ivoire</h2>
+      <div className="mt-10 divide-y divide-border border-y border-border">
+        {homeFaq.map((f) => <details key={f.q} className="group py-5"><summary className="cursor-pointer list-none font-display text-base font-bold md:text-lg">{f.q}</summary><p className="mt-3 leading-7 text-muted-foreground">{f.a}</p></details>)}
+      </div>
+    </div></section>
     <ContactBand />
   </main>;
 }
