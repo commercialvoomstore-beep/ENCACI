@@ -8,6 +8,7 @@ import officialLogo from '@/assets/encaci-logo-official.png';
 const links = [
   { to: '/', label: 'Accueil' },
   { to: '/qui-sommes-nous', label: 'Qui sommes-nous ?' },
+  { to: '/notre-specialite', label: 'Notre spécialité' },
   { to: '/services', label: 'Nos services' },
   { to: '/contacts', label: 'Contacts' },
 ] as const;
