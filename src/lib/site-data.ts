@@ -5,8 +5,10 @@ import study from '@/assets/ecaci-study.jpg';
 import structure from '@/assets/ecaci-structure.jpg';
 import interior from '@/assets/ecaci-interior.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
-import extVrdService from '@/assets/exterieur-vrd-service.jpg.asset.json';
-import servicesCompService from '@/assets/services-complementaires-service.jpg.asset.json';
+import extVrdServiceAsset from '@/assets/exterieur-vrd-service.png';
+import servicesCompServiceAsset from '@/assets/services-complementaires-service.png';
+const extVrdService = { url: extVrdServiceAsset };
+const servicesCompService = { url: servicesCompServiceAsset };
 import charpenterieSpecialty from '@/assets/charpenterie-specialty.jpg';
 import electriciteSpecialty from '@/assets/electricite-specialty.jpg';
 import plomberieSpecialty from '@/assets/plomberie-specialty.jpg';
@@ -232,7 +234,7 @@ export const specialties: Specialty[] = [
     ['Préparation et nettoyage des supports', 'Application des enduits ou pose des faux plafonds', 'Dressage des surfaces avant peinture']),
   specialty('10', 'ferraillage', 'Ferraillage', 'Ferrailleur', 'Ferraillage & Ferrailleur à Abidjan, Côte d’Ivoire', ferraillageSpecialty,
     'La préparation et la pose des armatures des ouvrages en béton armé.',
-    'Nos ferrailleurs façonnent et posent les armatures métalliques des fondations, poteaux, poutres et dalles. Le respect des plans de ferraillage conditionne la résistance et la durabilité des ouvrages en béton armé.',
+    'Nos ferrailleurs façonnent et posent les armatures métalliques des fondations, poteaux, poutres et dalles. Le respect des plans de ferraillage conditionne la résistance et la durabilité des ouvrages en béton arm��.',
     ['Façonnage des armatures selon les plans', 'Pose et ligature des aciers avant coulage', 'Contrôle des enrobages et des dispositions prévues']),
   specialty('11', 'maconnerie', 'Maçonnerie', 'Maçon', 'Maçonnerie & Artisan Maçon à Abidjan, Côte d’Ivoire', maconnerieSpecialty,
     'L’élévation des murs, poteaux et ouvrages de structure courants.',
