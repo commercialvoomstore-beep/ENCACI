@@ -41,7 +41,7 @@ function ServicePage() {
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <Link to="/services" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> Tous nos services</Link>
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Domaine {s.number} / {String(services.length).padStart(2, '0')}</p>
+        <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Domaine ENCACI</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{s.title}</h1>
          <p className="mt-5 max-w-2xl text-lg text-inverse/90">{s.intro} À Abidjan et partout en Côte d’Ivoire.</p>
       </div>
@@ -53,9 +53,8 @@ function ServicePage() {
         <h2 className="section-title mt-4">Ce que nous réalisons pour vous</h2>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">{s.description}</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {s.items.map((item, i) => <Link key={item.id} to="/services/$id/$itemId" params={{ id: s.id, itemId: item.id }} className="group block border-t-2 border-primary bg-secondary p-6 transition-colors hover:bg-accent">
-            <span className="font-display text-2xl font-bold text-construction">{String(i + 1).padStart(2, '0')}</span>
-            <div className="mt-3 flex items-start justify-between gap-4"><h3 className="font-display text-lg font-bold">{item.title}</h3><ArrowUpRight className="size-5 shrink-0 text-construction transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div>
+          {s.items.map((item) => <Link key={item.id} to="/services/$id/$itemId" params={{ id: s.id, itemId: item.id }} className="group block border-t-2 border-primary bg-secondary p-6 transition-colors hover:bg-accent">
+            <div className="flex items-start justify-between gap-4"><h3 className="font-display text-lg font-bold">{item.title}</h3><ArrowUpRight className="size-5 shrink-0 text-construction transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></div>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">{item.detail}</p>
             <span className="mt-5 inline-block text-xs font-bold uppercase tracking-wide text-construction">Découvrir cette prestation</span>
           </Link>)}

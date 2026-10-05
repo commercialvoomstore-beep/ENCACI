@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { specialties } from '@/lib/site-data';
 
+const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+
 export const Route = createFileRoute('/notre-specialite/$id')({
   loader: ({ params }) => {
     const index = specialties.findIndex(s => s.id === params.id);
@@ -13,12 +15,35 @@ export const Route = createFileRoute('/notre-specialite/$id')({
   head: ({ loaderData }) => {
     const s = loaderData ? specialties[loaderData.index] : undefined;
     if (!s) return { meta: [{ title: 'Métier introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
-    const title = `${s.title} — ${s.role} — ENCACI Abidjan et Côte d’Ivoire`;
+    const title = `${s.title} — ${s.role} à Abidjan, Côte d’Ivoire | ENCACI`;
+    const description = `${s.summary} ENCACI met à votre disposition des ${s.role.toLocaleLowerCase('fr')} qualifiés à Abidjan et partout en Côte d’Ivoire.`;
+    const url = `${SITE_URL}/notre-specialite/${s.id}`;
     return { meta: [
-      { title }, { name: 'description', content: `${s.summary} ENCACI intervient à Abidjan et partout en Côte d’Ivoire.` },
-      { property: 'og:title', content: title }, { property: 'og:description', content: `${s.summary} À Abidjan et partout en Côte d’Ivoire.` },
-      { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
-    ] };
+      { title }, { name: 'description', content: description },
+      { property: 'og:title', content: title }, { property: 'og:description', content: description },
+      { property: 'og:url', content: url }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+    ], links: [{ rel: 'canonical', href: url }], scripts: [{
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`,
+        name: s.role, serviceType: s.title, description: s.description,
+        provider: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/` },
+        areaServed: [{ '@type': 'City', name: 'Abidjan' }, { '@type': 'Country', name: 'Côte d’Ivoire' }],
+        url,
+        hasOfferCatalog: { '@type': 'OfferCatalog', name: `Interventions ${s.role}`, itemListElement: s.scope.map((entry) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: entry } })) },
+      }),
+    }, {
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Notre spécialité', item: `${SITE_URL}/notre-specialite` },
+          { '@type': 'ListItem', position: 3, name: s.title, item: url },
+        ],
+      }),
+    }] };
   },
   notFoundComponent: SpecialtyNotFound,
   component: SpecialtyPage,
@@ -40,7 +65,7 @@ function SpecialtyPage() {
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <Link to="/notre-specialite" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> Notre spécialité</Link>
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Métier {s.number} / {String(specialties.length).padStart(2, '0')}</p>
+        <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Notre spécialité / Métier ENCACI</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{s.title}</h1>
         <p className="mt-4 text-sm font-bold uppercase tracking-wide text-highlight">{s.role}</p>
         <p className="mt-5 max-w-2xl text-lg text-inverse/90">{s.summary} À Abidjan et partout en Côte d’Ivoire.</p>
@@ -54,7 +79,7 @@ function SpecialtyPage() {
         <p className="mt-6 text-lg leading-8 text-muted-foreground">{s.description}</p>
         <h3 className="mt-10 font-display text-2xl font-bold">Notre intervention comprend</h3>
         <div className="mt-6 grid gap-px bg-border sm:grid-cols-3">
-          {s.scope.map((entry, i) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-construction/40">{String(i + 1).padStart(2, '0')}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
+          {s.scope.map((entry) => <div key={entry} className="bg-background p-6"><span className="block h-1 w-8 bg-primary" /><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
         </div>
         <p className="mt-10 text-sm leading-7 text-muted-foreground">Ce métier intervient le plus souvent en lien avec nos autres corps de métier. Découvrez l’ensemble de <Link to="/services" className="font-semibold text-construction underline underline-offset-4">nos services de construction à Abidjan</Link> ou revenez à <Link to="/notre-specialite" className="font-semibold text-construction underline underline-offset-4">notre spécialité</Link>.</p>
       </div>
