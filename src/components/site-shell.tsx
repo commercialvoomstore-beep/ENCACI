@@ -18,7 +18,7 @@ export function SiteHeader() {
     <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1 text-[11px] font-bold uppercase tracking-[0.08em]"><a href="mailto:contact@encaci.ci" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Mail className="size-3.5" />contact@encaci.ci</a><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
     <div className="site-container flex h-28 items-center justify-between gap-5">
       <Link to="/" aria-label="ENCACI — Accueil" className="flex shrink-0 items-center">
-        <img src={officialLogo.url} alt="ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" className="h-20 w-auto object-contain sm:h-24" />
+        <img src={officialLogo} alt="ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" className="h-20 w-auto object-contain sm:h-24" />
       </Link>
       <nav aria-label="Navigation principale" className="hidden items-center gap-8 lg:flex">
         {links.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} className="relative pb-2 text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/75 transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-construction hover:after:w-full" activeProps={{ className: 'text-construction after:w-full' }}>{link.label}</Link>)}
