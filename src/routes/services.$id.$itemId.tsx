@@ -81,7 +81,7 @@ function SubServicePage() {
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <Link to="/services/$id" params={{ id: service.id }} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> {service.title}</Link>
-        <p className="mt-7 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Prestation {String(itemIndex + 1).padStart(2, '0')} / {String(service.items.length).padStart(2, '0')}</p>
+        <p className="mt-7 text-xs font-bold uppercase tracking-[0.23em] text-highlight">{service.title} / ENCACI</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{heroTitle}</h1>
          <p className="mt-5 max-w-2xl text-lg leading-8 text-inverse/90">{heroLead}</p>
          <p className="mt-3 text-sm font-semibold text-inverse/90">ENCACI intervient à Abidjan et partout en Côte d’Ivoire.</p>
@@ -104,8 +104,8 @@ function SubServicePage() {
         <h3 className="mt-12 font-display text-2xl font-bold">Notre intervention comprend</h3>
         <div className="mt-6 grid gap-px bg-border sm:grid-cols-3">
           {enrichment
-            ? enrichment.scope.map((entry, index) => <div key={entry.title} className="bg-background p-6"><span className="font-display text-3xl font-bold text-construction/40">{String(index + 1).padStart(2, '0')}</span><p className="mt-5 text-sm font-semibold leading-6">{entry.title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{entry.detail}</p></div>)
-            : item.scope.map((entry, index) => <div key={entry} className="bg-background p-6"><span className="font-display text-3xl font-bold text-construction/40">{String(index + 1).padStart(2, '0')}</span><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
+            ? enrichment.scope.map((entry) => <div key={entry.title} className="bg-background p-6"><span className="block h-1 w-8 bg-primary" /><p className="mt-5 text-sm font-semibold leading-6">{entry.title}</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{entry.detail}</p></div>)
+            : item.scope.map((entry) => <div key={entry} className="bg-background p-6"><span className="block h-1 w-8 bg-primary" /><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
         </div>
         {enrichment?.glossaryTitle && enrichment.glossary && (
           <div className="mt-12 border-l-4 border-primary bg-secondary p-6 md:p-8">
