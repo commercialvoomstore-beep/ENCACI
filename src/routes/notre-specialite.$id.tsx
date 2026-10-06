@@ -3,13 +3,23 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { specialties } from '@/lib/site-data';
-import { charpenterieContent, electriciteContent } from '@/lib/specialty-content';
+import {
+  charpenterieContent, electriciteContent, plomberieContent, menuiserieContent, etancheiteContent,
+  vitrerieContent, platrerieContent, ferraillageContent, maconnerieContent, type SpecialtyRichContent,
+} from '@/lib/specialty-content';
 
 const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
 
-const specialtyContent: Record<string, typeof charpenterieContent> = {
+const specialtyContent: Record<string, SpecialtyRichContent> = {
   charpenterie: charpenterieContent,
   'electricite-du-batiment': electriciteContent,
+  'plomberie-sanitaire': plomberieContent,
+  menuiserie: menuiserieContent,
+  etancheite: etancheiteContent,
+  'vitrerie-miroiterie': vitrerieContent,
+  'platrerie-faux-plafonds': platrerieContent,
+  ferraillage: ferraillageContent,
+  maconnerie: maconnerieContent,
 };
 
 export const Route = createFileRoute('/notre-specialite/$id')({
@@ -123,7 +133,7 @@ function SpecialtyPage() {
 
     <section className="border-t border-border"><div className="site-container grid gap-px py-8 sm:grid-cols-2">
       {prev ? <Link to="/notre-specialite/$id" params={{ id: prev.id }} className="group py-4"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground"><ArrowLeft className="size-4" />Métier précédent</span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{prev.title}</span></Link> : <span />}
-      {next && <Link to="/notre-specialite/$id" params={{ id: next.id }} className="group py-4 sm:text-right"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground sm:justify-end">Métier suivant<ArrowRight className="size-4" /></span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{next.title}</span></Link>}
+      {next ? <Link to="/notre-specialite/$id" params={{ id: next.id }} className="group py-4 sm:text-right"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground sm:justify-end">Métier suivant<ArrowRight className="size-4" /></span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{next.title}</span></Link> : <Link to="/notre-specialite" className="group py-4 sm:text-right"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground sm:justify-end">Retour<ArrowRight className="size-4" /></span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">Tous nos métiers</span></Link>}
     </div></section>
     <ContactBand />
   </main>;
