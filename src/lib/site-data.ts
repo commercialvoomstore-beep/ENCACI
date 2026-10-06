@@ -200,7 +200,7 @@ export const specialties: Specialty[] = [
     'Les ouvrages porteurs de toiture et les structures spécifiques en bois ou en métal.',
     'Nos charpentiers bois et métalliques conçoivent et montent les ossatures qui portent la couverture du bâtiment. Le choix du matériau, du type de ferme et des assemblages dépend de la portée, des charges prévues et de l’usage des espaces couverts.',
     ['Étude de la structure et choix du système porteur', 'Taille, assemblage et montage de la charpente', 'Contrôle des niveaux, aplombs et fixations avant couverture']),
-  specialty('02', 'electricite-du-batiment', 'Électricité du bâtiment', 'Électricien du bâtiment', 'Électricien Bâtiment à Abidjan, Côte d’Ivoire', electriciteSpecialty,
+  specialty('02', 'electricite-du-batiment', 'Électricité en bâtiment', 'Électricien du bâtiment', 'Électricien Bâtiment à Abidjan, Côte d’Ivoire', electriciteSpecialty,
     'La conception et la pose des réseaux électriques, du tableau de distribution aux points d’usage.',
     'Nos électriciens du bâtiment implantent les circuits, posent les gaines et câblages et installent les tableaux de protection. Chaque installation est pensée selon les usages des pièces et vérifiée avant sa mise en service.',
     ['Étude et implantation des circuits électriques', 'Pose des gaines, câbles et tableaux de protection', 'Essais et contrôle de conformité de l’installation']),
