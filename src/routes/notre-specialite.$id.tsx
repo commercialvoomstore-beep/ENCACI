@@ -5,7 +5,7 @@ import { ContactBand } from '@/components/site-shell';
 import { specialties } from '@/lib/site-data';
 import {
   charpenterieContent, electriciteContent, plomberieContent, menuiserieContent, etancheiteContent,
-  vitrerieContent, platrerieContent, ferraillageContent, maconnerieContent, type SpecialtyRichContent,
+  vitrerieContent, platrerieContent, ferraillageContent, maconnerieContent, peintureContent, type SpecialtyRichContent,
 } from '@/lib/specialty-content';
 
 const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
@@ -20,7 +20,8 @@ const specialtyContent: Record<string, SpecialtyRichContent> = {
   'platrerie-faux-plafonds': platrerieContent,
   ferraillage: ferraillageContent,
   maconnerie: maconnerieContent,
-};
+  'peintre-en-batiment': peintureContent,
+  };
 
 export const Route = createFileRoute('/notre-specialite/$id')({
   loader: ({ params }) => {

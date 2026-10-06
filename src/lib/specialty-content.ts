@@ -17,6 +17,51 @@ export type SpecialtyRichContent = {
   quoteText: string;
 };
 
+export const peintureContent: SpecialtyRichContent = {
+  h1: 'Peintre en bâtiment à Abidjan',
+  description: 'ENCACI réalise vos travaux de peinture intérieure et extérieure à Abidjan et partout en Côte d’Ivoire. Nos peintres en bâtiment préparent les supports, appliquent l’impression et les couches de finition, puis contrôlent l’uniformité du rendu pièce par pièce.',
+  metaDescription: 'Peintre en bâtiment à Abidjan : préparation des murs, impression, peinture intérieure, façades et finitions décoratives par ENCACI, partout en Côte d’Ivoire.',
+  definitionHeading: 'Que fait un peintre en bâtiment ?',
+  definitionText: 'Le peintre en bâtiment protège et embellit les surfaces d’un ouvrage : murs, plafonds, façades, boiseries et ferronneries. Son travail commence bien avant la première couche : rebouchage des fissures, ponçage, dépoussiérage et application d’une sous-couche. Sous le climat d’Abidjan, chaud et humide, une peinture bien choisie et bien appliquée limite les moisissures, le cloquage et le farinage des façades.',
+  tableHeading: 'Peinture intérieure ou peinture de façade : quelles différences ?',
+  tableHeaders: ['Critère', 'Peinture intérieure', 'Peinture de façade'],
+  tableRows: [
+    ['Supports', 'Murs, plafonds, boiseries', 'Murs extérieurs enduits, soubassements, garde-corps'],
+    ['Type de peinture', 'Acrylique mate, satinée ou lessivable', 'Peinture de façade résistante aux UV et à la pluie'],
+    ['Contraintes', 'Humidité des pièces d’eau, lavabilité', 'Soleil, pluies abondantes, air salin près de la lagune'],
+    ['Préparation', 'Rebouchage, ponçage, impression', 'Nettoyage, traitement anti-mousse, fixateur, impression'],
+  ],
+  tableNote: 'Nous choisissons la peinture selon le support, la pièce et l’exposition du bâtiment.',
+  sections: [
+    { title: 'Pourquoi la préparation des supports est-elle décisive ?', text: 'Une peinture ne masque pas les défauts : fissures, trous et irrégularités restent visibles sous la lumière. Le rebouchage, le ponçage et l’impression donnent une surface saine et régulière, condition d’un rendu net et d’une bonne tenue dans le temps.' },
+    { title: 'Notre métier de peintre en façade', text: 'Les façades sont exposées au soleil, aux pluies tropicales et, près de la lagune, à l’air salin. Nos peintres nettoient et traitent les murs, appliquent un fixateur puis une peinture de façade adaptée pour protéger durablement l’enduit.' },
+  ],
+  steps: [
+    { title: 'Préparation des surfaces', text: 'Protection des sols et menuiseries, rebouchage, ponçage et dépoussiérage.' },
+    { title: 'Impression', text: 'Application d’une sous-couche qui fixe le support et uniformise l’absorption.' },
+    { title: 'Couches de finition', text: 'Deux couches de peinture adaptée, appliquées au rouleau, à la brosse ou au pistolet.' },
+    { title: 'Contrôle du rendu', text: 'Vérification des teintes, de l’uniformité et des raccords avant réception.' },
+  ],
+  benefits: [
+    'Des peintres qualifiés pour l’intérieur, les façades et les finitions décoratives.',
+    'Des peintures choisies pour le climat chaud et humide d’Abidjan.',
+    'Une coordination avec les autres métiers du chantier (plâtrerie, plaquisterie, menuiserie, carrelage).',
+    'Un chantier propre : protection des sols, des menuiseries et du mobilier.',
+    'Une intervention à Abidjan et dans toute la Côte d’Ivoire.',
+  ],
+  faqHeading: 'Questions fréquentes sur la peinture en bâtiment',
+  faq: [
+    { q: 'Combien de couches de peinture faut-il appliquer ?', a: 'En général, une couche d’impression puis deux couches de finition. Le nombre exact dépend du support, de la teinte choisie et de l’état des murs.' },
+    { q: 'Quelle peinture choisir pour une façade à Abidjan ?', a: 'Une peinture de façade résistante aux UV, à la pluie et aux moisissures. Près de la lagune ou de la mer, il faut aussi tenir compte de l’air salin.' },
+    { q: 'Quand peindre dans un chantier de construction ?', a: 'Après les enduits, les faux-plafonds, la plaquisterie et le passage des réseaux, et avant la pose des appareillages finaux. Cet ordre évite les reprises.' },
+    { q: 'Peut-on repeindre sur une ancienne peinture ?', a: 'Oui, après diagnostic : lessivage, grattage des parties qui s’écaillent, rebouchage et impression si nécessaire.' },
+    { q: 'Réalisez-vous des finitions décoratives ?', a: 'Oui, ENCACI réalise des effets décoratifs, des teintes sur mesure et des finitions spécifiques selon le style recherché.' },
+    { q: 'Comment obtenir un devis de peinture ?', a: 'Contactez-nous avec la surface à peindre, le type de travaux (intérieur, façade, rénovation) et la localisation du chantier. Nous revenons vers vous pour étudier votre projet.' },
+  ],
+  quoteHeading: 'Demandez votre devis de peinture à Abidjan',
+  quoteText: 'Vous avez un projet de peinture intérieure, de façade ou de rénovation ? Contactez ENCACI pour une étude de votre projet.',
+};
+
 export const charpenterieContent: SpecialtyRichContent = {
   h1: 'Charpentier bois et métallique à Abidjan',
   description: "ENCACI conçoit et monte des charpentes en bois et en métal à Abidjan et partout en Côte d’Ivoire. La charpente est l’ossature qui porte la couverture du bâtiment. Elle doit reprendre le poids de la toiture, le vent et les pluies tropicales sans fléchir.",
