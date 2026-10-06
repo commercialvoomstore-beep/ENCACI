@@ -20,6 +20,7 @@ import carrelageSpecialty from '@/assets/carrelage-specialty.jpg';
 import platrerieSpecialty from '@/assets/platrerie-specialty.png';
 import ferraillageSpecialty from '@/assets/ferraillage-specialty.jpg';
 import maconnerieSpecialty from '@/assets/maconnerie-specialty.jpg';
+import peintureSpecialty from '@/assets/peinture-specialty.jpg';
 
 export const images = { hero: templateHero, logo: logo.url, about: interior };
 const originalServices: [SiteService, SiteService, SiteService, SiteService, SiteService] = [
@@ -240,5 +241,9 @@ export const specialties: Specialty[] = [
     'L’élévation des murs, poteaux et ouvrages de structure courants.',
     'Nos maçons élèvent les murs, poteaux et ouvrages de soubassement conformément aux plans d’exécution. Le contrôle constant des niveaux, aplombs et dimensions garantit la régularité de la structure du bâtiment.',
     ['Implantation et réalisation des fondations ou murs', 'Élévation maçonnée conforme aux plans', 'Contrôle des niveaux, aplombs et dimensions']),
+  specialty('12', 'peintre-en-batiment', 'Peinture en bâtiment', 'Peintre en bâtiment', 'Peintre en Bâtiment à Abidjan, Côte d’Ivoire', peintureSpecialty,
+    'La peinture intérieure, des façades et les finitions décoratives.',
+    'Nos peintres en bâtiment préparent les supports, appliquent l’impression et les couches de finition sur murs, plafonds et façades. Le choix des peintures tient compte de la pièce, de l’exposition et du climat d’Abidjan.',
+    ['Préparation, rebouchage et ponçage des surfaces', 'Application de l’impression et des couches de finition', 'Contrôle des teintes et de l’uniformité du rendu']),
 ];
 
