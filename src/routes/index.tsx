@@ -36,9 +36,9 @@ const homeFaq = [
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
-    { title: 'ENCACI — Entreprise de construction BTP à Abidjan, Côte d’Ivoire' },
+    { title: 'Entreprise de construction BTP à Abidjan, Côte d’Ivoire - ENCACI' },
     { name: 'description', content: 'ENCACI, entreprise de construction et d’aménagement basée à Angré Star 14, Abidjan, intervient partout en Côte d’Ivoire : plans, gros œuvre, second œuvre, finitions. Devis : 01 00 95 95 95.' },
-    { property: 'og:title', content: 'ENCACI — Entreprise de construction BTP à Abidjan, Côte d’Ivoire' },
+    { property: 'og:title', content: 'Entreprise de construction BTP à Abidjan, Côte d’Ivoire - ENCACI' },
     { property: 'og:description', content: 'Construction, rénovation et aménagement à Abidjan et partout en Côte d’Ivoire. Devis : 01 00 95 95 95.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: `${SITE}/` },
