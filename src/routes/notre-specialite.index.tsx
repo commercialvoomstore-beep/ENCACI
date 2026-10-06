@@ -41,7 +41,7 @@ function Specialites() {
       {specialties.map(s => <Link key={s.id} to="/notre-specialite/$id" params={{ id: s.id }} className="group flex h-full flex-col border border-border bg-background">
         <div className="aspect-[4/3] overflow-hidden"><img src={s.image} alt={s.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
         <div className="flex flex-1 flex-col p-6">
-          <p className="eyebrow">Métier ENCACI</p>
+          <p className="eyebrow">Notre spécialité</p>
           <h2 className="mt-3 font-display text-2xl font-bold">{s.title}</h2>
           <p className="mt-2 text-xs font-bold uppercase tracking-wide text-construction">{s.role}</p>
           <p className="mt-3 text-sm leading-6 text-muted-foreground">{s.summary}</p>

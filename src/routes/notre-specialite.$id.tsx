@@ -76,7 +76,7 @@ function SpecialtyPage() {
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <Link to="/notre-specialite" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> Notre spécialité</Link>
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Notre spécialité / Métier ENCACI</p>
+        <p className="mt-6 text-xs font-bold uppercase tracking-[0.23em] text-highlight">Notre spécialité</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-bold leading-tight md:text-6xl">{content?.h1 ?? s.title}</h1>
         <p className="mt-4 text-sm font-bold uppercase tracking-wide text-highlight">{s.role}</p>
         <p className="mt-5 max-w-2xl text-lg text-inverse/90">{s.summary} À Abidjan et partout en Côte d’Ivoire.</p>
@@ -96,7 +96,7 @@ function SpecialtyPage() {
           {content.sections.map(section => <section key={section.title} className="mt-10"><h2 className="font-display text-2xl font-bold">{section.title}</h2><p className="mt-4 leading-8 text-muted-foreground">{section.text}</p></section>)}
           <h2 className="mt-10 font-display text-2xl font-bold">Notre intervention, étape par étape</h2>
           <ol className="mt-6 space-y-6">{content.steps.map((step, i) => <li key={step.title} className="border-l-2 border-primary pl-5"><span className="text-sm font-bold text-construction">0{i + 1}</span><h3 className="mt-2 font-display text-lg font-bold">{step.title}</h3><p className="mt-2 leading-7 text-muted-foreground">{step.text}</p></li>)}</ol>
-          <h2 className="mt-10 font-display text-2xl font-bold">Pourquoi confier ce métier à ENCACI ?</h2>
+          <h2 className="mt-10 font-display text-2xl font-bold">Pourquoi nous confier ce métier ?</h2>
           <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-muted-foreground">{content.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul>
           <h2 className="mt-10 font-display text-2xl font-bold">{content.faqHeading}</h2>
           <div className="mt-6 divide-y divide-border border-y border-border">{content.faq.map(({ q, a }) => <section key={q} className="py-6"><h3 className="font-display text-lg font-bold">{q}</h3><p className="mt-3 leading-7 text-muted-foreground">{a}</p></section>)}</div>
