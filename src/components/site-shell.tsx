@@ -3,7 +3,7 @@ import { ArrowUpRight, Menu, X, Phone, MapPin, Mail } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { images, offices, services } from '@/lib/site-data';
-import officialLogo from '@/assets/encaci-logo-official.png';
+import headerLogo from '@/assets/encaci-logo-header.png';
 
 const links = [
   { to: '/', label: 'Accueil' },
@@ -18,8 +18,8 @@ export function SiteHeader() {
   return <header className="sticky top-0 z-50 border-b border-border bg-background">
     <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1 text-[11px] font-bold uppercase tracking-[0.08em]"><a href="mailto:contact@encaci.ci" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Mail className="size-3.5" />contact@encaci.ci</a><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
     <div className="site-container flex h-24 items-center justify-between gap-6 md:h-28">
-      <Link to="/" aria-label="ENCACI — Accueil" className="flex h-full shrink-0 items-center">
-        <img src={officialLogo} alt="ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" width={240} height={80} loading="eager" decoding="async" className="h-22 w-auto object-contain md:h-26" />
+      <Link to="/" aria-label="ENCACI — Accueil" className="flex h-full shrink-0 items-center py-1">
+        <img src={headerLogo} alt="ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" width={323} height={335} loading="eager" decoding="async" className="h-full w-auto object-contain" />
       </Link>
       <nav aria-label="Navigation principale" className="hidden flex-1 items-center justify-center gap-8 lg:flex">
         {links.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} className="relative flex h-24 items-center text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/75 transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-construction hover:after:w-full md:h-28" activeProps={{ className: 'text-construction after:w-full' }}>{link.label}</Link>)}
