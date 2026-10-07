@@ -7,9 +7,9 @@ import officialLogo from '@/assets/encaci-logo-official.png';
 
 const links = [
   { to: '/', label: 'Accueil' },
-  { to: '/qui-sommes-nous', label: 'Qui sommes-nous ?' },
-  { to: '/notre-specialite', label: 'Notre spécialité' },
+  { to: '/notre-specialite', label: 'Nos spécialités' },
   { to: '/services', label: 'Nos services' },
+  { to: '/qui-sommes-nous', label: 'Qui sommes-nous ?' },
   { to: '/contacts', label: 'Contacts' },
 ] as const;
 
@@ -19,7 +19,7 @@ export function SiteHeader() {
     <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1 text-[11px] font-bold uppercase tracking-[0.08em]"><a href="mailto:contact@encaci.ci" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Mail className="size-3.5" />contact@encaci.ci</a><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
     <div className="site-container flex h-24 items-center justify-between gap-6 md:h-28">
       <Link to="/" aria-label="ENCACI — Accueil" className="flex h-full shrink-0 items-center">
-        <img src={officialLogo} alt="ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" width={240} height={80} loading="eager" decoding="async" className="h-16 w-auto object-contain md:h-20" />
+        <img src={officialLogo} alt="ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" width={240} height={80} loading="eager" decoding="async" className="h-22 w-auto object-contain md:h-26" />
       </Link>
       <nav aria-label="Navigation principale" className="hidden flex-1 items-center justify-center gap-8 lg:flex">
         {links.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} className="relative flex h-24 items-center text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/75 transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-construction hover:after:w-full md:h-28" activeProps={{ className: 'text-construction after:w-full' }}>{link.label}</Link>)}
@@ -63,7 +63,7 @@ export function PageIntro({ eyebrow, title, description }: { eyebrow: string; ti
 }
 
 export function ContactBand() {
-   return <section className="bg-primary py-16 text-primary-foreground"><div className="site-container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase">Votre projet, notre engagement</p><h2 className="mt-3 font-display text-3xl font-bold md:text-5xl">Un projet de construction ou d’aménagement ?</h2><p className="mt-3">À Abidjan et partout en Côte d’Ivoire, échangeons sur vos besoins au 01 00 95 95 95 pour définir le périmètre de votre projet.</p></div><div className="flex flex-wrap gap-3"><Button asChild className="h-12 shrink-0 rounded-none bg-background px-6 font-bold text-foreground hover:bg-background/90"><Link to="/contacts">Contactez-nous <ArrowUpRight /></Link></Button><Button asChild variant="outline" className="h-12 shrink-0 rounded-none border-primary-foreground/60 bg-transparent px-6 font-bold text-primary-foreground hover:bg-primary-foreground hover:text-primary-foreground"><a href="tel:+2250100959595"><Phone className="size-4" />01 00 95 95 95</a></Button></div></div></section>;
+   return <section className="bg-primary py-16 text-primary-foreground"><div className="site-container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase">Votre projet, notre engagement</p><h2 className="mt-3 font-display text-3xl font-bold md:text-5xl">Un projet de construction ou d’aménagement ?</h2><p className="mt-3">À Abidjan et partout en Côte d’Ivoire, échangeons sur vos besoins au 01 00 95 95 95 pour définir le périmètre de votre projet.</p></div><div className="flex flex-wrap gap-3"><Button asChild className="h-12 shrink-0 rounded-none bg-background px-6 font-bold text-foreground hover:bg-background/90"><Link to="/contacts">Contactez-nous <ArrowUpRight /></Link></Button><Button asChild variant="outline" className="h-12 shrink-0 rounded-none border-primary-foreground/60 bg-transparent px-6 font-bold text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="tel:+2250100959595"><Phone className="size-4" />01 00 95 95 95</a></Button></div></div></section>;
 }
 
 export function OfficeCard({ office }: { office: typeof offices[number] }) {
