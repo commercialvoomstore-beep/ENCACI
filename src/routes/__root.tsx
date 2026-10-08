@@ -11,7 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { SiteHeader, SiteFooter, WhatsAppFloat } from "../components/site-shell";
+import { SiteHeader, SiteFooter, WhatsAppFloat, ScrollControls } from "../components/site-shell";
 import { Button } from "../components/ui/button";
 
 function NotFoundComponent() {
@@ -120,6 +120,7 @@ function RootComponent() {
       <Outlet />
       <SiteFooter />
       <WhatsAppFloat />
+      <ScrollControls />
     </QueryClientProvider>
   );
 }
