@@ -84,7 +84,7 @@ function SpecialtyPage() {
       <div>
         <p className="eyebrow">Ce métier chez ENCACI</p>
         {charpenterie ? <>
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">{content.description}</p>
+           <p className="mt-6 text-lg leading-8 text-muted-foreground">{charpenterie.description}</p>
           <h2 className="mt-10 font-display text-2xl font-bold">Qu’est-ce qu’une charpente et à quoi sert-elle ?</h2>
           <p className="mt-4 leading-8 text-muted-foreground">La charpente est la structure porteuse de la toiture. Elle reçoit la couverture (tôle, bac acier, tuiles) et transmet les charges aux murs et aux poteaux. Une charpente mal dimensionnée provoque des fuites, des déformations et, à terme, des désordres sur toute la construction.</p>
           <h2 className="mt-10 font-display text-2xl font-bold">Charpente bois ou charpente métallique : que choisir ?</h2>
