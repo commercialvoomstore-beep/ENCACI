@@ -36,10 +36,10 @@ const homeFaq = [
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
-    { title: 'Entreprise de construction et aménagement à Abidjan' },
-    { name: 'description', content: 'Entreprise de construction et aménagement à Abidjan : maçonnerie, plomberie, électricité, carrelage, menuiserie, ferronnerie. Devis à ENCACI.' },
-    { property: 'og:title', content: 'Entreprise de construction et aménagement à Abidjan' },
-    { property: 'og:description', content: 'Entreprise de construction et aménagement à Abidjan : maçonnerie, plomberie, électricité, carrelage, menuiserie, ferronnerie. Devis à ENCACI.' },
+    { title: 'Entreprise de construction BTP à Abidjan, Côte d’Ivoire - ENCACI' },
+    { name: 'description', content: 'ENCACI, entreprise de construction et d’aménagement basée à Angré Star 14, Abidjan, intervient partout en Côte d’Ivoire : plans, gros œuvre, second œuvre, finitions. Devis : 01 00 95 95 95.' },
+    { property: 'og:title', content: 'Entreprise de construction BTP à Abidjan, Côte d’Ivoire - ENCACI' },
+    { property: 'og:description', content: 'Construction, rénovation et aménagement à Abidjan et partout en Côte d’Ivoire. Devis : 01 00 95 95 95.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: `${SITE}/` },
     { property: 'og:locale', content: 'fr_CI' },
