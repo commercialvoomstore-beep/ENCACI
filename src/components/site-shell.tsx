@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight, Menu, X, Phone, MapPin, Mail, Message
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { images, offices, services } from '@/lib/site-data';
+import { whatsappUrl } from '@/lib/contact-links';
 import headerLogo from '@/assets/encaci-logo-header.png';
 
 const links = [
@@ -39,7 +40,7 @@ export function SiteHeader() {
 export function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/2250100959595?text=Bonjour%2C%20je%20souhaite%20contacter%20le%20service%20commercial%20ENCACI."
+      href={whatsappUrl('Bonjour, je souhaite contacter le service commercial ENCACI.')}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp : contactez le service commercial ENCACI"
