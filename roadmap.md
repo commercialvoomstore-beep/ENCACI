@@ -17,3 +17,5 @@
 - [x] Enrichir la page Démarches administratives avec le contenu transmis, relier les prestations voisines et déclarer les pages dans le sitemap.
 - [x] Enrichir les prestations de gros œuvre transmises et relier le terrassement aux étapes voisines.
 - [x] Vérifier l’icône ENCACI dans l’onglet et le parcours des nouvelles pages.
+- [x] Enrichir la page Électricité en bâtiment avec le contenu transmis, sa FAQ et ses liens internes.
+- [x] Générer le sitemap du site pour le domaine encaci.ci et aligner robots.txt.
