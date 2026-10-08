@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { specialties } from '@/lib/site-data';
-import { charpenterieContent } from '@/lib/specialty-content';
+import { charpenterieContent, electriciteBatimentContent } from '@/lib/specialty-content';
 
 const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
 
@@ -16,7 +16,7 @@ export const Route = createFileRoute('/notre-specialite/$id')({
   head: ({ loaderData }) => {
     const s = loaderData ? specialties[loaderData.index] : undefined;
     if (!s) return { meta: [{ title: 'Métier introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
-    const content = s.id === 'charpenterie' ? charpenterieContent : undefined;
+    const content = s.id === 'charpenterie' ? charpenterieContent : s.id === 'electricite-du-batiment' ? electriciteBatimentContent : undefined;
     const title = content ? `${content.h1}, Côte d’Ivoire | ENCACI` : `${s.metaTitle} | ENCACI`;
     const description = content?.metaDescription ?? `${s.summary} ENCACI met à votre disposition des ${s.role.toLocaleLowerCase('fr')} qualifiés à Abidjan et partout en Côte d’Ivoire.`;
     const url = `${SITE_URL}/notre-specialite/${s.id}`;
@@ -64,7 +64,9 @@ function SpecialtyPage() {
   if (!s) return null;
   const prev = specialties[index - 1];
   const next = specialties[index + 1];
-  const content = s.id === 'charpenterie' ? charpenterieContent : undefined;
+  const charpenterie = s.id === 'charpenterie' ? charpenterieContent : undefined;
+  const electricite = s.id === 'electricite-du-batiment' ? electriciteBatimentContent : undefined;
+  const content = charpenterie ?? electricite;
   return <main>
     <section className="relative flex min-h-[440px] items-end overflow-hidden bg-ink text-inverse md:min-h-[520px]">
       <img src={s.image} alt={s.title} width={1600} height={900} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
@@ -81,25 +83,43 @@ function SpecialtyPage() {
     <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:gap-20">
       <div>
         <p className="eyebrow">Ce métier chez ENCACI</p>
-        {content ? <>
+        {charpenterie ? <>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{content.description}</p>
           <h2 className="mt-10 font-display text-2xl font-bold">Qu’est-ce qu’une charpente et à quoi sert-elle ?</h2>
           <p className="mt-4 leading-8 text-muted-foreground">La charpente est la structure porteuse de la toiture. Elle reçoit la couverture (tôle, bac acier, tuiles) et transmet les charges aux murs et aux poteaux. Une charpente mal dimensionnée provoque des fuites, des déformations et, à terme, des désordres sur toute la construction.</p>
           <h2 className="mt-10 font-display text-2xl font-bold">Charpente bois ou charpente métallique : que choisir ?</h2>
           <p className="mt-4 leading-8 text-muted-foreground">Le bon choix dépend de la portée, des charges prévues et de l’usage des espaces couverts.</p>
-          <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[520px] border-collapse text-left text-sm"><caption className="sr-only">Comparaison des charpentes bois et métalliques</caption><thead className="bg-muted"><tr>{['Critère', 'Charpente bois', 'Charpente métallique'].map(label => <th key={label} scope="col" className="border border-border p-4 font-semibold">{label}</th>)}</tr></thead><tbody>{content.comparison.map(([criterion, wood, metal]) => <tr key={criterion}><th scope="row" className="border border-border p-4 font-semibold">{criterion}</th><td className="border border-border p-4 text-muted-foreground">{wood}</td><td className="border border-border p-4 text-muted-foreground">{metal}</td></tr>)}</tbody></table></div>
+           <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[520px] border-collapse text-left text-sm"><caption className="sr-only">Comparaison des charpentes bois et métalliques</caption><thead className="bg-muted"><tr>{['Critère', 'Charpente bois', 'Charpente métallique'].map(label => <th key={label} scope="col" className="border border-border p-4 font-semibold">{label}</th>)}</tr></thead><tbody>{charpenterie.comparison.map(([criterion, wood, metal]) => <tr key={criterion}><th scope="row" className="border border-border p-4 font-semibold">{criterion}</th><td className="border border-border p-4 text-muted-foreground">{wood}</td><td className="border border-border p-4 text-muted-foreground">{metal}</td></tr>)}</tbody></table></div>
           <p className="mt-4 leading-8 text-muted-foreground">Nous étudions votre projet avant de choisir le matériau et le type de ferme.</p>
-          {content.sections.map(section => <section key={section.title} className="mt-10"><h2 className="font-display text-2xl font-bold">{section.title}</h2><p className="mt-4 leading-8 text-muted-foreground">{section.text}</p></section>)}
+           {charpenterie.sections.map(section => <section key={section.title} className="mt-10"><h2 className="font-display text-2xl font-bold">{section.title}</h2><p className="mt-4 leading-8 text-muted-foreground">{section.text}</p></section>)}
           <h2 className="mt-10 font-display text-2xl font-bold">Notre intervention, étape par étape</h2>
-          <ol className="mt-6 space-y-6">{content.steps.map((step, i) => <li key={step.title} className="border-l-2 border-primary pl-5"><span className="text-sm font-bold text-construction">0{i + 1}</span><h3 className="mt-2 font-display text-lg font-bold">{step.title}</h3><p className="mt-2 leading-7 text-muted-foreground">{step.text}</p></li>)}</ol>
+           <ol className="mt-6 space-y-6">{charpenterie.steps.map((step, i) => <li key={step.title} className="border-l-2 border-primary pl-5"><span className="text-sm font-bold text-construction">0{i + 1}</span><h3 className="mt-2 font-display text-lg font-bold">{step.title}</h3><p className="mt-2 leading-7 text-muted-foreground">{step.text}</p></li>)}</ol>
           <h2 className="mt-10 font-display text-2xl font-bold">Pourquoi confier votre charpente à ENCACI ?</h2>
-          <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-muted-foreground">{content.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul>
+           <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-muted-foreground">{charpenterie.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul>
           <h2 className="mt-10 font-display text-2xl font-bold">Questions fréquentes sur la charpente</h2>
-          <div className="mt-6 divide-y divide-border border-y border-border">{content.faq.map(({ q, a }) => <section key={q} className="py-6"><h3 className="font-display text-lg font-bold">{q}</h3><p className="mt-3 leading-7 text-muted-foreground">{a}</p></section>)}</div>
+           <div className="mt-6 divide-y divide-border border-y border-border">{charpenterie.faq.map(({ q, a }) => <section key={q} className="py-6"><h3 className="font-display text-lg font-bold">{q}</h3><p className="mt-3 leading-7 text-muted-foreground">{a}</p></section>)}</div>
           <h2 className="mt-10 font-display text-2xl font-bold">Demandez votre devis de charpente à Abidjan</h2>
           <p className="mt-4 leading-8 text-muted-foreground">Vous avez un projet de charpente bois ou métallique ? Contactez ENCACI pour une étude de votre projet.</p>
           <Button asChild className="mt-6 rounded-none"><Link to="/contacts">Demander un devis <ArrowUpRight /></Link></Button>
           <p className="mt-8 leading-7 text-muted-foreground">Préparez votre chantier avec nos équipes de <Link to="/notre-specialite/$id" params={{ id: 'maconnerie' }} className="font-semibold text-construction underline underline-offset-4">maçonnerie</Link>, notre prestation de <Link to="/services/$id/$itemId" params={{ id: 'gros-oeuvre', itemId: 'charpente-et-couverture' }} className="font-semibold text-construction underline underline-offset-4">charpente et couverture</Link> et nos <Link to="/notre-specialite/$id" params={{ id: 'etancheite' }} className="font-semibold text-construction underline underline-offset-4">travaux d’étanchéité</Link>.</p>
+        </> : electricite ? <>
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">{electricite.description}</p>
+          <h2 className="mt-10 font-display text-2xl font-bold">Qu’est-ce que l’électricité en bâtiment ?</h2>
+          <p className="mt-4 leading-8 text-muted-foreground">{electricite.definition}</p>
+          <h2 className="mt-10 font-display text-2xl font-bold">Que comprend une installation électrique complète ?</h2>
+          <div className="mt-6 overflow-x-auto"><table className="w-full min-w-[520px] border-collapse text-left text-sm"><caption className="sr-only">Éléments d’une installation électrique complète</caption><thead className="bg-muted"><tr><th scope="col" className="border border-border p-4 font-semibold">Élément</th><th scope="col" className="border border-border p-4 font-semibold">Rôle</th></tr></thead><tbody>{electricite.installation.map(([element, role]) => <tr key={element}><th scope="row" className="border border-border p-4 font-semibold">{element}</th><td className="border border-border p-4 text-muted-foreground">{role}</td></tr>)}</tbody></table></div>
+          <h2 className="mt-10 font-display text-2xl font-bold">Notre métier d’électricien du bâtiment</h2>
+          <p className="mt-4 leading-8 text-muted-foreground">{electricite.trade}</p>
+          <h2 className="mt-10 font-display text-2xl font-bold">Notre intervention, étape par étape</h2>
+          <ol className="mt-6 space-y-6">{electricite.steps.map((step, i) => <li key={step.title} className="border-l-2 border-primary pl-5"><span className="text-sm font-bold text-construction">0{i + 1}</span><h3 className="mt-2 font-display text-lg font-bold">{step.title}</h3><p className="mt-2 leading-7 text-muted-foreground">{step.text}</p></li>)}</ol>
+          <h2 className="mt-10 font-display text-2xl font-bold">Pourquoi confier votre électricité à ENCACI ?</h2>
+          <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-muted-foreground">{electricite.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul>
+          <h2 className="mt-10 font-display text-2xl font-bold">Questions fréquentes sur l’électricité en bâtiment</h2>
+          <div className="mt-6 divide-y divide-border border-y border-border">{electricite.faq.map(({ q, a }) => <section key={q} className="py-6"><h3 className="font-display text-lg font-bold">{q}</h3><p className="mt-3 leading-7 text-muted-foreground">{a}</p></section>)}</div>
+          <h2 className="mt-10 font-display text-2xl font-bold">Demandez votre devis d’électricité à Abidjan</h2>
+          <p className="mt-4 leading-8 text-muted-foreground">Vous avez un projet d’installation électrique ? Contactez ENCACI pour une étude de votre projet.</p>
+          <Button asChild className="mt-6 rounded-none"><Link to="/contacts">Demander un devis <ArrowUpRight /></Link></Button>
+          <p className="mt-8 leading-7 text-muted-foreground">Coordonnez votre installation avec nos équipes de <Link to="/notre-specialite/$id" params={{ id: 'plomberie-sanitaire' }} className="font-semibold text-construction underline underline-offset-4">plomberie sanitaire</Link>, nos travaux de <Link to="/services/$id" params={{ id: 'gros-oeuvre' }} className="font-semibold text-construction underline underline-offset-4">gros œuvre</Link>, nos <Link to="/services/$id" params={{ id: 'finitions' }} className="font-semibold text-construction underline underline-offset-4">finitions</Link> et notre métier de <Link to="/notre-specialite/$id" params={{ id: 'charpenterie' }} className="font-semibold text-construction underline underline-offset-4">charpentier à Abidjan</Link>.</p>
         </> : <>
         <h2 className="section-title mt-4">Un savoir-faire dédié à ce corps de métier</h2>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">{s.description}</p>
