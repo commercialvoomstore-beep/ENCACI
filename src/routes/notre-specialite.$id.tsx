@@ -5,7 +5,7 @@ import { ContactBand } from '@/components/site-shell';
 import { specialties } from '@/lib/site-data';
 import { charpenterieContent, electriciteBatimentContent } from '@/lib/specialty-content';
 
-const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+const SITE_URL = 'https://www.encaci.ci';
 
 export const Route = createFileRoute('/notre-specialite/$id')({
   loader: ({ params }) => {

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { ArrowUpRight, Menu, X, Phone, MapPin, Mail } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpRight, Menu, X, Phone, MapPin, Mail, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { images, offices, services } from '@/lib/site-data';
@@ -36,16 +36,29 @@ export function SiteHeader() {
 export function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/2250100959595?text=Bonjour%20ENCACI%2C%20je%20souhaite%20un%20renseignement%20sur%20vos%20services."
+      href="https://wa.me/2250100959595?text=Bonjour%2C%20je%20souhaite%20contacter%20le%20service%20commercial%20ENCACI."
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Contactez ENCACI sur WhatsApp"
+      aria-label="WhatsApp : contactez le service commercial ENCACI"
+      title="Contactez le service commercial"
       className="whatsapp-float"
     >
-      <svg viewBox="0 0 32 32" aria-hidden="true" className="size-7 fill-current">
+      <svg viewBox="0 0 32 32" aria-hidden="true" className="size-7 shrink-0 fill-current">
         <path d="M16.04 4C9.53 4 4.25 9.28 4.25 15.79c0 2.09.55 4.13 1.6 5.93L4 28l6.44-1.79a11.9 11.9 0 0 0 5.6 1.42h.01c6.5 0 11.79-5.28 11.79-11.79 0-3.15-1.23-6.11-3.46-8.34A11.71 11.71 0 0 0 16.04 4Zm0 21.62h-.01a9.87 9.87 0 0 1-5.02-1.38l-.36-.21-3.72.99.99-3.63-.23-.37a9.83 9.83 0 0 1-1.51-5.24c0-5.44 4.43-9.87 9.87-9.87a9.8 9.8 0 0 1 6.96 2.89 9.77 9.77 0 0 1 2.88 6.98c0 5.44-4.43 9.84-9.85 9.84Zm5.41-7.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.46 1.06 2.87 1.21 3.07.15.2 2.09 3.19 5.06 4.47.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35Z" />
       </svg>
+      <span>Contactez le service commercial</span>
     </a>
+  );
+}
+
+export function ScrollControls() {
+  const scrollTo = (top: number) => window.scrollTo({ top, behavior: 'smooth' });
+  const buttonClass = 'flex size-11 items-center justify-center bg-primary text-primary-foreground shadow-lg transition-colors hover:bg-construction focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  return (
+    <div className="scroll-controls fixed right-5 z-40 flex flex-col gap-2" role="group" aria-label="Déplacement dans la page">
+      <button type="button" onClick={() => scrollTo(0)} aria-label="Aller en haut de la page" title="Haut de page" className={buttonClass}><ArrowUp className="size-5" /></button>
+      <button type="button" onClick={() => scrollTo(document.documentElement.scrollHeight)} aria-label="Aller en bas de la page" title="Bas de page" className={buttonClass}><ArrowDown className="size-5" /></button>
+    </div>
   );
 }
 
@@ -63,9 +76,9 @@ export function PageIntro({ eyebrow, title, description }: { eyebrow: string; ti
 }
 
 export function ContactBand() {
-   return <section className="bg-primary py-16 text-primary-foreground"><div className="site-container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase">Votre projet, notre engagement</p><h2 className="mt-3 font-display text-3xl font-bold md:text-5xl">Un projet de construction ou d’aménagement ?</h2><p className="mt-3">À Abidjan et partout en Côte d’Ivoire, échangeons sur vos besoins au 01 00 95 95 95 pour définir le périmètre de votre projet.</p></div><div className="flex flex-wrap gap-3"><Button asChild className="h-12 shrink-0 rounded-none bg-background px-6 font-bold text-foreground hover:bg-background/90"><Link to="/contacts">Contactez-nous <ArrowUpRight /></Link></Button><Button asChild variant="outline" className="h-12 shrink-0 rounded-none border-primary-foreground/60 bg-transparent px-6 font-bold text-primary-foreground hover:bg-primary-foreground hover:text-primary-foreground"><a href="tel:+2250100959595"><Phone className="size-4" />01 00 95 95 95</a></Button></div></div></section>;
+   return <section className="bg-primary py-16 text-primary-foreground"><div className="site-container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="text-xs font-bold uppercase">Votre projet, notre engagement</p><h2 className="mt-3 font-display text-3xl font-bold md:text-5xl">Un projet de construction ou d’aménagement ?</h2><p className="mt-3">À Abidjan et partout en Côte d’Ivoire, échangeons sur vos besoins au 01 00 95 95 95 pour définir le périmètre de votre projet.</p></div><div className="flex flex-wrap gap-3"><Button asChild className="h-12 shrink-0 rounded-none bg-background px-6 font-bold text-foreground hover:bg-background/90"><Link to="/contacts">Contactez-nous <ArrowUpRight /></Link></Button><Button asChild variant="outline" className="h-12 shrink-0 rounded-none border-primary-foreground/60 bg-transparent px-6 font-bold text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="tel:+2250100959595"><Phone className="size-4" />01 00 95 95 95</a></Button><Button asChild className="h-12 shrink-0 rounded-none bg-[#25d366] px-6 font-bold text-white hover:bg-[#1ebe5a]"><a href="https://wa.me/2250100959595?text=Bonjour%2C%20je%20souhaite%20contacter%20le%20service%20commercial%20ENCACI." target="_blank" rel="noopener noreferrer">Contactez le service commercial <ArrowUpRight className="size-4" aria-hidden="true" /><span className="sr-only">(WhatsApp, nouvel onglet)</span></a></Button></div></div></section>;
 }
 
 export function OfficeCard({ office }: { office: typeof offices[number] }) {
-  return <div className="border-t-2 border-primary py-6"><p className="eyebrow">ENCACI {office.country}</p><h3 className="mt-3 font-display text-3xl font-bold">{office.city}</h3><div className="mt-5 space-y-4 text-sm text-muted-foreground"><p className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-construction" />{office.address}</p>{office.phones.map(p => <a key={p.href} href={`tel:${p.href}`} className="flex items-center gap-3 hover:text-construction"><Phone className="size-5 text-construction" />{p.label}</a>)}{'email' in office && office.email && <a href={`mailto:${office.email}`} className="flex items-center gap-3 hover:text-construction"><Mail className="size-5 text-construction" />{office.email}</a>}</div></div>;
+  return <div className="border-t-2 border-primary py-6"><p className="eyebrow">ENCACI {office.country}</p><h3 className="mt-3 font-display text-3xl font-bold">{office.city}</h3><div className="mt-5 space-y-4 text-sm text-muted-foreground"><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.address)}`} target="_blank" rel="noopener noreferrer" aria-label={`Voir ${office.address} sur Google Maps`} className="flex gap-3 hover:text-construction"><MapPin className="mt-0.5 size-5 shrink-0 text-construction" /><span className="underline decoration-border underline-offset-4">{office.address}</span></a>{office.phones.map(p => <a key={p.href} href={`tel:${p.href}`} className="flex items-center gap-3 hover:text-construction"><Phone className="size-5 text-construction" />{p.label}</a>)}<a href="https://wa.me/2250100959595?text=Bonjour%2C%20je%20souhaite%20contacter%20le%20service%20commercial%20ENCACI." target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-construction"><MessageCircle className="size-5 text-construction" />WhatsApp · Contactez le service commercial</a>{'email' in office && office.email && <a href={`mailto:${office.email}`} className="flex items-center gap-3 hover:text-construction"><Mail className="size-5 text-construction" />{office.email}</a>}</div></div>;
 }

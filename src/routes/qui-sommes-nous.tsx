@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { ContactBand, PageIntro } from '@/components/site-shell';
 import { images, services } from '@/lib/site-data';
 
-const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/qui-sommes-nous`;
 
 export const Route = createFileRoute('/qui-sommes-nous')({ head: () => ({ meta: [

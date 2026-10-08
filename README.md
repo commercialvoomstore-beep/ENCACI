@@ -4,7 +4,7 @@ creer l'application qui soit pareil que le site : https://www.h-btp.com
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://build-buddy-pro-12.lovable.app
+**Live app**: https://www.encaci.ci
 
 ## Build with Lovable
 

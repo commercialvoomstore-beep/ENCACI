@@ -25,7 +25,7 @@ const heroSlides = [
   },
 ];
 
-const SITE = 'https://build-buddy-pro-12.lovable.app';
+const SITE = 'https://www.encaci.ci';
 const homeFaq = [
   { q: 'Qui est ENCACI ?', a: 'ENCACI (Entreprise de Construction et d’Aménagement en Côte d’Ivoire) est une entreprise de BTP basée à Angré Star 14, Abidjan. Elle accompagne particuliers, entreprises et investisseurs de l’étude du projet jusqu’aux finitions.' },
   { q: 'Dans quelles villes ENCACI intervient-elle ?', a: 'ENCACI intervient à Abidjan (Cocody, Angré, Riviera, Yopougon, Abobo, Marcory, Bingerville…) et partout en Côte d’Ivoire : Yamoussoukro, Bouaké, San-Pédro, Grand-Bassam, Assinie et les autres villes du pays.' },
