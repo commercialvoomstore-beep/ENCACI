@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { services } from '@/lib/site-data';
 
-const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+const SITE_URL = 'https://www.encaci.ci';
 
 export const Route = createFileRoute('/services/$id/')({
   loader: ({ params }) => {

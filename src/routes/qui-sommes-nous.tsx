@@ -27,7 +27,7 @@ function ExperienceSection() {
   return <section className="section-pad bg-ink text-inverse" aria-labelledby="experience-title"><div className="site-container grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-highlight">Notre expérience</p><h2 id="experience-title" className="section-title mt-4 text-balance">+15 ans d’expérience en construction.</h2><p className="mt-6 leading-8 text-inverse-muted">Chaque chantier mené par ENCACI enrichit le savoir-faire de nos équipes. Cette expérience accumulée sur le terrain ivoirien nous permet d’anticiper les contraintes, de choisir les bonnes techniques et de livrer des ouvrages durables.</p></div><div className="grid gap-px bg-inverse/15 sm:grid-cols-2">{experience.map(item => <div key={item.title} className="bg-ink p-6 md:p-8"><span className="block h-1 w-10 bg-primary" /><h3 className="mt-5 text-lg font-bold">{item.title}</h3><p className="mt-3 text-sm leading-7 text-inverse-muted">{item.text}</p></div>)}</div></div></section>;
 }
 
-const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/qui-sommes-nous`;
 
 export const Route = createFileRoute('/qui-sommes-nous')({ head: () => ({ meta: [

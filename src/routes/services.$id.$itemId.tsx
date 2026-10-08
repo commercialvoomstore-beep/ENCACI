@@ -8,7 +8,7 @@ import { subServiceContent } from '@/lib/subservice-content';
 import { grosOeuvreContent } from '@/lib/gros-oeuvre-content';
 import { extraContent, relatedOfferings } from '@/lib/extra-content';
 
-const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+const SITE_URL = 'https://www.encaci.ci';
 const getEnrichment = (serviceId: string, itemId: string) =>
   subServiceContent[itemId] ?? (serviceId === 'gros-oeuvre' ? grosOeuvreContent[itemId] : undefined) ?? extraContent[itemId];
 

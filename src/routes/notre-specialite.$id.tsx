@@ -8,7 +8,7 @@ import {
   vitrerieContent, platrerieContent, ferraillageContent, maconnerieContent, peintureContent, type SpecialtyRichContent,
 } from '@/lib/specialty-content';
 
-const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+const SITE_URL = 'https://www.encaci.ci';
 
 const specialtyContent: Record<string, SpecialtyRichContent> = {
   charpenterie: charpenterieContent,

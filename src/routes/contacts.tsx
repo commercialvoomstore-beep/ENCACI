@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { OfficeCard, PageIntro } from '@/components/site-shell';
 import { offices } from '@/lib/site-data';
 
-const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
+const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/contacts`;
 
 export const Route = createFileRoute('/contacts')({ head: () => ({ meta: [
