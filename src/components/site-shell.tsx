@@ -3,40 +3,44 @@ import { ArrowDown, ArrowUp, ArrowUpRight, Menu, X, Phone, MapPin, Mail, Message
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { images, offices, services } from '@/lib/site-data';
-import officialLogo from '@/assets/encaci-logo-official.png';
+import { whatsappUrl } from '@/lib/contact-links';
+import headerLogo from '@/assets/encaci-logo-header.png';
 
 const links = [
   { to: '/', label: 'Accueil' },
-  { to: '/qui-sommes-nous', label: 'Qui sommes-nous ?' },
-  { to: '/notre-specialite', label: 'Notre spécialité' },
+  { to: '/notre-specialite', label: 'Nos spécialités' },
   { to: '/services', label: 'Nos services' },
+  { to: '/qui-sommes-nous', label: 'Qui sommes-nous ?' },
   { to: '/contacts', label: 'Contacts' },
 ] as const;
+
+const shopLink = { href: 'https://legrandbatiment.ci', label: 'Notre boutique' };
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return <header className="sticky top-0 z-50 border-b border-border bg-background">
     <div className="bg-primary text-primary-foreground"><div className="site-container flex min-h-10 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-1 text-[11px] font-bold uppercase tracking-[0.08em]"><a href="mailto:contact@encaci.ci" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Mail className="size-3.5" />contact@encaci.ci</a><a href="tel:+2250100959595" className="flex shrink-0 items-center gap-2 transition-opacity hover:opacity-80"><Phone className="size-3.5" />01 00 95 95 95</a></div></div>
-    <div className="site-container flex h-24 items-center justify-between gap-6 md:h-28">
-      <Link to="/" aria-label="ENCACI — Accueil" className="flex h-full shrink-0 items-center">
-        <img src={officialLogo} alt="ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" width={240} height={80} loading="eager" decoding="async" className="h-16 w-auto object-contain md:h-20" />
+    <div className="site-container flex h-24 items-center justify-between gap-5 md:h-28">
+      <Link to="/" aria-label="ENCACI — Accueil" className="flex h-full shrink-0 items-center py-1">
+        <img src={headerLogo} alt="ENCACI — Entreprise de Construction et d'Aménagement en Côte d'Ivoire" width={323} height={335} loading="eager" decoding="async" className="h-full w-auto object-contain" />
       </Link>
-      <nav aria-label="Navigation principale" className="hidden flex-1 items-center justify-center gap-8 lg:flex">
-        {links.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} className="relative flex h-24 items-center text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/75 transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-construction hover:after:w-full md:h-28" activeProps={{ className: 'text-construction after:w-full' }}>{link.label}</Link>)}
+      <nav aria-label="Navigation principale" className="hidden h-full flex-1 items-stretch justify-center gap-4 xl:flex">
+        {links.map(link => <Link key={link.to} to={link.to} activeOptions={{ exact: true }} className="relative flex items-center whitespace-nowrap text-xs font-bold uppercase tracking-[0.08em] text-foreground/75 transition-colors after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-construction hover:after:w-full" activeProps={{ className: 'text-construction after:w-full' }}>{link.label}</Link>)}
+        <a href={shopLink.href} target="_blank" rel="noopener noreferrer" className="relative flex items-center gap-1 whitespace-nowrap border-l border-border pl-5 text-xs font-bold uppercase tracking-[0.08em] text-foreground/75 transition-colors after:absolute after:bottom-0 after:left-5 after:h-0.5 after:w-0 after:bg-primary after:transition-all after:duration-300 hover:text-construction hover:after:w-[calc(100%-1.25rem)]">{shopLink.label}<ArrowUpRight className="size-3.5" aria-hidden="true" /><span className="sr-only">(nouvel onglet)</span></a>
       </nav>
       <div className="flex shrink-0 items-center gap-4">
-        <Button asChild className="hidden h-11 rounded-none bg-primary px-7 text-xs font-bold uppercase tracking-[0.12em] text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md lg:inline-flex"><Link to="/contacts">Demander un devis <ArrowUpRight className="size-4" /></Link></Button>
-        <Button variant="ghost" size="icon" className="lg:hidden" onClick={() => setOpen(v => !v)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open}>{open ? <X /> : <Menu />}</Button>
+        <Button asChild className="hidden h-11 whitespace-nowrap rounded-none bg-primary px-5 text-xs font-bold uppercase tracking-[0.08em] text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md xl:inline-flex"><Link to="/contacts">Demander un devis <ArrowUpRight className="size-4" /></Link></Button>
+        <Button variant="ghost" size="icon" className="xl:hidden" onClick={() => setOpen(v => !v)} aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'} aria-expanded={open}>{open ? <X /> : <Menu />}</Button>
       </div>
     </div>
-    {open && <nav aria-label="Navigation mobile" className="border-t border-border bg-background px-6 py-3 lg:hidden">{links.map(link => <Link key={link.to} to={link.to} onClick={() => setOpen(false)} className="block border-b border-border py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-colors last:border-b-0 hover:text-construction">{link.label}</Link>)}</nav>}
+    {open && <nav aria-label="Navigation mobile" className="border-t border-border bg-background px-6 py-3 xl:hidden">{links.map(link => <Link key={link.to} to={link.to} onClick={() => setOpen(false)} className="block border-b border-border py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-colors last:border-b-0 hover:text-construction">{link.label}</Link>)}<a href={shopLink.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center gap-1 border-t border-border py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-foreground transition-colors hover:text-construction">{shopLink.label}<ArrowUpRight className="size-3.5" aria-hidden="true" /><span className="sr-only">(nouvel onglet)</span></a></nav>}
   </header>;
 }
 
 export function WhatsAppFloat() {
   return (
     <a
-      href="https://wa.me/2250100959595?text=Bonjour%2C%20je%20souhaite%20contacter%20le%20service%20commercial%20ENCACI."
+      href={whatsappUrl('Bonjour, je souhaite contacter le service commercial ENCACI.')}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp : contactez le service commercial ENCACI"
