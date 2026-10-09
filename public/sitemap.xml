@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.encaci.ci/</loc></url>
   <url><loc>https://www.encaci.ci/qui-sommes-nous</loc></url>
-  <url><loc>https://www.encaci.ci/notre-specialite/</loc></url>
+  <url><loc>https://www.encaci.ci/notre-specialite</loc></url>
   <url><loc>https://www.encaci.ci/notre-specialite/charpenterie</loc></url>
   <url><loc>https://www.encaci.ci/notre-specialite/electricite-du-batiment</loc></url>
   <url><loc>https://www.encaci.ci/notre-specialite/plomberie-sanitaire</loc></url>
@@ -14,15 +14,8 @@
   <url><loc>https://www.encaci.ci/notre-specialite/platrerie-faux-plafonds</loc></url>
   <url><loc>https://www.encaci.ci/notre-specialite/ferraillage</loc></url>
   <url><loc>https://www.encaci.ci/notre-specialite/maconnerie</loc></url>
-  <url><loc>https://www.encaci.ci/notre-specialite/peintre-en-batiment</loc></url>
-  <url><loc>https://www.encaci.ci/services/</loc></url>
-  <url><loc>https://www.encaci.ci/contacts</loc></url>
+  <url><loc>https://www.encaci.ci/services</loc></url>
   <url><loc>https://www.encaci.ci/services/etudes-et-preparation</loc></url>
-  <url><loc>https://www.encaci.ci/services/gros-oeuvre</loc></url>
-  <url><loc>https://www.encaci.ci/services/second-oeuvre</loc></url>
-  <url><loc>https://www.encaci.ci/services/finitions</loc></url>
-  <url><loc>https://www.encaci.ci/services/exterieur-et-vrd</loc></url>
-  <url><loc>https://www.encaci.ci/services/services-complementaires</loc></url>
   <url><loc>https://www.encaci.ci/services/etudes-et-preparation/conception-architecturale</loc></url>
   <url><loc>https://www.encaci.ci/services/etudes-et-preparation/etude-structure-beton-arme</loc></url>
   <url><loc>https://www.encaci.ci/services/etudes-et-preparation/permis-de-construire</loc></url>
@@ -33,6 +26,7 @@
   <url><loc>https://www.encaci.ci/services/etudes-et-preparation/maitrise-oeuvre-et-suivi</loc></url>
   <url><loc>https://www.encaci.ci/services/etudes-et-preparation/coordination-securite</loc></url>
   <url><loc>https://www.encaci.ci/services/etudes-et-preparation/demarches-administratives</loc></url>
+  <url><loc>https://www.encaci.ci/services/gros-oeuvre</loc></url>
   <url><loc>https://www.encaci.ci/services/gros-oeuvre/installation-de-chantier</loc></url>
   <url><loc>https://www.encaci.ci/services/gros-oeuvre/terrassement</loc></url>
   <url><loc>https://www.encaci.ci/services/gros-oeuvre/demolition-et-debroussaillage</loc></url>
@@ -46,6 +40,7 @@
   <url><loc>https://www.encaci.ci/services/gros-oeuvre/assainissement</loc></url>
   <url><loc>https://www.encaci.ci/services/gros-oeuvre/citerne-forage-chateau-eau</loc></url>
   <url><loc>https://www.encaci.ci/services/gros-oeuvre/menuiserie-exterieure</loc></url>
+  <url><loc>https://www.encaci.ci/services/second-oeuvre</loc></url>
   <url><loc>https://www.encaci.ci/services/second-oeuvre/cloisonnement</loc></url>
   <url><loc>https://www.encaci.ci/services/second-oeuvre/cloisons-et-faux-plafonds</loc></url>
   <url><loc>https://www.encaci.ci/services/second-oeuvre/plomberie</loc></url>
@@ -58,6 +53,7 @@
   <url><loc>https://www.encaci.ci/services/second-oeuvre/ascenseur</loc></url>
   <url><loc>https://www.encaci.ci/services/second-oeuvre/ferronnerie-serrurerie</loc></url>
   <url><loc>https://www.encaci.ci/services/second-oeuvre/vitrerie-et-aluminium</loc></url>
+  <url><loc>https://www.encaci.ci/services/finitions</loc></url>
   <url><loc>https://www.encaci.ci/services/finitions/crepissage-et-enduits</loc></url>
   <url><loc>https://www.encaci.ci/services/finitions/chape-et-ragreage</loc></url>
   <url><loc>https://www.encaci.ci/services/finitions/revetements-sols-et-murs</loc></url>
@@ -69,11 +65,13 @@
   <url><loc>https://www.encaci.ci/services/finitions/ameublement-et-decoration-finale</loc></url>
   <url><loc>https://www.encaci.ci/services/finitions/nettoyage-fin-de-chantier</loc></url>
   <url><loc>https://www.encaci.ci/services/finitions/reception-et-livraison</loc></url>
+  <url><loc>https://www.encaci.ci/services/exterieur-et-vrd</loc></url>
   <url><loc>https://www.encaci.ci/services/exterieur-et-vrd/amenagement-exterieur</loc></url>
   <url><loc>https://www.encaci.ci/services/exterieur-et-vrd/voirie-et-reseaux-divers</loc></url>
   <url><loc>https://www.encaci.ci/services/exterieur-et-vrd/cloture-et-portail</loc></url>
   <url><loc>https://www.encaci.ci/services/exterieur-et-vrd/piscine</loc></url>
   <url><loc>https://www.encaci.ci/services/exterieur-et-vrd/eclairage-exterieur</loc></url>
+  <url><loc>https://www.encaci.ci/services/services-complementaires</loc></url>
   <url><loc>https://www.encaci.ci/services/services-complementaires/renovation-et-rehabilitation</loc></url>
   <url><loc>https://www.encaci.ci/services/services-complementaires/extension-et-surelevation</loc></url>
   <url><loc>https://www.encaci.ci/services/services-complementaires/expertise-et-diagnostic</loc></url>
@@ -81,4 +79,5 @@
   <url><loc>https://www.encaci.ci/services/services-complementaires/gestion-immobiliere</loc></url>
   <url><loc>https://www.encaci.ci/services/services-complementaires/fourniture-de-materiaux</loc></url>
   <url><loc>https://www.encaci.ci/services/services-complementaires/location-engins</loc></url>
+  <url><loc>https://www.encaci.ci/contacts</loc></url>
 </urlset>
