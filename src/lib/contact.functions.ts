@@ -17,10 +17,10 @@ const escapeHtml = (value: string) =>
 export const sendContactEmail = createServerFn({ method: 'POST' })
   .inputValidator(contactSchema)
   .handler(async ({ data }) => {
-    const apiKey = process.env.RESEND_API_KEY;
+    const apiKey = process.env['RESEND_API_KEY'];
     if (!apiKey) throw new Error('RESEND_API_KEY manquante');
 
-    const from = process.env.RESEND_FROM_EMAIL ?? 'ENCACI <onboarding@resend.dev>';
+    const from = process.env['RESEND_FROM_EMAIL'] ?? 'ENCACI <onboarding@resend.dev>';
     const fullName = `${data.nom} ${data.prenoms}`;
     const rows: [string, string][] = [
       ['Nom', fullName],
