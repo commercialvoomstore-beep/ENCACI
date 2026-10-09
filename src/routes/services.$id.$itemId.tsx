@@ -89,7 +89,7 @@ function SubServicePage() {
     </section>
 
     <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:gap-20">
-      <div>
+      <div className="min-w-0">
         <p className="eyebrow">Expertise ENCACI</p>
         <h2 className="section-title mt-4">Une exécution précise et maîtrisée.</h2>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">{lead}</p>
@@ -132,7 +132,7 @@ function SubServicePage() {
             <p className="mt-5 text-sm leading-7 text-muted-foreground">Découvrez toutes nos prestations du domaine <Link to="/services/$id" params={{ id: service.id }} className="font-semibold text-construction underline underline-offset-4">{service.title}</Link> ou l’ensemble de <Link to="/services" className="font-semibold text-construction underline underline-offset-4">nos services de construction à Abidjan</Link>.</p>
           </div>
         )}
-        <div className="mt-12 overflow-hidden"><img src={item.image} alt={`Travaux de ${item.title.toLocaleLowerCase('fr')}`} loading="lazy" className="aspect-[16/8] h-full w-full object-cover" /></div>
+        <div className="mt-12 overflow-hidden"><img src={item.image} alt={`Travaux de ${item.title.toLocaleLowerCase('fr')}`} width={1600} height={800} loading="lazy" decoding="async" className="aspect-[16/8] w-full object-cover" /></div>
       </div>
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
         <h2 className="font-display text-2xl font-bold">Pourquoi choisir ENCACI ?</h2>
