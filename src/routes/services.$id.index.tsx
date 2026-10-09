@@ -71,7 +71,7 @@ function ServicePage() {
     </section>
 
     <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:gap-20">
-      <div>
+      <div className="min-w-0">
         <p className="eyebrow">Notre prestation</p>
         <h2 className="section-title mt-4">Ce que nous réalisons pour vous</h2>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">{s.description}</p>

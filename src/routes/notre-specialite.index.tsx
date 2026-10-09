@@ -39,7 +39,7 @@ function Specialites() {
     <PageIntro eyebrow="Métiers / ENCACI" title="Notre spécialité, ce sont nos corps de métier." description="À Abidjan et partout en Côte d’Ivoire, ENCACI s’appuie sur des équipes spécialisées par corps de métier. Chaque intervention est confiée à des professionnels formés à leur domaine, pour une exécution précise à toutes les étapes du chantier." />
     <section className="section-pad"><div className="site-container grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {specialties.map(s => <Link key={s.id} to="/notre-specialite/$id" params={{ id: s.id }} className="group flex h-full flex-col border border-border bg-background">
-        <div className="aspect-[4/3] overflow-hidden"><img src={s.image} alt={s.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+        <div className="aspect-[4/3] overflow-hidden"><img src={s.image} alt={s.title} width={1600} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
         <div className="flex flex-1 flex-col p-6">
           <h2 className="font-display text-2xl font-bold">{s.title}</h2>
           <p className="mt-2 text-xs font-bold uppercase tracking-wide text-construction">{s.role}</p>

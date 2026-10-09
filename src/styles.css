@@ -141,6 +141,15 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+
+  img,
+  picture,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* ENCACI identity */
@@ -205,7 +214,7 @@ body { font-family: var(--font-sans); }
 .site-container { width: min(100% - 3rem, 1140px); margin-inline: auto; }
 .section-pad { padding-block: clamp(4.5rem, 8vw, 7rem); }
 .eyebrow { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0; color: var(--construction); }
-.section-title { max-width: 760px; font-family: var(--font-display); font-size: clamp(2.25rem, 4vw, 3.5rem); font-weight: 700; line-height: 1.15; }
+.section-title { max-width: 760px; font-family: var(--font-display); font-size: clamp(1.875rem, 4vw + 0.5rem, 3.5rem); overflow-wrap: break-word; font-weight: 700; line-height: 1.15; }
 .bg-hero-shade { background: linear-gradient(90deg, oklch(0.12 0 0 / 68%) 0%, oklch(0.12 0 0 / 38%) 39%, oklch(0.12 0 0 / 3%) 75%); }
 .bg-home-shade { background: linear-gradient(90deg, oklch(0.12 0 0 / 48%) 0%, oklch(0.12 0 0 / 18%) 49%, transparent 82%); }
 @media (max-width: 767px) { .bg-home-shade { background: linear-gradient(90deg, oklch(0.12 0 0 / 68%), oklch(0.12 0 0 / 23%)), linear-gradient(0deg, oklch(0.12 0 0 / 20%), transparent 35%); } }

@@ -112,7 +112,7 @@ function SpecialtyPage() {
     </section>
 
     <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:gap-20">
-      <div>
+      <div className="min-w-0">
         {content ? <>
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{content.description}</p>
           <h2 className="mt-10 font-display text-2xl font-bold">{content.definitionHeading}</h2>
