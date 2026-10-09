@@ -20,6 +20,7 @@ import carrelageSpecialty from '@/assets/carrelage-specialty.jpg';
 import platrerieSpecialty from '@/assets/platrerie-specialty.png';
 import ferraillageSpecialty from '@/assets/ferraillage-specialty.jpg';
 import maconnerieSpecialty from '@/assets/maconnerie-specialty.jpg';
+import ferronnerieSpecialty from '@/assets/ferronnerie-specialty.png';
 
 export const images = { hero: templateHero, logo: logo.url, about: interior };
 const originalServices: [SiteService, SiteService, SiteService, SiteService, SiteService] = [
@@ -240,5 +241,9 @@ export const specialties: Specialty[] = [
     'L’élévation des murs, poteaux et ouvrages de structure courants.',
     'Nos maçons élèvent les murs, poteaux et ouvrages de soubassement conformément aux plans d’exécution. Le contrôle constant des niveaux, aplombs et dimensions garantit la régularité de la structure du bâtiment.',
     ['Implantation et réalisation des fondations ou murs', 'Élévation maçonnée conforme aux plans', 'Contrôle des niveaux, aplombs et dimensions']),
+  specialty('12', 'ferronnerie', 'Ferronnerie', 'Ferronnier', 'Ferronnerie & Ferronnier à Abidjan, Côte d’Ivoire', ferronnerieSpecialty,
+    'La fabrication et la pose de garde-corps, grilles et portails métalliques sur mesure.',
+    'Nos ferronniers fabriquent et posent les ouvrages métalliques du bâtiment : garde-corps, grilles de protection, portails et escaliers. Les dimensions relevées sur site et la protection anticorrosion garantissent des ouvrages solides et durables.',
+    ['Relevé des dimensions et choix des ouvrages', 'Fabrication et pose des garde-corps, grilles et portails', 'Réglage des fermetures et contrôle des finitions']),
 ];
 

@@ -462,3 +462,46 @@ export const maconnerieContent: SpecialtyRichContent = {
   quoteHeading: 'Demandez votre devis de maçonnerie à Abidjan',
   quoteText: 'Vous avez un projet de construction ? Demandez un devis à ENCACI ou appelez le 01 00 95 95 95.',
 };
+
+export const ferronnerieContent: SpecialtyRichContent = {
+  h1: 'Ferronnier à Abidjan',
+  description: 'ENCACI fabrique et pose les ouvrages métalliques de votre bâtiment à Abidjan et partout en Côte d’Ivoire : garde-corps, grilles de protection, portails et escaliers. Nos ferronniers relèvent les dimensions sur site, fabriquent sur mesure et contrôlent les fixations et les finitions avant livraison.',
+  metaDescription: 'Ferronnier à Abidjan : garde-corps, grilles, portails et ouvrages métalliques sur mesure, fabrication, pose et finitions par ENCACI, partout en Côte d’Ivoire.',
+  definitionHeading: 'Que fait un ferronnier ?',
+  definitionText: 'Le ferronnier conçoit, fabrique et pose des ouvrages en métal : garde-corps, rampes d’escalier, grilles de fenêtres, portails et clôtures. Son travail sécurise le bâtiment tout en participant à son esthétique. Sous le climat chaud et humide d’Abidjan, le choix de l’acier, de la protection anticorrosion et de la peinture détermine la tenue de l’ouvrage dans le temps.',
+  tableHeading: 'Quels ouvrages réalise un ferronnier ?',
+  tableHeaders: ['Ouvrage', 'Rôle'],
+  tableRows: [
+    ['Garde-corps et rampes', 'Sécurisent les balcons, terrasses et escaliers'],
+    ['Grilles de protection', 'Protègent les fenêtres et les ouvertures'],
+    ['Portails et portillons', 'Contrôlent les accès, manuels ou motorisés'],
+    ['Escaliers et ouvrages métalliques', 'Assurent la circulation et la structure secondaire'],
+  ],
+  sections: [
+    { title: 'Notre métier de ferronnier', text: 'Nos ferronniers relèvent les dimensions sur site, fabriquent les ouvrages en atelier ou sur chantier, puis les posent et les fixent solidement. Ils règlent les ouvrants et les fermetures, et préparent les surfaces pour la peinture de protection.' },
+    { title: 'Pourquoi la protection anticorrosion est-elle essentielle ?', text: 'L’humidité, la pluie et l’air salin près de la lagune attaquent rapidement l’acier non protégé. Un traitement antirouille et une peinture adaptée prolongent la durée de vie des garde-corps, grilles et portails, et limitent les reprises.' },
+  ],
+  steps: [
+    { title: 'Relevé des dimensions et choix des ouvrages', text: 'Mesures prises sur site et définition du modèle, du profilé et des finitions.' },
+    { title: 'Fabrication et pose des garde-corps, grilles et portails', text: 'Découpe, soudure et assemblage des pièces, puis fixation sur le support.' },
+    { title: 'Réglage des fermetures et contrôle des finitions', text: 'Vérification des fixations, du jeu des ouvrants et de la protection anticorrosion.' },
+  ],
+  benefits: [
+    'Un savoir-faire dédié à la ferronnerie et aux ouvrages métalliques sur mesure.',
+    'Des ouvrages adaptés au climat chaud et humide d’Abidjan.',
+    'Un contrôle des fixations, des fermetures et des finitions avant livraison.',
+    'Une coordination avec les autres métiers du chantier (maçonnerie, peinture, menuiserie, électricité).',
+    zoneBenefit,
+  ],
+  faqHeading: 'Questions fréquentes sur la ferronnerie',
+  faq: [
+    { q: 'Que fait un ferronnier ?', a: 'Il fabrique et pose des ouvrages métalliques sur mesure : garde-corps, grilles de protection, portails, escaliers et clôtures. Il en assure aussi le réglage et les finitions.' },
+    { q: 'Quelle est la différence entre ferronnerie et serrurerie ?', a: 'La ferronnerie concerne la fabrication d’ouvrages en métal, souvent décoratifs ou de sécurité. La serrurerie porte plutôt sur les systèmes de fermeture. Les deux métiers se complètent sur un portail ou une porte de sécurité.' },
+    { q: 'Comment protéger un ouvrage métallique de la rouille ?', a: 'Par un traitement antirouille et une peinture adaptée, appliqués sur un support bien préparé. Le climat humide d’Abidjan rend cette protection indispensable.' },
+    { q: 'Posez-vous des portails motorisés ?', a: 'Oui, ENCACI fabrique et pose des portails, y compris motorisés, avec réglage des fermetures et des motorisations prévues.' },
+    horsAbidjanFaq,
+    devisFaq('de ferronnerie', 'le type d’ouvrage, les dimensions'),
+  ],
+  quoteHeading: 'Demandez votre devis de ferronnerie à Abidjan',
+  quoteText: 'Vous avez un projet de garde-corps, de grille ou de portail ? Demandez un devis à ENCACI ou appelez le 01 00 95 95 95.',
+};

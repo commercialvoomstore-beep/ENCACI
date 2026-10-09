@@ -5,7 +5,7 @@ import { ContactBand } from '@/components/site-shell';
 import { specialties } from '@/lib/site-data';
 import {
   charpenterieContent, electriciteContent, plomberieContent, menuiserieContent, etancheiteContent,
-  vitrerieContent, platrerieContent, ferraillageContent, maconnerieContent, peintureContent, type SpecialtyRichContent,
+  vitrerieContent, platrerieContent, ferraillageContent, maconnerieContent, ferronnerieContent, peintureContent, type SpecialtyRichContent,
 } from '@/lib/specialty-content';
 
 const SITE_URL = 'https://www.encaci.ci';
@@ -20,6 +20,7 @@ const specialtyContent: Record<string, SpecialtyRichContent> = {
   'platrerie-faux-plafonds': platrerieContent,
   ferraillage: ferraillageContent,
   maconnerie: maconnerieContent,
+  ferronnerie: ferronnerieContent,
   'peintre-en-batiment': peintureContent,
 };
 
@@ -29,6 +30,7 @@ const specialtyMeta: Record<string, { title: string; description: string }> = {
   'plomberie-sanitaire': { title: 'Plombier à Abidjan | Plomberie sanitaire', description: 'Plomberie sanitaire à Abidjan : eau froide et chaude, évacuations, raccordements et essais d’étanchéité avant mise en service, partout en Côte d’Ivoire.' },
   ferraillage: { title: 'Ferrailleur à Abidjan | Ferraillage béton armé', description: 'Armatures de fondations, poteaux, poutres et dalles à Abidjan : façonnage selon plans et contrôle avant coulage, partout en Côte d’Ivoire.' },
   maconnerie: { title: 'Maçon à Abidjan | Travaux de maçonnerie', description: 'Murs, poteaux, fondations et soubassement à Abidjan : élévation conforme aux plans, niveaux et aplombs contrôlés, partout en Côte d’Ivoire.' },
+  ferronnerie: { title: 'Ferronnier à Abidjan | Garde-corps, grilles et portails', description: 'Garde-corps, grilles de protection et portails sur mesure à Abidjan : fabrication, pose et finitions soignées, partout en Côte d’Ivoire.' },
   'platrerie-faux-plafonds': { title: 'Faux plafond et plâtrerie à Abidjan', description: 'Faux plafond et enduits au plâtre à Abidjan : supports préparés, surfaces dressées pour une peinture impeccable, partout en Côte d’Ivoire.' },
   carrelage: { title: 'Carreleur à Abidjan | Pose de carrelage', description: 'Carrelage de sols et murs à Abidjan : calepinage, pose précise, joints soignés. Faïence, grès et carrelage partout en Côte d’Ivoire.' },
   plaquisterie: { title: 'Plaquiste, placo à Abidjan | Cloisons et plafonds', description: 'Cloisons et plafonds en plaques de plâtre à Abidjan : ossature, joints, isolation adaptée à chaque pièce, partout en Côte d’Ivoire.' },
