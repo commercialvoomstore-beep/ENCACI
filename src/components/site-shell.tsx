@@ -57,11 +57,11 @@ export function WhatsAppFloat() {
 
 export function ScrollControls() {
   const scrollTo = (top: number) => window.scrollTo({ top, behavior: 'smooth' });
-  const buttonClass = 'flex size-11 items-center justify-center bg-primary text-primary-foreground shadow-lg transition-colors hover:bg-construction focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+  const buttonClass = 'flex size-8 items-center justify-center rounded-sm bg-primary/90 sm:size-10 md:size-11 md:rounded-none md:bg-primary text-primary-foreground shadow-lg transition-colors hover:bg-construction focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
   return (
     <div className="scroll-controls fixed right-5 z-40 flex flex-col gap-2" role="group" aria-label="Déplacement dans la page">
-      <button type="button" onClick={() => scrollTo(0)} aria-label="Aller en haut de la page" title="Haut de page" className={buttonClass}><ArrowUp className="size-5" /></button>
-      <button type="button" onClick={() => scrollTo(document.documentElement.scrollHeight)} aria-label="Aller en bas de la page" title="Bas de page" className={buttonClass}><ArrowDown className="size-5" /></button>
+      <button type="button" onClick={() => scrollTo(0)} aria-label="Aller en haut de la page" title="Haut de page" className={buttonClass}><ArrowUp className="size-4 md:size-5" aria-hidden="true" /></button>
+      <button type="button" onClick={() => scrollTo(document.documentElement.scrollHeight)} aria-label="Aller en bas de la page" title="Bas de page" className={buttonClass}><ArrowDown className="size-4 md:size-5" aria-hidden="true" /></button>
     </div>
   );
 }
