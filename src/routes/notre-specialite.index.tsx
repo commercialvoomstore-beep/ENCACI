@@ -7,8 +7,8 @@ const SITE_URL = 'https://www.encaci.ci';
 const LIST_URL = `${SITE_URL}/notre-specialite`;
 
 export const Route = createFileRoute('/notre-specialite/')({ head: () => ({ meta: [
-  { title: 'Notre spécialité — Métiers du bâtiment ENCACI à Abidjan, Côte d’Ivoire' }, { name: 'description', content: 'Découvrez les corps de métier d’ENCACI à Abidjan et partout en Côte d’Ivoire : charpentier, électricien du bâtiment, plombier sanitaire, menuisier, étancheur, vitrier, plaquiste, carreleur, plâtrier, ferrailleur et maçon.' },
-  { property: 'og:title', content: 'Notre spécialité — Métiers du bâtiment ENCACI' }, { property: 'og:description', content: 'Les corps de métier qui font la force d’ENCACI, à Abidjan et partout en Côte d’Ivoire.' },
+  { title: 'Spécialiste en bâtiment Abidjan | Maçon, plombier, électricien' }, { name: 'description', content: 'Trouvez votre spécialiste du bâtiment à Abidjan : maçon, plombier, électricien, carreleur, menuisier, ferronnier, ferrailleur. Devis à ENCACI.' },
+  { property: 'og:title', content: 'Spécialiste en bâtiment Abidjan | Maçon, plombier, électricien' }, { property: 'og:description', content: 'Trouvez votre spécialiste du bâtiment à Abidjan : maçon, plombier, électricien, carreleur, menuisier, ferronnier, ferrailleur. Devis à ENCACI.' },
   { property: 'og:url', content: LIST_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
 ], links: [{ rel: 'canonical', href: LIST_URL }], scripts: [{
   type: 'application/ld+json',
