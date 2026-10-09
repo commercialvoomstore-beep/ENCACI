@@ -36,9 +36,9 @@ const homeFaq = [
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
-    { title: 'Entreprise de construction et aménagement à Abidjan' },
+    { title: "Entreprise de construction et d'aménagement à Abidjan" },
     { name: 'description', content: 'Entreprise de construction et aménagement à Abidjan : maçonnerie, plomberie, électricité, carrelage, menuiserie, ferronnerie. Devis à ENCACI.' },
-    { property: 'og:title', content: 'Entreprise de construction et aménagement à Abidjan' },
+    { property: 'og:title', content: "Entreprise de construction et d'aménagement à Abidjan" },
     { property: 'og:description', content: 'Entreprise de construction et aménagement à Abidjan : maçonnerie, plomberie, électricité, carrelage, menuiserie, ferronnerie. Devis à ENCACI.' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: `${SITE}/` },
