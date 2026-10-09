@@ -97,7 +97,6 @@ function SpecialtyPage() {
 
     <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:gap-20">
       <div>
-        <p className="eyebrow">Ce métier chez ENCACI</p>
         {charpenterie ? <>
            <p className="mt-6 text-lg leading-8 text-muted-foreground">{charpenterie.description}</p>
           <h2 className="mt-10 font-display text-2xl font-bold">Qu’est-ce qu’une charpente et à quoi sert-elle ?</h2>
