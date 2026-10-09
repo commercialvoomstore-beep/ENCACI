@@ -20,7 +20,7 @@ export const sendContactEmail = createServerFn({ method: 'POST' })
     const apiKey = process.env['RESEND_API_KEY'];
     if (!apiKey) throw new Error('RESEND_API_KEY manquante');
 
-    const from = process.env['RESEND_FROM_EMAIL'] ?? 'ENCACI <onboarding@resend.dev>';
+    const from = process.env['RESEND_FROM_EMAIL'] ?? `ENCACI <${CONTACT_EMAIL}>`;
     const fullName = `${data.nom} ${data.prenoms}`;
     const rows: [string, string][] = [
       ['Nom', fullName],
