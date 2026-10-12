@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { images, offices, services } from '@/lib/site-data';
 import { whatsappUrl } from '@/lib/contact-links';
 import headerLogo from '@/assets/encaci-logo-header.png';
+import footerLogo from '@/assets/encaci-white.png';
 
 const links = [
   { to: '/', label: 'Accueil' },
@@ -68,7 +69,7 @@ export function ScrollControls() {
 
 export function SiteFooter() {
   return <footer className="bg-ink text-inverse"><div className="site-container grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-4">
-    <div className="lg:col-span-1"><Link to="/" className="inline-block bg-background p-2"><img src={images.logo} alt="ENCACI" width={323} height={335} loading="lazy" decoding="async" className="h-14 w-auto max-w-full object-contain" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-inverse-muted"><strong className="font-semibold text-inverse">ENCACI</strong> — Entreprise de Construction et d’Aménagement en Côte d’Ivoire. Basée à Abidjan, ENCACI intervient à Abidjan et partout en Côte d’Ivoire.</p></div>
+    <div className="lg:col-span-1"><Link to="/" className="inline-block" aria-label="ENCACI, retour à l’accueil"><img src={footerLogo} alt="ENCACI" width={1279} height={1230} loading="lazy" decoding="async" className="h-28 w-auto max-w-full object-contain" /></Link><p className="mt-5 max-w-xs text-sm leading-7 text-inverse-muted"><strong className="font-semibold text-inverse">ENCACI</strong> — Entreprise de Construction et d’Aménagement en Côte d’Ivoire. Basée à Abidjan, ENCACI intervient à Abidjan et partout en Côte d’Ivoire.</p></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Navigation</h3><div className="grid gap-3">{links.map(link => <Link key={link.to} to={link.to} className="text-sm text-inverse-muted hover:text-inverse">{link.label}</Link>)}</div></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase">Nos domaines</h3><div className="grid gap-3">{services.map(service => <Link key={service.id} to="/services/$id" params={{ id: service.id }} className="text-sm text-inverse-muted hover:text-inverse">{service.title}</Link>)}</div></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase">Nous trouver</h3>{offices.map(o => <div key={o.country} className="mb-5 text-sm text-inverse-muted"><strong className="text-inverse">{o.country}</strong><p className="mt-1 leading-6">{o.city} · {o.address}</p>{o.phones[0] && <a className="hover:text-inverse" href={`tel:${o.phones[0].href}`}>{o.phones[0].label}</a>}{'email' in o && o.email && <p><a className="hover:text-inverse" href={`mailto:${o.email}`}>{o.email}</a></p>}</div>)}<Link to="/contacts" className="text-sm hover:underline">Parler de votre projet <ArrowUpRight className="ml-1 inline size-4" /></Link></div>
