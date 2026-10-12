@@ -21,6 +21,7 @@ import platrerieSpecialty from '@/assets/platrerie-specialty.png';
 import ferraillageSpecialty from '@/assets/ferraillage-specialty.jpg';
 import maconnerieSpecialty from '@/assets/maconnerie-specialty.jpg';
 import ferronnerieSpecialty from '@/assets/ferronnerie-specialty.png';
+import peintureSpecialty from '@/assets/peinture-specialty.png';
 
 export const images = { hero: templateHero, logo: logo.url, about: interior };
 const originalServices: [SiteService, SiteService, SiteService, SiteService, SiteService] = [
@@ -245,5 +246,9 @@ export const specialties: Specialty[] = [
     'La fabrication et la pose de garde-corps, grilles et portails métalliques sur mesure.',
     'Nos ferronniers fabriquent et posent les ouvrages métalliques du bâtiment : garde-corps, grilles de protection, portails et escaliers. Les dimensions relevées sur site et la protection anticorrosion garantissent des ouvrages solides et durables.',
     ['Relevé des dimensions et choix des ouvrages', 'Fabrication et pose des garde-corps, grilles et portails', 'Réglage des fermetures et contrôle des finitions']),
+  specialty('13', 'peintre-en-batiment', 'Peinture en bâtiment', 'Peintre en bâtiment', 'Peintre en Bâtiment à Abidjan, Côte d’Ivoire', peintureSpecialty,
+    'La préparation des supports et la peinture intérieure et extérieure des bâtiments.',
+    'Nos peintres en bâtiment préparent les supports, appliquent l’impression puis les couches de finition sur les murs, plafonds et façades. Le soin apporté à chaque étape garantit un rendu uniforme et durable sous le climat d’Abidjan.',
+    ['Préparation des supports : rebouchage, ponçage et dépoussiérage', 'Application de l’impression et des couches de finition', 'Contrôle de l’uniformité du rendu pièce par pièce']),
 ];
 
