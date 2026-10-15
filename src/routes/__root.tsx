@@ -63,6 +63,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+import { seoKeywordsContent } from "@/lib/seo-keywords";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -70,6 +72,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ENCACI — Entreprise de construction" },
       { name: "description", content: "ENCACI conçoit et réalise vos projets de construction et d’aménagement à Abidjan et partout en Côte d’Ivoire." },
+      { name: "keywords", content: seoKeywordsContent },
       { name: "author", content: "ENCACI" },
       { property: "og:title", content: "ENCACI — Entreprise de construction" },
       { property: "og:description", content: "ENCACI conçoit et réalise vos projets de construction et d’aménagement à Abidjan et partout en Côte d’Ivoire." },

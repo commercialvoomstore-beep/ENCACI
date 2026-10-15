@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Building2, DraftingCompass, LayoutGrid, MapPi
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { images, serviceCount, services } from '@/lib/site-data';
+import { seoKeywords, seoKeywordsContent } from '@/lib/seo-keywords';
 import heroSlide2 from '@/assets/ecaci-hero-slide-2.jpg';
 import heroSlide3 from '@/assets/ecaci-hero-slide-3.jpg';
 
@@ -37,7 +38,8 @@ const homeFaq = [
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
     { title: "Entreprise de construction et d'aménagement à Abidjan" },
-    { name: 'description', content: 'Entreprise de construction et aménagement à Abidjan et partout en Côte d’Ivoire : maçonnerie, plomberie, électricité, carrelage, menuiserie, ferronnerie.' },
+    { name: 'description', content: 'ENCACI, entreprise de construction et d’aménagement à Abidjan et partout en Côte d’Ivoire : maçonnerie, plombier, électricité, carreleur, vitrier, aménagement extérieur et travaux d’aménagement maison.' },
+    { name: 'keywords', content: seoKeywordsContent },
     { property: 'og:title', content: "Entreprise de construction et d'aménagement à Abidjan" },
     { property: 'og:description', content: 'Entreprise de construction et aménagement à Abidjan et partout en Côte d’Ivoire : maçonnerie, plomberie, électricité, carrelage, menuiserie, ferronnerie.' },
     { property: 'og:type', content: 'website' },
@@ -55,7 +57,8 @@ export const Route = createFileRoute('/')({
       address: { '@type': 'PostalAddress', streetAddress: 'Angré Star 14', addressLocality: 'Abidjan', addressRegion: 'Cocody', addressCountry: 'CI' },
       geo: { '@type': 'GeoCoordinates', latitude: 5.381176, longitude: -3.970167 },
       areaServed: [{ '@type': 'City', name: 'Abidjan' }, { '@type': 'Country', name: 'Côte d’Ivoire' }],
-      knowsAbout: services.map((s) => s.title),
+      knowsAbout: [...services.map((s) => s.title), ...seoKeywords],
+      keywords: seoKeywordsContent,
       hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Services de construction ENCACI', itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, url: `${SITE}/services/${s.id}` } })) },
     }) },
     { type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'ENCACI', url: `${SITE}/`, inLanguage: 'fr-CI' }) },

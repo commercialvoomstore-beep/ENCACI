@@ -6,6 +6,7 @@ import { images, offices, services } from '@/lib/site-data';
 import { whatsappUrl } from '@/lib/contact-links';
 import headerLogo from '@/assets/encaci-logo-header.png';
 import footerLogo from '@/assets/encaci-white.png';
+import { seoKeywords } from '@/lib/seo-keywords';
 
 const links = [
   { to: '/', label: 'Accueil' },
@@ -73,7 +74,7 @@ export function SiteFooter() {
     <div><h3 className="mb-6 text-sm font-bold uppercase tracking-widest">Navigation</h3><div className="grid gap-3">{links.map(link => <Link key={link.to} to={link.to} className="text-sm text-inverse-muted hover:text-inverse">{link.label}</Link>)}</div></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase">Nos domaines</h3><div className="grid gap-3">{services.map(service => <Link key={service.id} to="/services/$id" params={{ id: service.id }} className="text-sm text-inverse-muted hover:text-inverse">{service.title}</Link>)}</div></div>
     <div><h3 className="mb-6 text-sm font-bold uppercase">Nous trouver</h3>{offices.map(o => <div key={o.country} className="mb-5 text-sm text-inverse-muted"><strong className="text-inverse">{o.country}</strong><p className="mt-1 leading-6">{o.city} · {o.address}</p>{o.phones[0] && <a className="hover:text-inverse" href={`tel:${o.phones[0].href}`}>{o.phones[0].label}</a>}{'email' in o && o.email && <p><a className="hover:text-inverse" href={`mailto:${o.email}`}>{o.email}</a></p>}</div>)}<Link to="/contacts" className="text-sm hover:underline">Parler de votre projet <ArrowUpRight className="ml-1 inline size-4" /></Link></div>
-  </div><div className="border-t border-inverse/15"><div className="site-container flex flex-wrap justify-between gap-3 py-5 text-xs text-inverse-muted"><span>© 2026 ENCACI. Tous droits réservés.</span><span>Angré Star 14, Abidjan · Côte d’Ivoire</span></div></div></footer>;
+  </div><div className="border-t border-inverse/15"><div className="site-container py-8"><h3 className="mb-4 text-sm font-bold uppercase tracking-widest">Recherches fréquentes</h3><ul className="flex flex-wrap gap-2">{seoKeywords.map(keyword => <li key={keyword} className="rounded-full border border-inverse/15 px-3 py-1 text-xs capitalize text-inverse-muted">{keyword}</li>)}</ul></div></div><div className="border-t border-inverse/15"><div className="site-container flex flex-wrap justify-between gap-3 py-5 text-xs text-inverse-muted"><span>© 2026 ENCACI. Tous droits réservés.</span><span>Angré Star 14, Abidjan · Côte d’Ivoire</span></div></div></footer>;
 }
 
 export function PageIntro({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {

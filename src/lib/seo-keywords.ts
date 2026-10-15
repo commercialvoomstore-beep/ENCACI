@@ -1,0 +1,25 @@
+export const seoKeywords = [
+  'encaci',
+  'dee construction',
+  'entreprise abidjan',
+  'entreprise autour de moi',
+  'entreprise de construction abidjan',
+  'entreprise de construction en côte d\'ivoire',
+  'les entreprises de construction en côte d\'ivoire',
+  'entreprise d\'aménagement',
+  'entreprise d\'aménagement extérieur',
+  'aménagement',
+  'aménagement maison',
+  'travaux d\'aménagement',
+  'aménagée',
+  'maçonnerie',
+  'électricité',
+  'prestation électrique',
+  'plombier',
+  'plombier sanitaire',
+  'plomberie abidjan',
+  'carreleur',
+  'vitrier',
+] as const;
+
+export const seoKeywordsContent = seoKeywords.join(', ');
