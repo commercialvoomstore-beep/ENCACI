@@ -191,7 +191,7 @@ export const projects = [
   { title: 'Immeuble Cube', detail: 'Construction tous corps d’état d’un immeuble R+5 à Cocody', client: 'Particulier', image: interior, category: 'Résidentiel' },
 ];
 export const offices = [
-  { country: 'Côte d’Ivoire', city: 'Abidjan', address: 'Angré Star 14, Abidjan', phones: [{ label: '07 57 59 68 05', href: '+2250757596805' }], email: 'contact@encaci.ci' },
+  { country: 'Côte d’Ivoire', city: 'Abidjan', address: 'Angré Star 14, Abidjan', phones: [{ label: '01 00 95 95 95', href: '+2250100959595' }], email: 'contact@encaci.ci' },
 ];
 
 export type Specialty = { id: string; number: string; title: string; role: string; metaTitle: string; image: string; summary: string; description: string; scope: string[] };

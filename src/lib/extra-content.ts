@@ -382,7 +382,7 @@ export const extraContent: Record<string, SubServiceEnrichment> = {
     scope: [['Visites préventives', 'contrôle régulier des points sensibles.'], ['Interventions de réparation', 'plomberie, électricité, climatisation, menuiseries.'], ['Suivi et recommandations', 'historique des interventions et travaux à anticiper.']],
     gloss: ['Maintenance préventive : entretien régulier pour éviter les pannes.', 'Maintenance corrective : réparation après une panne.'],
     why: 'Pourquoi entretenir régulièrement ?', benefits: ['Éviter les dégradations coûteuses', 'Prolonger la durée de vie des équipements', 'Préserver la valeur locative', 'Un interlocuteur unique pour vos bâtiments'],
-    faq: [['Pour quels bâtiments ?', 'Villas, immeubles, bureaux et commerces.'], ['Intervenez-vous en urgence ?', 'Contactez-nous au 07 57 59 68 05 pour étudier votre besoin.'], ['Entretenez-vous les climatiseurs ?', 'Oui, ainsi que la plomberie, l’électricité et les piscines.']],
+    faq: [['Pour quels bâtiments ?', 'Villas, immeubles, bureaux et commerces.'], ['Intervenez-vous en urgence ?', 'Contactez-nous au 01 00 95 95 95 pour étudier votre besoin.'], ['Entretenez-vous les climatiseurs ?', 'Oui, ainsi que la plomberie, l’électricité et les piscines.']],
     combine: 'Il se combine avec la gestion immobilière, la rénovation et l’expertise.', schemaType: 'Entretien et maintenance de bâtiment', schemaDesc: 'Maintenance préventive et corrective des bâtiments à Abidjan.' }),
 
   'gestion-immobiliere': build('Gestion immobilière', { kw: 'gestion immobilière', seo: 'Gestion immobilière', domain: C,

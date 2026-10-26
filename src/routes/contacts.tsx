@@ -18,7 +18,7 @@ export const Route = createFileRoute('/contacts')({ head: () => ({ meta: [
   children: JSON.stringify({
     '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${PAGE_URL}#contact`,
     name: 'Contacts — ENCACI', url: PAGE_URL,
-    mainEntity: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/`, telephone: '+2250757596805', address: { '@type': 'PostalAddress', streetAddress: 'Angré Star 14', addressLocality: 'Abidjan', addressCountry: 'CI' } },
+    mainEntity: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/`, telephone: '+2250100959595', address: { '@type': 'PostalAddress', streetAddress: 'Angré Star 14', addressLocality: 'Abidjan', addressCountry: 'CI' } },
   }),
 }, {
   type: 'application/ld+json',
