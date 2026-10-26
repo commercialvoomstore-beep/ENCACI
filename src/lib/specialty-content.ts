@@ -191,7 +191,7 @@ export const plomberieContent: SpecialtyRichContent = {
     devisFaq('de plomberie', 'le type de bâtiment, le nombre de points d’eau'),
   ],
   quoteHeading: 'Demandez votre devis de plomberie à Abidjan',
-  quoteText: 'Vous avez un projet de plomberie sanitaire ? Demandez un devis à ENCACI ou appelez le 01 00 95 95 95.',
+  quoteText: 'Vous avez un projet de plomberie sanitaire ? Demandez un devis à ENCACI ou appelez le 07 57 59 68 05.',
 };
 
 export const menuiserieContent: SpecialtyRichContent = {
@@ -235,7 +235,7 @@ export const menuiserieContent: SpecialtyRichContent = {
     devisFaq('de menuiserie', 'le type d’ouvrages, le nombre d’ouvertures'),
   ],
   quoteHeading: 'Demandez votre devis de menuiserie à Abidjan',
-  quoteText: 'Vous avez un projet de portes, fenêtres ou placards ? Demandez un devis à ENCACI ou appelez le 01 00 95 95 95.',
+  quoteText: 'Vous avez un projet de portes, fenêtres ou placards ? Demandez un devis à ENCACI ou appelez le 07 57 59 68 05.',
 };
 
 export const etancheiteContent: SpecialtyRichContent = {
@@ -282,7 +282,7 @@ export const etancheiteContent: SpecialtyRichContent = {
     { q: 'L’étanchéité fait-elle partie d’un chantier global ?', a: 'Souvent. Ce métier intervient en lien avec le gros œuvre, la menuiserie, la plomberie et les autres corps d’état d’ENCACI, ce qui évite les problèmes de coordination.' },
   ],
   quoteHeading: 'Demandez votre devis d’étanchéité à Abidjan',
-  quoteText: 'Une fuite ou un projet de construction ? Décrivez-nous votre besoin, nous définissons avec vous le périmètre de l’intervention. Appelez le 01 00 95 95 95.',
+  quoteText: 'Une fuite ou un projet de construction ? Décrivez-nous votre besoin, nous définissons avec vous le périmètre de l’intervention. Appelez le 07 57 59 68 05.',
 };
 
 export const vitrerieContent: SpecialtyRichContent = {
@@ -329,7 +329,7 @@ export const vitrerieContent: SpecialtyRichContent = {
     { q: 'La vitrerie fait-elle partie d’un chantier global ?', a: 'Souvent. Ce métier intervient en lien avec la menuiserie, la plaquisterie, la peinture et les autres corps d’état d’ENCACI, ce qui évite les problèmes de coordination.' },
   ],
   quoteHeading: 'Demandez votre devis de vitrerie à Abidjan',
-  quoteText: 'Un vitrage à remplacer ou un projet sur mesure ? Décrivez-nous votre besoin, nous définissons avec vous le périmètre de l’intervention. Appelez le 01 00 95 95 95.',
+  quoteText: 'Un vitrage à remplacer ou un projet sur mesure ? Décrivez-nous votre besoin, nous définissons avec vous le périmètre de l’intervention. Appelez le 07 57 59 68 05.',
 };
 
 export const platrerieContent: SpecialtyRichContent = {
@@ -373,7 +373,7 @@ export const platrerieContent: SpecialtyRichContent = {
     devisFaq('de plâtrerie ou de faux-plafond', 'le type de pièces, la surface à traiter'),
   ],
   quoteHeading: 'Demandez votre devis de plâtrerie et faux-plafonds à Abidjan',
-  quoteText: 'Vous avez un projet de finitions intérieures ? Demandez un devis à ENCACI ou appelez le 01 00 95 95 95.',
+  quoteText: 'Vous avez un projet de finitions intérieures ? Demandez un devis à ENCACI ou appelez le 07 57 59 68 05.',
 };
 
 export const ferraillageContent: SpecialtyRichContent = {
@@ -417,7 +417,7 @@ export const ferraillageContent: SpecialtyRichContent = {
     devisFaq('de ferraillage', 'les plans du projet, le type d’ouvrage'),
   ],
   quoteHeading: 'Demandez votre devis de ferraillage à Abidjan',
-  quoteText: 'Vous avez un projet en béton armé ? Demandez un devis à ENCACI ou appelez le 01 00 95 95 95.',
+  quoteText: 'Vous avez un projet en béton armé ? Demandez un devis à ENCACI ou appelez le 07 57 59 68 05.',
 };
 
 export const maconnerieContent: SpecialtyRichContent = {
@@ -460,7 +460,7 @@ export const maconnerieContent: SpecialtyRichContent = {
     devisFaq('de maçonnerie', 'les plans du projet, le type d’ouvrage'),
   ],
   quoteHeading: 'Demandez votre devis de maçonnerie à Abidjan',
-  quoteText: 'Vous avez un projet de construction ? Demandez un devis à ENCACI ou appelez le 01 00 95 95 95.',
+  quoteText: 'Vous avez un projet de construction ? Demandez un devis à ENCACI ou appelez le 07 57 59 68 05.',
 };
 
 export const ferronnerieContent: SpecialtyRichContent = {
@@ -503,5 +503,5 @@ export const ferronnerieContent: SpecialtyRichContent = {
     devisFaq('de ferronnerie', 'le type d’ouvrage, les dimensions'),
   ],
   quoteHeading: 'Demandez votre devis de ferronnerie à Abidjan',
-  quoteText: 'Vous avez un projet de garde-corps, de grille ou de portail ? Demandez un devis à ENCACI ou appelez le 01 00 95 95 95.',
+  quoteText: 'Vous avez un projet de garde-corps, de grille ou de portail ? Demandez un devis à ENCACI ou appelez le 07 57 59 68 05.',
 };

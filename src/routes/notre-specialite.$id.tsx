@@ -64,7 +64,7 @@ export const Route = createFileRoute('/notre-specialite/$id')({
       children: JSON.stringify({
         '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`,
         name: s.role, serviceType: s.title, description: content?.description ?? s.description,
-        provider: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/`, telephone: '+2250100959595' },
+        provider: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/`, telephone: '+2250757596805' },
         areaServed: [{ '@type': 'City', name: 'Abidjan' }, { '@type': 'Country', name: 'Côte d’Ivoire' }],
         url,
         hasOfferCatalog: { '@type': 'OfferCatalog', name: `Interventions ${s.role}`, itemListElement: s.scope.map((entry) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: entry } })) },
@@ -145,7 +145,7 @@ function SpecialtyPage() {
         <h2 className="font-display text-2xl font-bold">Besoin de ce métier ?</h2>
         <p className="mt-4 text-sm leading-7 text-inverse-muted">Échangeons sur votre projet pour définir précisément le périmètre de l’intervention de nos {s.role.toLocaleLowerCase('fr')}.</p>
         <Button asChild className="mt-8 h-12 w-full rounded-none bg-primary font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/contacts">Demander un devis <ArrowUpRight /></Link></Button>
-        <a href="tel:+2250100959595" className="mt-4 flex items-center justify-center gap-2 text-sm font-bold text-inverse hover:underline"><Phone className="size-4" />01 00 95 95 95</a>
+        <a href="tel:+2250757596805" className="mt-4 flex items-center justify-center gap-2 text-sm font-bold text-inverse hover:underline"><Phone className="size-4" />07 57 59 68 05</a>
       </aside>
     </div></section>
 
