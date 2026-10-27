@@ -22,6 +22,7 @@ import ferraillageSpecialty from '@/assets/ferraillage-specialty.jpg';
 import maconnerieSpecialty from '@/assets/maconnerie-specialty.jpg';
 import ferronnerieSpecialty from '@/assets/ferronnerie-specialty.png';
 import peintureSpecialty from '@/assets/peinture-specialty.png';
+import coffreurBoiseurSpecialty from '@/assets/coffreur-boiseur-specialty.jpg';
 
 export const images = { hero: templateHero, logo: logo.url, about: interior };
 const originalServices: [SiteService, SiteService, SiteService, SiteService, SiteService] = [
@@ -250,5 +251,9 @@ export const specialties: Specialty[] = [
     'La préparation des supports et la peinture intérieure et extérieure des bâtiments.',
     'Nos peintres en bâtiment préparent les supports, appliquent l’impression puis les couches de finition sur les murs, plafonds et façades. Le soin apporté à chaque étape garantit un rendu uniforme et durable sous le climat d’Abidjan.',
     ['Préparation des supports : rebouchage, ponçage et dépoussiérage', 'Application de l’impression et des couches de finition', 'Contrôle de l’uniformité du rendu pièce par pièce']),
+  specialty('14', 'coffreur-boiseur', 'Coffreur-boiseur', 'Coffreur-boiseur', 'Coffreur-boiseur à Abidjan | Coffrage béton', coffreurBoiseurSpecialty,
+    'Le coffrage et le boisage des fondations, poteaux, poutres, dalles et escaliers en béton armé.',
+    'Nos coffreurs-boiseurs préparent et assemblent les moules provisoires du béton selon les plans de structure. Ils installent les supports et l’étaiement, contrôlent les dimensions et coordonnent leur intervention avec le ferraillage avant le bétonnage.',
+    ['Lecture des plans et assemblage des coffrages', 'Pose de l’étaiement et contrôle avant bétonnage', 'Décoffrage selon les prescriptions techniques']),
 ];
 
