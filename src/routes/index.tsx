@@ -30,7 +30,7 @@ const homeFaq = [
   { q: 'Qui est ENCACI ?', a: 'ENCACI (Entreprise de Construction et d’Aménagement en Côte d’Ivoire) est une entreprise de BTP basée à Angré Star 14, Abidjan. Elle accompagne particuliers, entreprises et investisseurs de l’étude du projet jusqu’aux finitions.' },
   { q: 'Dans quelles villes ENCACI intervient-elle ?', a: 'ENCACI intervient à Abidjan (Cocody, Angré, Riviera, Yopougon, Abobo, Marcory, Bingerville…) et partout en Côte d’Ivoire : Yamoussoukro, Bouaké, San-Pédro, Grand-Bassam, Assinie et les autres villes du pays.' },
   { q: 'Quels travaux de construction réalise ENCACI ?', a: `ENCACI propose ${serviceCount} prestations en six domaines : études et préparation (plans, permis de construire, topographie), gros œuvre (terrassement, fondations, béton armé, maçonnerie), second œuvre (électricité, plomberie, climatisation), finitions (carrelage, peinture, menuiserie), extérieur et VRD, et services complémentaires.` },
-  { q: 'Comment obtenir un devis de construction à Abidjan ?', a: 'Appelez ENCACI au 01 00 95 95 95, écrivez sur WhatsApp ou remplissez le formulaire de la page Contacts. Nous étudions votre terrain, vos plans et votre budget pour établir un devis détaillé.' },
+  { q: 'Comment obtenir un devis de construction à Abidjan ?', a: 'Appelez ENCACI au 07 57 59 68 05, écrivez sur WhatsApp ou remplissez le formulaire de la page Contacts. Nous étudions votre terrain, vos plans et votre budget pour établir un devis détaillé.' },
   { q: 'ENCACI accompagne-t-elle les démarches administratives ?', a: 'Oui. ENCACI aide à constituer les dossiers de permis de construire, de titre foncier (ACD) et de raccordement aux réseaux d’eau et d’électricité en Côte d’Ivoire.' },
 ];
 
@@ -51,7 +51,7 @@ export const Route = createFileRoute('/')({
       '@context': 'https://schema.org', '@type': 'GeneralContractor', '@id': `${SITE}/#entreprise`,
       name: 'ENCACI', legalName: 'Entreprise de Construction et d’Aménagement en Côte d’Ivoire',
       url: `${SITE}/`, logo: `${SITE}/favicon.png`, image: `${SITE}/favicon.png`,
-      telephone: '+2250100959595', email: 'contact@encaci.ci',
+      telephone: '+2250757596805', email: 'contact@encaci.ci',
       address: { '@type': 'PostalAddress', streetAddress: 'Angré Star 14', addressLocality: 'Abidjan', addressRegion: 'Cocody', addressCountry: 'CI' },
       geo: { '@type': 'GeoCoordinates', latitude: 5.381176, longitude: -3.970167 },
       areaServed: [{ '@type': 'City', name: 'Abidjan' }, { '@type': 'Country', name: 'Côte d’Ivoire' }],
@@ -131,7 +131,7 @@ function Home() {
         <p className="mt-6 leading-8 text-muted-foreground">Notre siège se situe à Angré Star 14, Abidjan. Passez nous rencontrer pour échanger sur votre projet ou contactez-nous directement par téléphone.</p>
         <div className="mt-8 space-y-4">
           <p className="flex items-start gap-3 text-sm text-muted-foreground"><MapPin className="mt-0.5 size-5 shrink-0 text-construction" /><span><strong className="text-foreground">ENCACI · Abidjan, Côte d’Ivoire</strong><br />Angré Star 14</span></p>
-          <a href="tel:+2250100959595" className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-construction"><Phone className="size-5 shrink-0 text-construction" />01 00 95 95 95</a>
+          <a href="tel:+2250757596805" className="flex items-center gap-3 text-sm text-muted-foreground transition-colors hover:text-construction"><Phone className="size-5 shrink-0 text-construction" />07 57 59 68 05</a>
         </div>
         <Button asChild variant="outline" className="mt-8 h-11 rounded-none border-construction px-6 text-xs font-bold uppercase text-construction hover:bg-construction hover:text-primary-foreground"><a href="https://www.google.com/maps/search/?api=1&query=Angré+Star+14,+Abidjan" target="_blank" rel="noreferrer">Itinéraire <ArrowUpRight className="size-4" /></a></Button>
       </div>
