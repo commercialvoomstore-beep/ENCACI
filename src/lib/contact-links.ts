@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = '2250100959595';
+export const WHATSAPP_NUMBER = '2250757596805';
 export const CONTACT_EMAIL = 'contact@encaci.ci';
 
 export function whatsappUrl(message: string) {
