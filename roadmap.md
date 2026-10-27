@@ -19,3 +19,5 @@
 - [x] Vérifier l’icône ENCACI dans l’onglet et le parcours des nouvelles pages.
 - [x] Enrichir la page Électricité en bâtiment avec le contenu transmis, sa FAQ et ses liens internes.
 - [x] Générer le sitemap du site pour le domaine encaci.ci et aligner robots.txt.
+- [x] Ajouter Coffreur-boiseur aux spécialités avec une page illustrée, contenu détaillé, titres Google et liens internes.
+- [x] Vérifier le parcours vers la nouvelle spécialité et ses informations de partage.

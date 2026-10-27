@@ -17,6 +17,54 @@ export type SpecialtyRichContent = {
   quoteText: string;
 };
 
+export const coffreurBoiseurContent: SpecialtyRichContent = {
+  h1: 'Coffreur-boiseur à Abidjan : coffrage béton',
+  description: 'ENCACI réalise les travaux de coffrage et de boisage pour les ouvrages en béton armé à Abidjan et partout en Côte d’Ivoire. Le coffreur-boiseur prépare les moules provisoires qui donnent leur forme aux fondations, poteaux, poutres, dalles et escaliers. Son intervention suit les plans de coffrage et se coordonne avec le ferraillage et le bétonnage.',
+  metaDescription: 'Coffreur-boiseur à Abidjan : coffrage de poteaux, poutres, dalles et escaliers en béton armé avec ENCACI. Intervention partout en Côte d’Ivoire. Demandez un devis.',
+  definitionHeading: 'Quel est le rôle du coffreur-boiseur ?',
+  definitionText: 'Le coffreur-boiseur fabrique, assemble et pose les coffrages qui maintiennent le béton frais jusqu’à ce que l’ouvrage puisse être démoulé. À partir des plans d’exécution, il trace les dimensions, découpe les panneaux de bois ou de contreplaqué, puis installe les assemblages, les étais et les contreventements. Il contrôle la géométrie, la stabilité et les joints avant le coulage. Le coffrage est provisoire, contrairement à la charpente qui reste une partie du bâtiment.',
+  tableHeading: 'Quels ouvrages nécessitent un coffreur-boiseur ?',
+  tableHeaders: ['Ouvrage', 'Travaux de coffrage', 'Points à contrôler'],
+  tableRows: [
+    ['Fondations et longrines', 'Mise en forme des semelles et des liaisons prévues aux plans', 'Axes, dimensions, niveaux et maintien des panneaux'],
+    ['Poteaux et voiles', 'Assemblage des faces verticales et contreventement', 'Aplomb, section, serrage et étanchéité des joints'],
+    ['Poutres et chaînages', 'Pose des fonds et des joues de coffrage', 'Niveau, appuis et étaiement selon le plan'],
+    ['Dalles et planchers', 'Installation des panneaux, supports et étais', 'Stabilité, épaisseur prévue et réservations'],
+    ['Escaliers en béton', 'Réalisation du fond incliné et des contremarches', 'Hauteur des marches, giron et géométrie des paliers'],
+  ],
+  tableNote: 'Le choix du coffrage, des supports et de l’étaiement dépend des dimensions, des charges et des plans validés du projet. Il ne se décide pas uniquement à partir de la surface à couler.',
+  sections: [
+    { title: 'Coffrage bois, contreplaqué ou panneaux réutilisables', text: 'Le bois permet de réaliser des formes adaptées aux particularités du chantier. Le contreplaqué de coffrage sert à obtenir des faces régulières ; des panneaux réutilisables peuvent convenir aux ouvrages répétitifs. La sélection tient compte du parement recherché, du nombre de réemplois et de l’état du matériel. Les éléments déformés ou détériorés doivent être écartés avant l’assemblage.' },
+    { title: 'Étaiement, boisage et sécurité avant le bétonnage', text: 'Les étais et les contreventements maintiennent le coffrage pendant la mise en œuvre du béton. Leurs appuis et leur disposition suivent les prescriptions techniques du chantier. Avant le bétonnage, les équipes vérifient les supports, les fixations, les accès et les protections. La stabilité d’un coffrage ne doit jamais être supposée à partir de son seul aspect visuel.' },
+    { title: 'Une coordination avec le ferrailleur et le maçon', text: 'Le coffreur-boiseur laisse les espaces nécessaires aux armatures et aux réservations prévues pour les réseaux. Le ferrailleur pose les aciers selon les plans, puis les équipes contrôlent l’ensemble avant de couler le béton. Cette coordination évite les ouvertures improvisées, les erreurs de section et les modifications qui pourraient affecter l’ouvrage.' },
+    { title: 'Décoffrage : respecter la résistance du béton', text: 'Le retrait des panneaux et des étais intervient selon la résistance atteinte par le béton, le type d’élément et les prescriptions du responsable technique. Il n’existe pas un délai universel valable pour tous les poteaux, poutres et dalles. La pluie, la chaleur, la formulation du béton et les conditions de cure doivent être prises en compte sur un chantier en Côte d’Ivoire.' },
+  ],
+  steps: [
+    { title: 'Lecture des plans et préparation du chantier', text: 'Vérification des axes, des dimensions, des réservations et des conditions d’accès avant de préparer le matériel.' },
+    { title: 'Fabrication et assemblage des coffrages', text: 'Découpe des bois et panneaux, montage des faces et préparation des raccords conformément aux plans d’exécution.' },
+    { title: 'Pose, étaiement et réglages', text: 'Installation des supports et contreventements, contrôle des niveaux, des aplombs et de la stabilité.' },
+    { title: 'Contrôle avant coulage', text: 'Vérification coordonnée du coffrage, des armatures et des réservations avant autorisation du bétonnage.' },
+    { title: 'Décoffrage et rangement', text: 'Dépose suivant les prescriptions techniques, examen des parements puis nettoyage et tri du matériel réutilisable.' },
+  ],
+  benefits: [
+    'Une préparation du coffrage à partir des plans de structure et des particularités de l’ouvrage.',
+    'Des contrôles de géométrie, d’étaiement et de réservations avant le bétonnage.',
+    'Une coordination du coffrage avec le ferraillage et les autres interventions du gros œuvre.',
+    'Un périmètre de travaux défini avant l’intervention, à Abidjan et partout en Côte d’Ivoire.',
+  ],
+  faqHeading: 'Questions fréquentes sur le coffrage et le boisage',
+  faq: [
+    { q: 'Quelle différence entre un coffreur-boiseur et un charpentier ?', a: 'Le coffreur-boiseur réalise les moules et supports provisoires du béton. Le charpentier réalise notamment les structures porteuses de toiture en bois ou en métal. Ces métiers utilisent parfois des outils similaires, mais leurs ouvrages et leurs contraintes sont différents.' },
+    { q: 'Quel est le prix d’un coffrage à Abidjan ?', a: 'Le prix dépend du type d’ouvrage, des dimensions, de la hauteur, des accès, du matériel nécessaire et du périmètre retenu. Transmettez les plans et la localisation du chantier pour obtenir un devis adapté ; un tarif unique au mètre carré ne couvre pas toutes les situations.' },
+    { q: 'Quand peut-on décoffrer une dalle ou une poutre ?', a: 'Le délai dépend de la résistance atteinte par le béton et des prescriptions techniques de l’ouvrage. Le retrait des faces et celui des étais peuvent intervenir à des moments différents. Le responsable technique doit valider la séquence avant toute dépose.' },
+    { q: 'Quels documents préparer pour demander un devis ?', a: 'Prévoyez les plans de coffrage ou de structure disponibles, les dimensions des éléments, le nombre de niveaux, la localisation et les contraintes d’accès. Précisez également si la demande concerne uniquement le coffrage ou un ensemble coffrage, ferraillage et bétonnage.' },
+    { q: 'Réalisez-vous le coffrage d’escaliers en béton ?', a: 'Oui, les escaliers font partie des ouvrages pris en charge par ENCACI. Le coffrage des marches, du fond et des paliers est préparé selon les plans pour respecter la géométrie et les dimensions prévues.' },
+    { q: 'Intervenez-vous en dehors d’Abidjan ?', a: 'ENCACI intervient à Abidjan et partout en Côte d’Ivoire. Les conditions d’intervention sont étudiées selon la localisation, le volume de travaux et l’organisation du chantier.' },
+  ],
+  quoteHeading: 'Demandez votre devis de coffrage à Abidjan',
+  quoteText: 'Vous préparez les fondations, les poteaux, une dalle ou un escalier en béton ? Présentez votre projet à ENCACI avec les plans disponibles et la localisation du chantier. Appelez le 01 00 95 95 95 ou demandez un devis pour préciser les travaux de coffrage et de boisage nécessaires.',
+};
+
 export const peintureContent: SpecialtyRichContent = {
   h1: 'Peintre en bâtiment à Abidjan',
   description: 'ENCACI réalise vos travaux de peinture intérieure et extérieure à Abidjan et partout en Côte d’Ivoire. Nos peintres en bâtiment préparent les supports, appliquent l’impression et les couches de finition, puis contrôlent l’uniformité du rendu pièce par pièce.',

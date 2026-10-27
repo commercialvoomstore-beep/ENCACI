@@ -5,7 +5,7 @@ import { ContactBand } from '@/components/site-shell';
 import { specialties } from '@/lib/site-data';
 import {
   charpenterieContent, electriciteContent, plomberieContent, menuiserieContent, etancheiteContent,
-  vitrerieContent, platrerieContent, ferraillageContent, maconnerieContent, ferronnerieContent, peintureContent, type SpecialtyRichContent,
+  vitrerieContent, platrerieContent, ferraillageContent, maconnerieContent, ferronnerieContent, peintureContent, coffreurBoiseurContent, type SpecialtyRichContent,
 } from '@/lib/specialty-content';
 
 const SITE_URL = 'https://www.encaci.ci';
@@ -22,9 +22,11 @@ const specialtyContent: Record<string, SpecialtyRichContent> = {
   maconnerie: maconnerieContent,
   ferronnerie: ferronnerieContent,
   'peintre-en-batiment': peintureContent,
+  'coffreur-boiseur': coffreurBoiseurContent,
 };
 
 const specialtyMeta: Record<string, { title: string; description: string }> = {
+  'coffreur-boiseur': { title: 'Coffreur-boiseur à Abidjan | Coffrage béton - ENCACI', description: coffreurBoiseurContent.metaDescription },
   charpenterie: { title: 'Charpentier à Abidjan | Charpente métallique et bois', description: 'Une charpente métallique ou bois à Abidjan ? Étude, montage et contrôle avant couverture partout en Côte d’Ivoire.' },
   'electricite-du-batiment': { title: 'Électricien bâtiment à Abidjan | Installation électrique', description: 'Installation électrique de bâtiment à Abidjan : circuits, tableaux, câblage et essais avant mise en service partout en Côte d’Ivoire.' },
   'plomberie-sanitaire': { title: 'Plombier à Abidjan | Plomberie sanitaire', description: 'Plomberie sanitaire à Abidjan : eau froide et chaude, évacuations, raccordements et essais d’étanchéité avant mise en service, partout en Côte d’Ivoire.' },
@@ -53,7 +55,8 @@ export const Route = createFileRoute('/notre-specialite/$id')({
     const meta = specialtyMeta[s.id];
     const title = meta?.title ?? (content ? `${content.h1}, Côte d’Ivoire | ENCACI` : `${s.metaTitle} | ENCACI`);
     const description = meta?.description ?? content?.metaDescription ?? `${s.summary} ENCACI met à votre disposition des ${s.role.toLocaleLowerCase('fr')} qualifiés à Abidjan et partout en Côte d’Ivoire.`;
-    const url = `${SITE_URL}/notre-specialite/${s.id}`;
+    const pageOrigin = s.id === 'coffreur-boiseur' ? 'https://build-buddy-pro-12.lovable.app' : SITE_URL;
+    const url = `${pageOrigin}/notre-specialite/${s.id}`;
     return { meta: [
       { title }, { name: 'description', content: description },
       { property: 'og:title', content: title }, { property: 'og:description', content: description },
@@ -64,7 +67,7 @@ export const Route = createFileRoute('/notre-specialite/$id')({
       children: JSON.stringify({
         '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`,
         name: s.role, serviceType: s.title, description: content?.description ?? s.description,
-        provider: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/`, telephone: '+2250100959595' },
+        provider: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${pageOrigin}/`, telephone: '+2250100959595' },
         areaServed: [{ '@type': 'City', name: 'Abidjan' }, { '@type': 'Country', name: 'Côte d’Ivoire' }],
         url,
         hasOfferCatalog: { '@type': 'OfferCatalog', name: `Interventions ${s.role}`, itemListElement: s.scope.map((entry) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: entry } })) },
@@ -74,8 +77,8 @@ export const Route = createFileRoute('/notre-specialite/$id')({
       children: JSON.stringify({
         '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Notre spécialité', item: `${SITE_URL}/notre-specialite` },
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${pageOrigin}/` },
+          { '@type': 'ListItem', position: 2, name: 'Notre spécialité', item: `${pageOrigin}/notre-specialite` },
           { '@type': 'ListItem', position: 3, name: s.title, item: url },
         ],
       }),
@@ -139,6 +142,15 @@ function SpecialtyPage() {
           {s.scope.map((entry) => <div key={entry} className="bg-background p-6"><span className="block h-1 w-8 bg-primary" /><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
         </div>
         </>}
+        {s.id === 'coffreur-boiseur' && <section className="mt-10">
+          <h2 className="font-display text-2xl font-bold">Les métiers et travaux liés au coffrage</h2>
+          <p className="mt-4 leading-8 text-muted-foreground">Le coffrage s’appuie sur une <Link to="/services/$id/$itemId" params={{ id: 'etudes-et-preparation', itemId: 'etude-structure-beton-arme' }} className="font-semibold text-construction underline underline-offset-4">étude de structure en béton armé</Link>. Il se coordonne avec le <Link to="/notre-specialite/$id" params={{ id: 'ferraillage' }} className="font-semibold text-construction underline underline-offset-4">ferraillage</Link> et la <Link to="/notre-specialite/$id" params={{ id: 'maconnerie' }} className="font-semibold text-construction underline underline-offset-4">maçonnerie</Link>.</p>
+          <ul className="mt-5 list-disc space-y-3 pl-5 text-muted-foreground">
+            <li><Link to="/services/$id/$itemId" params={{ id: 'gros-oeuvre', itemId: 'fondations' }} className="font-semibold text-construction underline underline-offset-4">Fondations : semelles et ouvrages enterrés</Link></li>
+            <li><Link to="/services/$id/$itemId" params={{ id: 'gros-oeuvre', itemId: 'ossature-beton-arme' }} className="font-semibold text-construction underline underline-offset-4">Ossature béton armé : poteaux, poutres et chaînages</Link></li>
+            <li><Link to="/services/$id/$itemId" params={{ id: 'gros-oeuvre', itemId: 'planchers-et-escaliers' }} className="font-semibold text-construction underline underline-offset-4">Planchers, dalles et escaliers en béton</Link></li>
+          </ul>
+        </section>}
         <p className="mt-10 text-sm leading-7 text-muted-foreground">Ce métier intervient le plus souvent en lien avec nos autres corps de métier. Découvrez l’ensemble de <Link to="/services" className="font-semibold text-construction underline underline-offset-4">nos services de construction à Abidjan</Link> ou revenez à <Link to="/notre-specialite" className="font-semibold text-construction underline underline-offset-4">notre spécialité</Link>.</p>
       </div>
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
