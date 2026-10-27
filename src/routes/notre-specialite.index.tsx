@@ -3,12 +3,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { ContactBand, PageIntro } from '@/components/site-shell';
 import { specialties } from '@/lib/site-data';
 
-const SITE_URL = 'https://www.encaci.ci';
+const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
 const LIST_URL = `${SITE_URL}/notre-specialite`;
 
 export const Route = createFileRoute('/notre-specialite/')({ head: () => ({ meta: [
-  { title: 'Spécialiste en bâtiment Abidjan | Maçon, plombier, électricien' }, { name: 'description', content: 'Trouvez votre spécialiste du bâtiment à Abidjan et partout en Côte d’Ivoire : maçon, plombier, électricien, carreleur, menuisier, ferronnier, ferrailleur.' },
-  { property: 'og:title', content: 'Spécialiste en bâtiment Abidjan | Maçon, plombier, électricien' }, { property: 'og:description', content: 'Trouvez votre spécialiste du bâtiment à Abidjan et partout en Côte d’Ivoire : maçon, plombier, électricien, carreleur, menuisier, ferronnier, ferrailleur.' },
+  { title: 'Spécialités du bâtiment à Abidjan | ENCACI' }, { name: 'description', content: 'Découvrez les métiers ENCACI à Abidjan : coffreur-boiseur, maçon, ferrailleur, électricien et plombier. Travaux de bâtiment partout en Côte d’Ivoire. Demandez un devis.' },
+  { property: 'og:title', content: 'Spécialités du bâtiment à Abidjan | ENCACI' }, { property: 'og:description', content: 'Découvrez les métiers ENCACI à Abidjan : coffreur-boiseur, maçon, ferrailleur, électricien et plombier. Travaux de bâtiment partout en Côte d’Ivoire. Demandez un devis.' },
   { property: 'og:url', content: LIST_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
 ], links: [{ rel: 'canonical', href: LIST_URL }], scripts: [{
   type: 'application/ld+json',
