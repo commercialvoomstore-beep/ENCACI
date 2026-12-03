@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from 'lucide-react'
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { services } from '@/lib/site-data';
+import { domainDeepContent } from '@/lib/deep-content';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const SITE_URL = 'https://www.encaci.ci';
 
@@ -42,7 +44,13 @@ export const Route = createFileRoute('/services/$id/')({
           { '@type': 'ListItem', position: 3, name: s.title, item: url },
         ],
       }),
-    }] };
+    }, ...(domainDeepContent[s.id] ? [{
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'FAQPage',
+        mainEntity: domainDeepContent[s.id]!.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      }),
+    }] : [])] };
   },
   notFoundComponent: ServiceNotFound,
   component: ServicePage,
@@ -58,6 +66,7 @@ function ServicePage() {
   if (!s) return null;
   const prev = services[index - 1];
   const next = services[index + 1];
+  const deep = domainDeepContent[s.id];
   return <main>
     <section className="relative flex min-h-[440px] items-end overflow-hidden bg-ink text-inverse md:min-h-[520px]">
       <img src={s.image} alt={s.title} width={1600} height={900} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
@@ -82,6 +91,16 @@ function ServicePage() {
             <span className="mt-5 inline-block text-xs font-bold uppercase tracking-wide text-construction">Découvrir cette prestation</span>
           </Link>)}
         </div>
+        {deep && (
+          <>
+            <h2 className="mt-14 font-display text-3xl font-bold">{deep.title}</h2>
+            {deep.paragraphs.map(paragraph => <p key={paragraph.slice(0, 40)} className="mt-5 leading-8 text-muted-foreground">{paragraph}</p>)}
+            <h3 className="mt-10 font-display text-2xl font-bold">{deep.stepsTitle}</h3>
+            <ol className="mt-6 space-y-5">
+              {deep.steps.map(([title, detail], i) => <li key={title} className="flex gap-4"><span className="flex size-9 shrink-0 items-center justify-center bg-primary font-display text-sm font-bold text-primary-foreground">{i + 1}</span><div><p className="font-semibold leading-7">{title}</p><p className="mt-1 text-sm leading-7 text-muted-foreground">{detail}</p></div></li>)}
+            </ol>
+          </>
+        )}
         {s.id === 'etudes-et-preparation' && <p className="mt-8 text-sm leading-7 text-muted-foreground">Vous préparez votre terrain ? Découvrez notre accompagnement pour le <Link to="/services/$id/$itemId" params={{ id: s.id, itemId: 'demarches-administratives' }} className="font-semibold text-construction underline underline-offset-4">titre foncier et l’ACD à Abidjan</Link>.</p>}
       </div>
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
@@ -93,6 +112,21 @@ function ServicePage() {
         <a href="tel:+2250757596805" className="mt-4 flex items-center justify-center gap-2 text-sm font-bold text-inverse hover:underline"><Phone className="size-4" />07 57 59 68 05</a>
       </aside>
     </div></section>
+
+    {deep && (
+      <section className="section-pad border-t border-border bg-secondary/40"><div className="site-container">
+        <p className="eyebrow">Questions fréquentes</p>
+        <h2 className="section-title mt-4">Vos questions sur {s.title.toLocaleLowerCase('fr')}.</h2>
+        <Accordion type="single" collapsible className="mt-8 max-w-3xl">
+          {deep.faq.map(([q, a], i) => (
+            <AccordionItem key={q} value={`faq-${i}`} className="border-border">
+              <AccordionTrigger className="text-left text-base font-semibold hover:no-underline">{q}</AccordionTrigger>
+              <AccordionContent className="text-sm leading-7 text-muted-foreground">{a}</AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div></section>
+    )}
 
     <section className="border-t border-border"><div className="site-container grid gap-px py-8 sm:grid-cols-2">
        {prev ? <Link to="/services/$id" params={{ id: prev.id }} className="group py-4"><span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground"><ArrowLeft className="size-4" />Domaine précédent</span><span className="mt-2 block font-display text-xl font-bold group-hover:text-construction">{prev.title}</span></Link> : <span />}

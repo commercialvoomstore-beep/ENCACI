@@ -7,10 +7,15 @@ import { serviceInsights, services } from '@/lib/site-data';
 import { subServiceContent } from '@/lib/subservice-content';
 import { grosOeuvreContent } from '@/lib/gros-oeuvre-content';
 import { extraContent, relatedOfferings } from '@/lib/extra-content';
+import { deepContent } from '@/lib/deep-content';
 
 const SITE_URL = 'https://www.encaci.ci';
 const getEnrichment = (serviceId: string, itemId: string) =>
   subServiceContent[itemId] ?? (serviceId === 'gros-oeuvre' ? grosOeuvreContent[itemId] : undefined) ?? extraContent[itemId];
+const getFaq = (serviceId: string, itemId: string) => [
+  ...(getEnrichment(serviceId, itemId)?.faq ?? []),
+  ...(deepContent[itemId]?.extraFaq ?? []).map(([q, a]) => ({ q, a })),
+];
 
 export const Route = createFileRoute('/services/$id/$itemId')({
   loader: ({ params }) => {
@@ -31,6 +36,7 @@ export const Route = createFileRoute('/services/$id/$itemId')({
     const item = service && loaderData ? service.items[loaderData.itemIndex] : undefined;
     if (!service || !item) return { meta: [{ title: 'Prestation introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
     const enrichment = getEnrichment(service.id, item.id);
+    const faq = getFaq(service.id, item.id);
     const title = enrichment?.seoTitle ?? `${item.title} à Abidjan — ENCACI`;
     const description = `${enrichment?.metaDescription ?? `${item.detail} Découvrez l’accompagnement professionnel d’ENCACI à Abidjan.`} Intervention à Abidjan et partout en Côte d’Ivoire.`;
     const url = `${SITE_URL}/services/${service.id}/${item.id}`;
@@ -39,7 +45,24 @@ export const Route = createFileRoute('/services/$id/$itemId')({
       { property: 'og:title', content: title }, { property: 'og:description', content: description },
       { property: 'og:url', content: url },
       { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' },
-    ], links: [{ rel: 'canonical', href: url }], scripts: enrichment ? [{
+    ], links: [{ rel: 'canonical', href: url }], scripts: [{
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Nos services', item: `${SITE_URL}/services` },
+          { '@type': 'ListItem', position: 3, name: service.title, item: `${SITE_URL}/services/${service.id}` },
+          { '@type': 'ListItem', position: 4, name: item.title, item: url },
+        ],
+      }),
+    }, ...(faq.length ? [{
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'FAQPage',
+        mainEntity: faq.map(entry => ({ '@type': 'Question', name: entry.q, acceptedAnswer: { '@type': 'Answer', text: entry.a } })),
+      }),
+    }] : []), ...(enrichment ? [{
       type: 'application/ld+json',
       children: JSON.stringify({
         '@context': 'https://schema.org', '@type': 'Service',
@@ -49,7 +72,7 @@ export const Route = createFileRoute('/services/$id/$itemId')({
         description: enrichment.schemaDescription,
         url: `${SITE_URL}/services/${service.id}/${item.id}`,
       }),
-    }] : [] };
+    }] : [])] };
   },
   notFoundComponent: SubServiceNotFound,
   component: SubServicePage,
@@ -67,6 +90,8 @@ function SubServicePage() {
   const previous = service.items[itemIndex - 1];
   const next = service.items[itemIndex + 1];
   const enrichment = getEnrichment(service.id, item.id);
+  const deep = deepContent[item.id];
+  const faq = getFaq(service.id, item.id);
   const related = (relatedOfferings[item.id] ?? []).flatMap(rid => {
     for (const s of services) { const it = s.items.find(i => i.id === rid); if (it) return [{ serviceId: s.id, serviceTitle: s.title, item: it }]; }
     return [];
@@ -91,7 +116,7 @@ function SubServicePage() {
     <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:gap-20">
       <div className="min-w-0">
         <p className="eyebrow">Expertise ENCACI</p>
-        <h2 className="section-title mt-4">Une exécution précise et maîtrisée.</h2>
+        <h2 className="section-title mt-4">{deep ? `${item.title} : notre expertise à Abidjan` : 'Une exécution précise et maîtrisée.'}</h2>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">{lead}</p>
         {enrichment ? (
           <>
@@ -114,6 +139,20 @@ function SubServicePage() {
               {enrichment.glossary.map(entry => <li key={entry}>{entry}</li>)}
             </ul>
           </div>
+        )}
+        {deep && (
+          <>
+            <h3 className="mt-12 font-display text-2xl font-bold">{deep.methodTitle}</h3>
+            <ol className="mt-6 space-y-5">
+              {deep.steps.map(([title, detail], index) => <li key={title} className="flex gap-4"><span className="flex size-9 shrink-0 items-center justify-center bg-primary font-display text-sm font-bold text-primary-foreground">{index + 1}</span><div><p className="font-semibold leading-7">{title}</p><p className="mt-1 text-sm leading-7 text-muted-foreground">{detail}</p></div></li>)}
+            </ol>
+            <h3 className="mt-12 font-display text-2xl font-bold">{deep.localTitle}</h3>
+            {deep.local.map(paragraph => <p key={paragraph.slice(0, 40)} className="mt-4 leading-8 text-muted-foreground">{paragraph}</p>)}
+            <h3 className="mt-12 font-display text-2xl font-bold">{deep.pointsTitle}</h3>
+            <ul className="mt-5 grid gap-x-6 gap-y-3 text-sm leading-6 sm:grid-cols-2">
+              {deep.points.map(point => <li key={point} className="flex gap-3"><Check className="size-5 shrink-0 text-construction" />{point}</li>)}
+            </ul>
+          </>
         )}
         {enrichment && (
           <>
@@ -148,9 +187,9 @@ function SubServicePage() {
       <>
         <section className="section-pad border-t border-border bg-secondary/40"><div className="site-container">
           <p className="eyebrow">Questions fréquentes</p>
-          <h2 className="section-title mt-4">Vos questions sur cette prestation.</h2>
+          <h2 className="section-title mt-4">{deep ? `Vos questions : ${item.title.toLocaleLowerCase('fr')} à Abidjan` : 'Vos questions sur cette prestation.'}</h2>
           <Accordion type="single" collapsible className="mt-8 max-w-3xl">
-            {enrichment.faq.map((entry, index) => (
+            {faq.map((entry, index) => (
               <AccordionItem key={entry.q} value={`faq-${index}`} className="border-border">
                 <AccordionTrigger className="text-left text-base font-semibold hover:no-underline">{entry.q}</AccordionTrigger>
                 <AccordionContent className="text-sm leading-7 text-muted-foreground">{entry.a}</AccordionContent>

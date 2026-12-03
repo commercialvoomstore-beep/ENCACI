@@ -18,3 +18,4 @@
 - Keep the public sitemap aligned with the six service families and their leaf pages; static discoverability does not depend on client rendering.
 - Remaining offering pages use generated SEO content and a central related-offerings map in `src/lib/extra-content.ts`; one template keeps internal linking consistent across all 58 pages.
 - Keep supplied long-form specialty copy in `src/lib/specialty-content.ts` and render each entry conditionally in the shared specialty route; this enriches individual trades without changing sibling pages.
+- Pages flagged as not indexed get unique long-form content (method steps, Abidjan context, extra FAQ) in `src/lib/deep-content.ts`, rendered by the shared service routes with FAQPage and BreadcrumbList JSON-LD; this differentiates pages built from the shared template.
