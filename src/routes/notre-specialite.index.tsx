@@ -7,8 +7,8 @@ const SITE_URL = 'https://build-buddy-pro-12.lovable.app';
 const LIST_URL = `${SITE_URL}/notre-specialite`;
 
 export const Route = createFileRoute('/notre-specialite/')({ head: () => ({ meta: [
-  { title: 'Spécialités du bâtiment à Abidjan | ENCACI' }, { name: 'description', content: 'Découvrez les métiers ENCACI à Abidjan : coffreur-boiseur, maçon, ferrailleur, électricien et plombier. Travaux de bâtiment partout en Côte d’Ivoire. Demandez un devis.' },
-  { property: 'og:title', content: 'Spécialités du bâtiment à Abidjan | ENCACI' }, { property: 'og:description', content: 'Découvrez les métiers ENCACI à Abidjan : coffreur-boiseur, maçon, ferrailleur, électricien et plombier. Travaux de bâtiment partout en Côte d’Ivoire. Demandez un devis.' },
+  { title: '48 métiers du bâtiment à Abidjan | ENCACI' }, { name: 'description', content: '48 métiers du bâtiment à Abidjan : maçon, électricien, plombier, frigoriste, terrassier, paysagiste, pisciniste, chef de chantier. Devis ENCACI partout en Côte d’Ivoire.' },
+  { property: 'og:title', content: '48 métiers du bâtiment à Abidjan | ENCACI' }, { property: 'og:description', content: '48 métiers du bâtiment à Abidjan : maçon, électricien, plombier, frigoriste, terrassier, paysagiste, pisciniste, chef de chantier. Devis ENCACI partout en Côte d’Ivoire.' },
   { property: 'og:url', content: LIST_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
 ], links: [{ rel: 'canonical', href: LIST_URL }], scripts: [{
   type: 'application/ld+json',

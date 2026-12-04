@@ -2,7 +2,8 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
-import { specialties } from '@/lib/site-data';
+import { specialties, services } from '@/lib/site-data';
+import { newSpecialtyContent, newSpecialtyMeta, newSpecialtyLinks, newSpecialtyAlt } from '@/lib/new-specialties';
 import {
   charpenterieContent, electriciteContent, plomberieContent, menuiserieContent, etancheiteContent,
   vitrerieContent, platrerieContent, ferraillageContent, maconnerieContent, ferronnerieContent, peintureContent, coffreurBoiseurContent, type SpecialtyRichContent,
@@ -23,9 +24,11 @@ const specialtyContent: Record<string, SpecialtyRichContent> = {
   ferronnerie: ferronnerieContent,
   'peintre-en-batiment': peintureContent,
   'coffreur-boiseur': coffreurBoiseurContent,
+  ...newSpecialtyContent,
 };
 
 const specialtyMeta: Record<string, { title: string; description: string }> = {
+  ...newSpecialtyMeta,
   'coffreur-boiseur': { title: 'Coffreur-boiseur à Abidjan | Coffrage béton - ENCACI', description: coffreurBoiseurContent.metaDescription },
   charpenterie: { title: 'Charpentier à Abidjan | Charpente métallique et bois', description: 'Une charpente métallique ou bois à Abidjan ? Étude, montage et contrôle avant couverture partout en Côte d’Ivoire.' },
   'electricite-du-batiment': { title: 'Électricien bâtiment à Abidjan | Installation électrique', description: 'Installation électrique de bâtiment à Abidjan : circuits, tableaux, câblage et essais avant mise en service partout en Côte d’Ivoire.' },
@@ -57,11 +60,14 @@ export const Route = createFileRoute('/notre-specialite/$id')({
     const description = meta?.description ?? content?.metaDescription ?? `${s.summary} ENCACI met à votre disposition des ${s.role.toLocaleLowerCase('fr')} qualifiés à Abidjan et partout en Côte d’Ivoire.`;
     const pageOrigin = s.id === 'coffreur-boiseur' ? 'https://build-buddy-pro-12.lovable.app' : SITE_URL;
     const url = `${pageOrigin}/notre-specialite/${s.id}`;
+    const imageUrl = s.image.startsWith('http') ? s.image : `${pageOrigin}${s.image}`;
+    const imageAlt = newSpecialtyAlt[s.id] ?? `${s.role} à Abidjan : ${s.title}`;
     return { meta: [
       { title }, { name: 'description', content: description },
       { property: 'og:title', content: title }, { property: 'og:description', content: description },
       { property: 'og:url', content: url }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' },
-      { name: 'twitter:card', content: 'summary_large_image' },
+      { property: 'og:image', content: imageUrl }, { property: 'og:image:alt', content: imageAlt },
+      { name: 'twitter:card', content: 'summary_large_image' }, { name: 'twitter:image', content: imageUrl },
     ], links: [{ rel: 'canonical', href: url }], scripts: [{
       type: 'application/ld+json',
       children: JSON.stringify({
@@ -69,7 +75,7 @@ export const Route = createFileRoute('/notre-specialite/$id')({
         name: s.role, serviceType: s.title, description: content?.description ?? s.description,
         provider: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${pageOrigin}/`, telephone: '+2250757596805' },
         areaServed: [{ '@type': 'City', name: 'Abidjan' }, { '@type': 'Country', name: 'Côte d’Ivoire' }],
-        url,
+        url, image: { '@type': 'ImageObject', url: imageUrl, caption: imageAlt },
         hasOfferCatalog: { '@type': 'OfferCatalog', name: `Interventions ${s.role}`, itemListElement: s.scope.map((entry) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: entry } })) },
       }),
     }, {
@@ -102,9 +108,10 @@ function SpecialtyPage() {
   const prev = specialties[index - 1];
   const next = specialties[index + 1];
   const content = specialtyContent[s.id];
+  const links = (newSpecialtyLinks[s.id] ?? []).filter(([sid, iid]) => services.some(sv => sv.id === sid && sv.items.some(it => it.id === iid)) || sid === 'notre-specialite');
   return <main>
     <section className="relative flex min-h-[440px] items-end overflow-hidden bg-ink text-inverse md:min-h-[520px]">
-      <img src={s.image} alt={s.title} width={1600} height={900} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={s.image} alt={newSpecialtyAlt[s.id] ?? `${s.role} à Abidjan : ${s.title}`} width={1600} height={900} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <Link to="/notre-specialite" className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-inverse/85 hover:text-inverse"><ArrowLeft className="size-4" /> Notre spécialité</Link>
@@ -151,6 +158,15 @@ function SpecialtyPage() {
             <li><Link to="/services/$id/$itemId" params={{ id: 'gros-oeuvre', itemId: 'planchers-et-escaliers' }} className="font-semibold text-construction underline underline-offset-4">Planchers, dalles et escaliers en béton</Link></li>
           </ul>
         </section>}
+        {links.length > 0 && <section className="mt-10 border-t border-border pt-8">
+          <h2 className="font-display text-2xl font-bold">Prestations et métiers liés</h2>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {links.map(([sid, iid, label]) => <li key={`${sid}/${iid}`}>{sid === 'notre-specialite'
+              ? <Link to="/notre-specialite/$id" params={{ id: iid }} className="flex items-center justify-between gap-3 border border-border p-4 text-sm font-semibold hover:border-primary hover:bg-accent">{label}<ArrowUpRight className="size-4 shrink-0 text-construction" /></Link>
+              : <Link to="/services/$id/$itemId" params={{ id: sid, itemId: iid }} className="flex items-center justify-between gap-3 border border-border p-4 text-sm font-semibold hover:border-primary hover:bg-accent">{label}<ArrowUpRight className="size-4 shrink-0 text-construction" /></Link>}</li>)}
+          </ul>
+        </section>}
+        {newSpecialtyAlt[s.id] && <figure className="mt-10 overflow-hidden"><img src={s.image} alt={newSpecialtyAlt[s.id]} width={1600} height={800} loading="lazy" decoding="async" className="aspect-[16/8] w-full object-cover" /><figcaption className="mt-3 text-sm text-muted-foreground">{s.role} à Abidjan et partout en Côte d’Ivoire : {s.summary.toLocaleLowerCase('fr')}</figcaption></figure>}
         <p className="mt-10 text-sm leading-7 text-muted-foreground">Ce métier intervient le plus souvent en lien avec nos autres corps de métier. Découvrez l’ensemble de <Link to="/services" className="font-semibold text-construction underline underline-offset-4">nos services de construction à Abidjan</Link> ou revenez à <Link to="/notre-specialite" className="font-semibold text-construction underline underline-offset-4">notre spécialité</Link>.</p>
       </div>
       <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
