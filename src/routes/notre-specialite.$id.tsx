@@ -58,7 +58,7 @@ export const Route = createFileRoute('/notre-specialite/$id')({
     const meta = specialtyMeta[s.id];
     const title = meta?.title ?? (content ? `${content.h1}, Côte d’Ivoire | ENCACI` : `${s.metaTitle} | ENCACI`);
     const description = meta?.description ?? content?.metaDescription ?? `${s.summary} ENCACI met à votre disposition des ${s.role.toLocaleLowerCase('fr')} qualifiés à Abidjan et partout en Côte d’Ivoire.`;
-    const pageOrigin = s.id === 'coffreur-boiseur' ? 'https://build-buddy-pro-12.lovable.app' : SITE_URL;
+    const pageOrigin = SITE_URL;
     const url = `${pageOrigin}/notre-specialite/${s.id}`;
     const imageUrl = s.image.startsWith('http') ? s.image : `${pageOrigin}${s.image}`;
     const imageAlt = newSpecialtyAlt[s.id] ?? `${s.role} à Abidjan : ${s.title}`;
