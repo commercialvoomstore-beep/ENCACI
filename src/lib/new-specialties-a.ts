@@ -1,5 +1,6 @@
 import type { TradeDef } from './new-specialties-types';
 import structure from '@/assets/ecaci-structure.jpg';
+import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
 import extVrd from '@/assets/exterieur-vrd-service.png';
@@ -12,8 +13,8 @@ import plaquisterie from '@/assets/plaquisterie-specialty.jpg';
 // Gros œuvre et second œuvre.
 export const newSpecialtiesA: TradeDef[] = [
   {
-    id: 'terrassier', title: 'Terrassier', role: 'Terrassier', kw: 'de terrassement', img: structure,
-    alt: 'Terrassier ENCACI préparant une plateforme et des fouilles sur un chantier à Abidjan',
+    id: 'terrassier', title: 'Terrassier', role: 'Terrassier', kw: 'de terrassement', img: terrassierImg,
+    alt: 'Pelle hydraulique jaune conduite par un terrassier pour niveler un terrain en latérite à Abidjan',
     t: 'Terrassier à Abidjan | Terrassement et fouilles - ENCACI',
     m: 'Terrassier à Abidjan : débroussaillage, nivellement, déblai, remblai et fouilles pour fondations. ENCACI intervient partout en Côte d’Ivoire. Devis gratuit.',
     h1: 'Terrassier à Abidjan : nivellement, déblai et fouilles',
