@@ -1,6 +1,7 @@
 import type { TradeDef } from './new-specialties-types';
 import structure from '@/assets/ecaci-structure.jpg';
 import conducteurImg from '@/assets/specialty-conducteur-engins.jpg';
+import foreurImg from '@/assets/specialty-foreur-puisatier.jpg';
 import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
@@ -80,8 +81,8 @@ export const newSpecialtiesA: TradeDef[] = [
     rel: [['services-complementaires', 'location-engins', 'Location d’engins'], ['gros-oeuvre', 'terrassement', 'Terrassement et nivellement'], ['gros-oeuvre', 'demolition-et-debroussaillage', 'Démolition et débroussaillage']],
   },
   {
-    id: 'foreur-puisatier', title: 'Foreur et puisatier', role: 'Foreur / puisatier', kw: 'de forage', img: extVrd,
-    alt: 'Réseaux d’eau et tranchées sur un chantier de forage et de VRD à Abidjan',
+    id: 'foreur-puisatier', title: 'Foreur et puisatier', role: 'Foreur / puisatier', kw: 'de forage', img: foreurImg,
+    alt: 'Foreur et puisatier à Abidjan : foreuse en action, raccordement d’un tuyau bleu sur un puits en buses béton et technicien avec tablette',
     t: 'Foreur et puisatier à Abidjan | Forage d’eau - ENCACI',
     m: 'Forage et puits à Abidjan : étude des besoins en eau, réalisation, pose de la pompe et raccordement. Foreur et puisatier ENCACI partout en Côte d’Ivoire.',
     h1: 'Foreur et puisatier à Abidjan : forage et puits d’eau',
