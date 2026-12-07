@@ -8,6 +8,7 @@ import frigoristeImg from '@/assets/specialty-frigoriste-climaticien.jpg';
 import betonnierImg from '@/assets/specialty-betonnier.jpg';
 import solaireImg from '@/assets/specialty-installateur-solaire.jpg';
 import courantFaibleImg from '@/assets/specialty-courant-faible.jpg';
+import ventilationImg from '@/assets/specialty-ventilation.jpg';
 import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
@@ -417,8 +418,8 @@ export const newSpecialtiesA: TradeDef[] = [
     rel: [['second-oeuvre', 'courant-faible', 'Courant faible'], ['second-oeuvre', 'electricite', 'Électricité'], ['notre-specialite', 'electricite-du-batiment', 'Électricien du bâtiment']],
   },
   {
-    id: 'installateur-ventilation', title: 'Installateur de ventilation', role: 'Installateur de ventilation', kw: 'de ventilation', img: technical,
-    alt: 'Technicien installant des conduits de ventilation dans un bâtiment à Abidjan',
+    id: 'installateur-ventilation', title: 'Installateur de ventilation', role: 'Installateur de ventilation', kw: 'de ventilation', img: ventilationImg,
+    alt: 'Installateur de ventilation à Abidjan vissant un caisson de VMC raccordé à des gaines isolées en plafond',
     t: 'Installateur de ventilation à Abidjan | VMC, extraction - ENCACI',
     m: 'Installateur de ventilation à Abidjan : VMC, extraction de cuisine et sanitaires, gaines et bouches pour un air sain. Étude et pose en Côte d’Ivoire.',
     h1: 'Installateur de ventilation à Abidjan : VMC et extraction d’air',
