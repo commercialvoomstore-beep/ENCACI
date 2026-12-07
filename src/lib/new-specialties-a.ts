@@ -6,6 +6,7 @@ import paveurVrdImg from '@/assets/specialty-paveur-vrd.jpg';
 import couvreurTolierImg from '@/assets/specialty-couvreur-tolier.jpg';
 import frigoristeImg from '@/assets/specialty-frigoriste-climaticien.jpg';
 import betonnierImg from '@/assets/specialty-betonnier.jpg';
+import solaireImg from '@/assets/specialty-installateur-solaire.jpg';
 import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
@@ -349,8 +350,8 @@ export const newSpecialtiesA: TradeDef[] = [
     rel: [['second-oeuvre', 'climatisation-et-ventilation', 'Climatisation et ventilation'], ['second-oeuvre', 'electricite', 'Électricité'], ['services-complementaires', 'entretien-et-maintenance', 'Entretien et maintenance']],
   },
   {
-    id: 'installateur-solaire', title: 'Installateur solaire', role: 'Installateur solaire', kw: 'd’installation solaire', img: technical,
-    alt: 'Installateur solaire ENCACI raccordant des équipements électriques à Abidjan',
+    id: 'installateur-solaire', title: 'Installateur solaire', role: 'Installateur solaire', kw: 'd’installation solaire', img: solaireImg,
+    alt: 'Installateur solaire à Abidjan fixant des panneaux photovoltaïques sur un toit-terrasse, avec onduleur et câblage en arrière-plan',
     t: 'Installateur solaire à Abidjan | Panneaux et onduleurs - ENCACI',
     m: 'Installateur solaire à Abidjan : panneaux photovoltaïques, onduleurs et batteries pour villas, immeubles et bureaux. Étude et pose en Côte d’Ivoire. Devis.',
     h1: 'Installateur solaire à Abidjan : panneaux, onduleurs et batteries',
