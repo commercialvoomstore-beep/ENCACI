@@ -9,6 +9,7 @@ import betonnierImg from '@/assets/specialty-betonnier.jpg';
 import solaireImg from '@/assets/specialty-installateur-solaire.jpg';
 import courantFaibleImg from '@/assets/specialty-courant-faible.jpg';
 import ventilationImg from '@/assets/specialty-ventilation.jpg';
+import alarmeImg from '@/assets/specialty-alarme-videosurveillance.jpg';
 import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
@@ -517,8 +518,8 @@ export const newSpecialtiesA: TradeDef[] = [
     rel: [['second-oeuvre', 'cloisons-et-faux-plafonds', 'Cloisons et faux plafonds'], ['notre-specialite', 'plaquisterie', 'Plaquiste'], ['finitions', 'peinture', 'Peinture']],
   },
   {
-    id: 'installateur-alarme-videosurveillance', title: 'Installateur d’alarme et de vidéosurveillance', role: 'Installateur d’alarme et de vidéosurveillance', kw: 'd’alarme et de vidéosurveillance', img: servicesComp,
-    alt: 'Technicien ENCACI installant un système de sécurité dans un logement à Abidjan',
+    id: 'installateur-alarme-videosurveillance', title: 'Installateur d’alarme et de vidéosurveillance', role: 'Installateur d’alarme et de vidéosurveillance', kw: 'd’alarme et de vidéosurveillance', img: alarmeImg,
+    alt: 'Installateur de vidéosurveillance à Abidjan fixant une caméra extérieure, avec centrale d’alarme, sirène et enregistreur réseau',
     t: 'Vidéosurveillance et alarme à Abidjan | Installation - ENCACI',
     m: 'Installation d’alarme et de vidéosurveillance à Abidjan : caméras, enregistreur, détecteurs et contrôle d’accès pour villas, bureaux et commerces en Côte d’Ivoire.',
     h1: 'Installateur d’alarme et de vidéosurveillance à Abidjan',
