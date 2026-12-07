@@ -12,8 +12,8 @@ import soudeurImg from '@/assets/specialty-soudeur-metallier.jpg';
 import portailImg from '@/assets/specialty-portail-automatique.jpg';
 import pavesImg from '@/assets/specialty-poseur-paves.jpg';
 import paysagisteImg from '@/assets/specialty-paysagiste.jpg';
+import piscinisteImg from '@/assets/specialty-pisciniste.jpg';
 import peinture from '@/assets/peinture-specialty.png';
-import plomberie from '@/assets/plomberie-specialty.jpg';
 
 // Finitions, extérieur et études / conduite de chantier.
 export const newSpecialtiesB: TradeDef[] = [
@@ -282,8 +282,8 @@ export const newSpecialtiesB: TradeDef[] = [
     rel: [['exterieur-et-vrd', 'amenagement-exterieur', 'Aménagement extérieur'], ['exterieur-et-vrd', 'eclairage-exterieur', 'Éclairage extérieur'], ['exterieur-et-vrd', 'piscine', 'Piscine']],
   },
   {
-    id: 'pisciniste', title: 'Pisciniste', role: 'Pisciniste', kw: 'de piscine', img: plomberie,
-    alt: 'Réseaux hydrauliques et raccords de filtration pour une piscine à Abidjan',
+    id: 'pisciniste', title: 'Pisciniste', role: 'Pisciniste', kw: 'de piscine', img: piscinisteImg,
+    alt: 'Pisciniste en tenue bleue réglant la pompe et le filtre à sable d’une piscine devant une villa à Abidjan',
     t: 'Pisciniste à Abidjan | Construction de piscine - ENCACI',
     m: 'Pisciniste à Abidjan : construction de piscine en béton, étanchéité, filtration, local technique et plage. Étude et réalisation partout en Côte d’Ivoire.',
     h1: 'Pisciniste à Abidjan : construction, étanchéité et filtration de piscine',
