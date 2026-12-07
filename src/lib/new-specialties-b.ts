@@ -10,6 +10,7 @@ import vitrerie from '@/assets/vitrerie-specialty.jpg';
 import ferronnerie from '@/assets/ferronnerie-specialty.png';
 import soudeurImg from '@/assets/specialty-soudeur-metallier.jpg';
 import portailImg from '@/assets/specialty-portail-automatique.jpg';
+import pavesImg from '@/assets/specialty-poseur-paves.jpg';
 import peinture from '@/assets/peinture-specialty.png';
 import plomberie from '@/assets/plomberie-specialty.jpg';
 
@@ -379,8 +380,8 @@ export const newSpecialtiesB: TradeDef[] = [
     rel: [['exterieur-et-vrd', 'cloture-et-portail', 'Clôture et portail'], ['second-oeuvre', 'ferronnerie-serrurerie', 'Ferronnerie et serrurerie'], ['second-oeuvre', 'courant-faible', 'Courant faible']],
   },
   {
-    id: 'poseur-paves', title: 'Poseur de pavés', role: 'Poseur de pavés', kw: 'de pavage', img: extVrd,
-    alt: 'Cour pavée en pavés autobloquants et allée aménagée à Abidjan',
+    id: 'poseur-paves', title: 'Poseur de pavés', role: 'Poseur de pavés', kw: 'de pavage', img: pavesImg,
+    alt: 'Poseurs de pavés autobloquants gris et rouges en gilets et casques jaunes sur une voirie d’un quartier résidentiel d’Abidjan',
     t: 'Poseur de pavés à Abidjan | Pavés autobloquants - ENCACI',
     m: 'Poseur de pavés à Abidjan : cours, allées, parkings et terrasses en pavés autobloquants, avec fondation compactée et bordures. Pavage en Côte d’Ivoire.',
     h1: 'Poseur de pavés à Abidjan : cours, allées et terrasses en pavés autobloquants',
