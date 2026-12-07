@@ -15,6 +15,7 @@ import piscinisteImg from '@/assets/specialty-pisciniste.jpg';
 import cuisinisteImg from '@/assets/specialty-cuisiniste-agenceur.jpg';
 import revetementsImg from '@/assets/specialty-revetements-sol.jpg';
 import geometreImg from '@/assets/specialty-geometre-topographe.jpg';
+import dessinateurImg from '@/assets/specialty-dessinateur-projeteur.jpg';
 import peinture from '@/assets/peinture-specialty.png';
 
 // Finitions, extérieur et études / conduite de chantier.
@@ -482,8 +483,8 @@ export const newSpecialtiesB: TradeDef[] = [
     rel: [['etudes-et-preparation', 'leve-topographique-et-bornage', 'Levé topographique et bornage'], ['etudes-et-preparation', 'demarches-administratives', 'Démarches administratives'], ['gros-oeuvre', 'terrassement', 'Terrassement']],
   },
   {
-    id: 'dessinateur-projeteur', title: 'Dessinateur-projeteur', role: 'Dessinateur-projeteur', kw: 'de plans techniques', img: study,
-    alt: 'Plans techniques déroulés devant un bâtiment en béton armé en construction à Abidjan',
+    id: 'dessinateur-projeteur', title: 'Dessinateur-projeteur', role: 'Dessinateur-projeteur', kw: 'de plans techniques', img: dessinateurImg,
+    alt: 'Dessinateur-projeteur traçant un plan d’architecture sur une table avec maquette d’immeuble, échantillons de matériaux et modélisation 3D dans un bureau d’études à Abidjan',
     t: 'Dessinateur-projeteur à Abidjan | Plans 2D et 3D - ENCACI',
     m: 'Dessinateur-projeteur à Abidjan : plans d’architecture, d’exécution, de réseaux et maquettes 3D pour permis de construire et chantiers en Côte d’Ivoire.',
     h1: 'Dessinateur-projeteur à Abidjan : plans d’architecture et d’exécution',
