@@ -4,6 +4,7 @@ import conducteurImg from '@/assets/specialty-conducteur-engins.jpg';
 import foreurImg from '@/assets/specialty-foreur-puisatier.jpg';
 import paveurVrdImg from '@/assets/specialty-paveur-vrd.jpg';
 import couvreurTolierImg from '@/assets/specialty-couvreur-tolier.jpg';
+import frigoristeImg from '@/assets/specialty-frigoriste-climaticien.jpg';
 import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
@@ -314,8 +315,8 @@ export const newSpecialtiesA: TradeDef[] = [
     rel: [['gros-oeuvre', 'assainissement', 'Assainissement'], ['exterieur-et-vrd', 'voirie-et-reseaux-divers', 'Voirie et réseaux divers'], ['notre-specialite', 'maconnerie', 'Maçon']],
   },
   {
-    id: 'frigoriste-climaticien', title: 'Frigoriste et climaticien', role: 'Frigoriste / climaticien', kw: 'de climatisation', img: technical,
-    alt: 'Frigoriste ENCACI installant des liaisons frigorifiques de climatisation à Abidjan',
+    id: 'frigoriste-climaticien', title: 'Frigoriste et climaticien', role: 'Frigoriste / climaticien', kw: 'de climatisation', img: frigoristeImg,
+    alt: 'Frigoriste et climaticien à Abidjan : entretien d’un split mural, manomètres et pompe à vide posés sur l’établi',
     t: 'Frigoriste et climaticien à Abidjan | Climatisation - ENCACI',
     m: 'Frigoriste à Abidjan : installation, pré-installation et entretien de climatiseurs, split et gainables, avec liaisons frigorifiques soignées. Devis en Côte d’Ivoire.',
     h1: 'Frigoriste et climaticien à Abidjan : installation de climatisation',
