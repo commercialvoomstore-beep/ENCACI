@@ -2,6 +2,7 @@ import type { TradeDef } from './new-specialties-types';
 import structure from '@/assets/ecaci-structure.jpg';
 import conducteurImg from '@/assets/specialty-conducteur-engins.jpg';
 import foreurImg from '@/assets/specialty-foreur-puisatier.jpg';
+import paveurVrdImg from '@/assets/specialty-paveur-vrd.jpg';
 import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
@@ -114,8 +115,8 @@ export const newSpecialtiesA: TradeDef[] = [
     rel: [['gros-oeuvre', 'citerne-forage-chateau-eau', 'Citerne, forage et château d’eau'], ['second-oeuvre', 'plomberie', 'Plomberie'], ['gros-oeuvre', 'assainissement', 'Assainissement']],
   },
   {
-    id: 'paveur-vrd', title: 'Paveur VRD', role: 'Paveur VRD', kw: 'de voirie et réseaux divers', img: extVrd,
-    alt: 'Équipe de paveurs réalisant une voirie en pavés et des réseaux enterrés à Abidjan',
+    id: 'paveur-vrd', title: 'Paveur VRD', role: 'Paveur VRD', kw: 'de voirie et réseaux divers', img: paveurVrdImg,
+    alt: 'Paveur VRD à Abidjan posant des pavés sur une voirie, avec compacteur, caniveau à grille, regard et réseaux enterrés',
     t: 'Paveur VRD à Abidjan | Voirie, parking, réseaux - ENCACI',
     m: 'Paveur VRD à Abidjan : plateformes, voirie, parkings et réseaux enterrés. Voirie et réseaux divers pour villas et immeubles partout en Côte d’Ivoire.',
     h1: 'Paveur VRD à Abidjan : voirie, parkings et réseaux divers',
