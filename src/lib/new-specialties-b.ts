@@ -5,7 +5,6 @@ import structure from '@/assets/ecaci-structure.jpg';
 import hero from '@/assets/hero-ecaci.jpg';
 import slide3 from '@/assets/ecaci-hero-slide-3.jpg';
 import extVrd from '@/assets/exterieur-vrd-service.png';
-import carrelage from '@/assets/carrelage-specialty.jpg';
 import vitrerie from '@/assets/vitrerie-specialty.jpg';
 import ferronnerie from '@/assets/ferronnerie-specialty.png';
 import soudeurImg from '@/assets/specialty-soudeur-metallier.jpg';
@@ -14,6 +13,7 @@ import pavesImg from '@/assets/specialty-poseur-paves.jpg';
 import paysagisteImg from '@/assets/specialty-paysagiste.jpg';
 import piscinisteImg from '@/assets/specialty-pisciniste.jpg';
 import cuisinisteImg from '@/assets/specialty-cuisiniste-agenceur.jpg';
+import revetementsImg from '@/assets/specialty-revetements-sol.jpg';
 import peinture from '@/assets/peinture-specialty.png';
 
 // Finitions, extérieur et études / conduite de chantier.
@@ -85,8 +85,8 @@ export const newSpecialtiesB: TradeDef[] = [
     rel: [['finitions', 'revetements-sols-et-murs', 'Revêtements des sols et murs'], ['finitions', 'chape-et-ragreage', 'Chape et ragréage'], ['finitions', 'menuiserie-interieure', 'Menuiserie intérieure']],
   },
   {
-    id: 'poseur-revetements-sol', title: 'Poseur de revêtements de sol', role: 'Poseur de revêtements de sol', kw: 'de revêtement de sol', img: carrelage,
-    alt: 'Pose d’un revêtement de sol dans une pièce à Abidjan avec joints réguliers',
+    id: 'poseur-revetements-sol', title: 'Poseur de revêtements de sol', role: 'Poseur de revêtements de sol', kw: 'de revêtement de sol', img: revetementsImg,
+    alt: 'Poseur déroulant un revêtement de sol en vinyle gris en rouleau dans le hall vitré d’un bâtiment de bureaux à Abidjan',
     t: 'Revêtements de sol à Abidjan | Vinyle, moquette - ENCACI',
     m: 'Poseur de revêtements de sol à Abidjan : vinyle, PVC, moquette, dalles et résine pour bureaux, commerces et logements. Pose soignée en Côte d’Ivoire.',
     h1: 'Poseur de revêtements de sol à Abidjan : vinyle, moquette et dalles',
