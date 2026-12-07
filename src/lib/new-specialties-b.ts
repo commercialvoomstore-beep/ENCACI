@@ -13,6 +13,7 @@ import portailImg from '@/assets/specialty-portail-automatique.jpg';
 import pavesImg from '@/assets/specialty-poseur-paves.jpg';
 import paysagisteImg from '@/assets/specialty-paysagiste.jpg';
 import piscinisteImg from '@/assets/specialty-pisciniste.jpg';
+import cuisinisteImg from '@/assets/specialty-cuisiniste-agenceur.jpg';
 import peinture from '@/assets/peinture-specialty.png';
 
 // Finitions, extérieur et études / conduite de chantier.
@@ -183,8 +184,8 @@ export const newSpecialtiesB: TradeDef[] = [
     rel: [['finitions', 'amenagement-interieur', 'Aménagement intérieur'], ['finitions', 'ameublement-et-decoration-finale', 'Ameublement et décoration finale'], ['finitions', 'peinture', 'Peinture']],
   },
   {
-    id: 'cuisiniste-agenceur', title: 'Cuisiniste et agenceur', role: 'Cuisiniste / agenceur', kw: 'de cuisine ou de dressing', img: interior,
-    alt: 'Cuisine ouverte agencée sur mesure avec îlot et rangements dans une villa à Abidjan',
+    id: 'cuisiniste-agenceur', title: 'Cuisiniste et agenceur', role: 'Cuisiniste / agenceur', kw: 'de cuisine ou de dressing', img: cuisinisteImg,
+    alt: 'Agenceur mesurant un tiroir de cuisine sur mesure avec une cliente, dressing et plan de travail en granit noir dans une villa à Abidjan',
     t: 'Cuisiniste et agenceur à Abidjan | Cuisine, dressing - ENCACI',
     m: 'Cuisiniste et agenceur à Abidjan : cuisines, dressings et placards sur mesure, plans de travail et équipements installés avec soin partout en Côte d’Ivoire.',
     h1: 'Cuisiniste et agenceur à Abidjan : cuisines, dressings et placards sur mesure',
