@@ -5,6 +5,7 @@ import foreurImg from '@/assets/specialty-foreur-puisatier.jpg';
 import paveurVrdImg from '@/assets/specialty-paveur-vrd.jpg';
 import couvreurTolierImg from '@/assets/specialty-couvreur-tolier.jpg';
 import frigoristeImg from '@/assets/specialty-frigoriste-climaticien.jpg';
+import betonnierImg from '@/assets/specialty-betonnier.jpg';
 import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
@@ -249,8 +250,8 @@ export const newSpecialtiesA: TradeDef[] = [
     rel: [['gros-oeuvre', 'planchers-et-escaliers', 'Planchers et escaliers béton'], ['gros-oeuvre', 'ossature-beton-arme', 'Ossature béton armé'], ['notre-specialite', 'coffreur-boiseur', 'Coffreur-boiseur']],
   },
   {
-    id: 'betonnier', title: 'Bétonnier', role: 'Bétonnier', kw: 'de béton coulé', img: slide2,
-    alt: 'Équipe de bétonniers et maçons coulant et réglant le béton sur un chantier à Abidjan',
+    id: 'betonnier', title: 'Bétonnier', role: 'Bétonnier', kw: 'de béton coulé', img: betonnierImg,
+    alt: 'Bétonniers à Abidjan coulant une dalle : camion malaxeur, vibrage du béton à l’aiguille et règle de réglage sur le ferraillage',
     t: 'Bétonnier à Abidjan | Coulage et vibrage du béton - ENCACI',
     m: 'Bétonnier à Abidjan : dosage, coulage, vibrage et cure du béton pour fondations, poteaux et dalles. ENCACI intervient partout en Côte d’Ivoire. Devis.',
     h1: 'Bétonnier à Abidjan : coulage, vibrage et cure du béton',
