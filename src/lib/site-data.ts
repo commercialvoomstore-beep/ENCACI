@@ -17,7 +17,7 @@ import etancheiteSpecialty from '@/assets/etancheite-specialty.jpg';
 import vitrerieSpecialty from '@/assets/vitrerie-specialty.jpg';
 import plaquisterieSpecialty from '@/assets/plaquisterie-specialty.jpg';
 import carrelageSpecialty from '@/assets/carrelage-specialty.jpg';
-import platrerieSpecialty from '@/assets/platrerie-specialty.png';
+import platrerieSpecialty from '@/assets/specialty-platrier.jpg';
 import ferraillageSpecialty from '@/assets/ferraillage-specialty.jpg';
 import maconnerieSpecialty from '@/assets/specialty-macon.jpg';
 import ferronnerieSpecialty from '@/assets/specialty-ferronnier.jpg';

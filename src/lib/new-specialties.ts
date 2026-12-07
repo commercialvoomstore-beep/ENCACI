@@ -43,5 +43,6 @@ export const newSpecialtyLinks: Record<string, [string, string, string][]> = Obj
 // Texte alternatif descriptif des images (référencement Google Images).
 export const newSpecialtyAlt: Record<string, string> = {
   ...Object.fromEntries(defs.map(d => [d.id, d.alt])),
+  'platrerie-faux-plafonds': 'Plâtrier à Abidjan lissant un plafond en plâtre avec rosace et moulures dans une maison en construction',
   ferronnerie: 'Ferronnier à Abidjan meulant un cadre de portail en fer forgé dans un atelier de ferronnerie',
 };
