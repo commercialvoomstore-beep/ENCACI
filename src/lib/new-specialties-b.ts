@@ -11,6 +11,7 @@ import ferronnerie from '@/assets/ferronnerie-specialty.png';
 import soudeurImg from '@/assets/specialty-soudeur-metallier.jpg';
 import portailImg from '@/assets/specialty-portail-automatique.jpg';
 import pavesImg from '@/assets/specialty-poseur-paves.jpg';
+import paysagisteImg from '@/assets/specialty-paysagiste.jpg';
 import peinture from '@/assets/peinture-specialty.png';
 import plomberie from '@/assets/plomberie-specialty.jpg';
 
@@ -248,8 +249,8 @@ export const newSpecialtiesB: TradeDef[] = [
     rel: [['second-oeuvre', 'vitrerie-et-aluminium', 'Vitrerie et aluminium'], ['gros-oeuvre', 'menuiserie-exterieure', 'Menuiserie extérieure'], ['notre-specialite', 'vitrerie-miroiterie', 'Vitrier']],
   },
   {
-    id: 'paysagiste', title: 'Paysagiste', role: 'Paysagiste', kw: 'de paysagisme', img: extVrd,
-    alt: 'Allée pavée bordée de plantations et d’éclairage extérieur à Abidjan',
+    id: 'paysagiste', title: 'Paysagiste', role: 'Paysagiste', kw: 'de paysagisme', img: paysagisteImg,
+    alt: 'Paysagiste en tenue verte plantant un arbuste dans le jardin d’une villa moderne avec pelouse et massifs fleuris à Abidjan',
     t: 'Paysagiste à Abidjan | Jardin, espaces verts - ENCACI',
     m: 'Paysagiste à Abidjan : création de jardins, gazon, haies, arbres, allées et terrasses adaptés au climat tropical. Aménagement extérieur en Côte d’Ivoire.',
     h1: 'Paysagiste à Abidjan : jardins, espaces verts et aménagements extérieurs',
