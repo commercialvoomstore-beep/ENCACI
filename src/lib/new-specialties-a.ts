@@ -7,6 +7,7 @@ import couvreurTolierImg from '@/assets/specialty-couvreur-tolier.jpg';
 import frigoristeImg from '@/assets/specialty-frigoriste-climaticien.jpg';
 import betonnierImg from '@/assets/specialty-betonnier.jpg';
 import solaireImg from '@/assets/specialty-installateur-solaire.jpg';
+import courantFaibleImg from '@/assets/specialty-courant-faible.jpg';
 import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
@@ -383,8 +384,8 @@ export const newSpecialtiesA: TradeDef[] = [
     rel: [['second-oeuvre', 'energie-solaire-et-secours', 'Énergie solaire et secours'], ['second-oeuvre', 'chauffe-eau-solaire', 'Chauffe-eau solaire'], ['second-oeuvre', 'electricite', 'Électricité']],
   },
   {
-    id: 'electricien-courant-faible', title: 'Électricien courant faible', role: 'Électricien courant faible', kw: 'de courant faible', img: servicesComp,
-    alt: 'Technicien courant faible ENCACI vérifiant une installation réseau dans un appartement à Abidjan',
+    id: 'electricien-courant-faible', title: 'Électricien courant faible', role: 'Électricien courant faible', kw: 'de courant faible', img: courantFaibleImg,
+    alt: 'Électricien courant faible à Abidjan câblant un coffret de brassage réseau dans un appartement, avec interphone vidéo et testeur de câbles',
     t: 'Électricien courant faible à Abidjan | Réseau, TV - ENCACI',
     m: 'Électricien courant faible à Abidjan : câblage réseau RJ45, Wi-Fi, TV, interphone et baie de brassage pour villas et bureaux partout en Côte d’Ivoire.',
     h1: 'Électricien courant faible à Abidjan : réseau, Wi-Fi, TV et interphone',
