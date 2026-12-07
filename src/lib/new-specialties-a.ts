@@ -3,6 +3,7 @@ import structure from '@/assets/ecaci-structure.jpg';
 import conducteurImg from '@/assets/specialty-conducteur-engins.jpg';
 import foreurImg from '@/assets/specialty-foreur-puisatier.jpg';
 import paveurVrdImg from '@/assets/specialty-paveur-vrd.jpg';
+import couvreurTolierImg from '@/assets/specialty-couvreur-tolier.jpg';
 import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
@@ -148,8 +149,8 @@ export const newSpecialtiesA: TradeDef[] = [
     rel: [['exterieur-et-vrd', 'voirie-et-reseaux-divers', 'Voirie et réseaux divers'], ['exterieur-et-vrd', 'amenagement-exterieur', 'Aménagement extérieur'], ['gros-oeuvre', 'assainissement', 'Assainissement']],
   },
   {
-    id: 'couvreur-tolier', title: 'Couvreur-tôlier', role: 'Couvreur-tôlier', kw: 'de couverture en tôle', img: etancheite,
-    alt: 'Couvreur-tôlier ENCACI posant une couverture en tôle sur une toiture à Abidjan',
+    id: 'couvreur-tolier', title: 'Couvreur-tôlier', role: 'Couvreur-tôlier', kw: 'de couverture en tôle', img: couvreurTolierImg,
+    alt: 'Couvreur-tôlier à Abidjan vissant une toiture en tôle nervurée, avec gouttière et descente d’eau pluviale en zinc',
     t: 'Couvreur-tôlier à Abidjan | Toiture en tôle - ENCACI',
     m: 'Couvreur-tôlier à Abidjan : pose de tôles, bardage, faîtage et gouttières. Toitures étanches et solides partout en Côte d’Ivoire. Demandez votre devis.',
     h1: 'Couvreur-tôlier à Abidjan : toiture en tôle et gouttières',
