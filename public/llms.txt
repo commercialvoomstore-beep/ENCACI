@@ -118,6 +118,3 @@
 - [Chef de chantier et conducteur de travaux à Abidjan](https://www.encaci.ci/notre-specialite/chef-de-chantier)
 - [Géomètre-topographe à Abidjan](https://www.encaci.ci/notre-specialite/geometre-topographe)
 - [Dessinateur-projeteur à Abidjan](https://www.encaci.ci/notre-specialite/dessinateur-projeteur)
-- [Métreur et économiste de la construction à Abidjan](https://www.encaci.ci/notre-specialite/metreur-economiste)
-- [Ingénieur structure à Abidjan](https://www.encaci.ci/notre-specialite/ingenieur-structure)
-- [Technicien sécurité chantier à Abidjan](https://www.encaci.ci/notre-specialite/technicien-securite-chantier)
