@@ -8,6 +8,7 @@ import extVrd from '@/assets/exterieur-vrd-service.png';
 import carrelage from '@/assets/carrelage-specialty.jpg';
 import vitrerie from '@/assets/vitrerie-specialty.jpg';
 import ferronnerie from '@/assets/ferronnerie-specialty.png';
+import soudeurImg from '@/assets/specialty-soudeur-metallier.jpg';
 import peinture from '@/assets/peinture-specialty.png';
 import plomberie from '@/assets/plomberie-specialty.jpg';
 
@@ -311,8 +312,8 @@ export const newSpecialtiesB: TradeDef[] = [
     rel: [['exterieur-et-vrd', 'piscine', 'Piscine'], ['gros-oeuvre', 'etancheite', 'Étanchéité'], ['exterieur-et-vrd', 'eclairage-exterieur', 'Éclairage extérieur']],
   },
   {
-    id: 'soudeur-metallier', title: 'Soudeur et métallier', role: 'Soudeur / métallier', kw: 'de soudure et métallerie', img: ferronnerie,
-    alt: 'Soudeur-métallier fabriquant un garde-corps et un portail métallique à Abidjan',
+    id: 'soudeur-metallier', title: 'Soudeur et métallier', role: 'Soudeur / métallier', kw: 'de soudure et métallerie', img: soudeurImg,
+    alt: 'Soudeur-métallier en masque et gants de protection soudant des profilés en acier à l’arc, avec étincelles, en atelier',
     t: 'Soudeur et métallier à Abidjan | Structures métalliques - ENCACI',
     m: 'Soudeur-métallier à Abidjan : structures, escaliers, garde-corps, auvents et charpentes métalliques fabriqués et posés avec soudures contrôlées en Côte d’Ivoire.',
     h1: 'Soudeur et métallier à Abidjan : structures, escaliers et auvents en métal',
