@@ -14,6 +14,7 @@ import paysagisteImg from '@/assets/specialty-paysagiste.jpg';
 import piscinisteImg from '@/assets/specialty-pisciniste.jpg';
 import cuisinisteImg from '@/assets/specialty-cuisiniste-agenceur.jpg';
 import revetementsImg from '@/assets/specialty-revetements-sol.jpg';
+import geometreImg from '@/assets/specialty-geometre-topographe.jpg';
 import peinture from '@/assets/peinture-specialty.png';
 
 // Finitions, extérieur et études / conduite de chantier.
@@ -448,8 +449,8 @@ export const newSpecialtiesB: TradeDef[] = [
     rel: [['etudes-et-preparation', 'maitrise-oeuvre-et-suivi', 'Maîtrise d’œuvre et suivi de chantier'], ['etudes-et-preparation', 'coordination-securite', 'Coordination sécurité'], ['finitions', 'reception-et-livraison', 'Réception et livraison']],
   },
   {
-    id: 'geometre-topographe', title: 'Géomètre-topographe', role: 'Géomètre-topographe', kw: 'de levé topographique', img: study,
-    alt: 'Ingénieur consultant un plan de parcelle devant un bâtiment en construction à Abidjan',
+    id: 'geometre-topographe', title: 'Géomètre-topographe', role: 'Géomètre-topographe', kw: 'de levé topographique', img: geometreImg,
+    alt: 'Géomètre-topographe réglant un tachéomètre sur trépied, avec un collègue au GPS et un autre sur ordinateur, sur un terrain à bâtir à Abidjan',
     t: 'Géomètre-topographe à Abidjan | Levé et bornage - ENCACI',
     m: 'Géomètre-topographe à Abidjan : levé topographique, bornage, plan de masse et implantation de bâtiment. Mesures précises partout en Côte d’Ivoire. Devis.',
     h1: 'Géomètre-topographe à Abidjan : levé, bornage et implantation',
