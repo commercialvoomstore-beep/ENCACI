@@ -9,6 +9,7 @@ import carrelage from '@/assets/carrelage-specialty.jpg';
 import vitrerie from '@/assets/vitrerie-specialty.jpg';
 import ferronnerie from '@/assets/ferronnerie-specialty.png';
 import soudeurImg from '@/assets/specialty-soudeur-metallier.jpg';
+import portailImg from '@/assets/specialty-portail-automatique.jpg';
 import peinture from '@/assets/peinture-specialty.png';
 import plomberie from '@/assets/plomberie-specialty.jpg';
 
@@ -345,8 +346,8 @@ export const newSpecialtiesB: TradeDef[] = [
     rel: [['second-oeuvre', 'ferronnerie-serrurerie', 'Ferronnerie, serrurerie et portails'], ['exterieur-et-vrd', 'cloture-et-portail', 'Clôture et portail'], ['notre-specialite', 'ferronnerie', 'Ferronnier']],
   },
   {
-    id: 'poseur-portails-automatiques', title: 'Poseur de portails automatiques', role: 'Poseur de portails automatiques', kw: 'de portail automatique', img: ferronnerie,
-    alt: 'Portail métallique coulissant motorisé à l’entrée d’une villa à Abidjan',
+    id: 'poseur-portails-automatiques', title: 'Poseur de portails automatiques', role: 'Poseur de portails automatiques', kw: 'de portail automatique', img: portailImg,
+    alt: 'Portail coulissant motorisé en aluminium noir avec motif d’arbre, télécommande, interphone et gyrophare à l’entrée d’une villa à Abidjan',
     t: 'Portail automatique à Abidjan | Pose et motorisation - ENCACI',
     m: 'Pose de portails automatiques à Abidjan : portail battant ou coulissant motorisé, télécommande, interphone et sécurité. Installation en Côte d’Ivoire. Devis.',
     h1: 'Portail automatique à Abidjan : pose, motorisation et télécommande',
