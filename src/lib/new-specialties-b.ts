@@ -1,4 +1,5 @@
 import type { TradeDef } from './new-specialties-types';
+import marbreImg from '@/assets/specialty-marbre-granit.jpg';
 import interior from '@/assets/ecaci-interior.jpg';
 import study from '@/assets/ecaci-study.jpg';
 import structure from '@/assets/ecaci-structure.jpg';
@@ -21,8 +22,8 @@ import peinture from '@/assets/peinture-specialty.png';
 // Finitions, extérieur et études / conduite de chantier.
 export const newSpecialtiesB: TradeDef[] = [
   {
-    id: 'poseur-marbre-granit', title: 'Poseur de marbre et granit', role: 'Poseur de marbre / granit', kw: 'de pose de marbre ou de granit', img: interior,
-    alt: 'Sol en marbre poli dans un séjour lumineux d’une villa à Abidjan',
+    id: 'poseur-marbre-granit', title: 'Poseur de marbre et granit', role: 'Poseur de marbre / granit', kw: 'de pose de marbre ou de granit', img: marbreImg,
+    alt: 'Poseur de marbre à Abidjan posant un sol en grandes dalles, avec escalier en marbre noir et plan de travail en granit poli',
     t: 'Poseur de marbre et granit à Abidjan | Sols, escaliers - ENCACI',
     m: 'Poseur de marbre et granit à Abidjan : sols, escaliers, plans de travail et seuils posés avec précision. Finitions haut de gamme partout en Côte d’Ivoire.',
     h1: 'Poseur de marbre et de granit à Abidjan : sols, escaliers et plans de travail',
