@@ -20,7 +20,7 @@ import carrelageSpecialty from '@/assets/carrelage-specialty.jpg';
 import platrerieSpecialty from '@/assets/platrerie-specialty.png';
 import ferraillageSpecialty from '@/assets/ferraillage-specialty.jpg';
 import maconnerieSpecialty from '@/assets/specialty-macon.jpg';
-import ferronnerieSpecialty from '@/assets/ferronnerie-specialty.png';
+import ferronnerieSpecialty from '@/assets/specialty-ferronnier.jpg';
 import peintureSpecialty from '@/assets/peinture-specialty.png';
 import coffreurBoiseurSpecialty from '@/assets/coffreur-boiseur-specialty.jpg';
 import { newSpecialtyList } from './new-specialties';

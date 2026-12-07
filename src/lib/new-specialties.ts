@@ -41,4 +41,7 @@ export const newSpecialtyMeta: Record<string, { title: string; description: stri
 export const newSpecialtyLinks: Record<string, [string, string, string][]> = Object.fromEntries(defs.map(d => [d.id, d.rel]));
 
 // Texte alternatif descriptif des images (référencement Google Images).
-export const newSpecialtyAlt: Record<string, string> = Object.fromEntries(defs.map(d => [d.id, d.alt]));
+export const newSpecialtyAlt: Record<string, string> = {
+  ...Object.fromEntries(defs.map(d => [d.id, d.alt])),
+  ferronnerie: 'Ferronnier à Abidjan meulant un cadre de portail en fer forgé dans un atelier de ferronnerie',
+};
