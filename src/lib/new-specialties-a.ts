@@ -1,5 +1,6 @@
 import type { TradeDef } from './new-specialties-types';
 import structure from '@/assets/ecaci-structure.jpg';
+import conducteurImg from '@/assets/specialty-conducteur-engins.jpg';
 import terrassierImg from '@/assets/specialty-terrassier.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
@@ -46,8 +47,8 @@ export const newSpecialtiesA: TradeDef[] = [
     rel: [['gros-oeuvre', 'terrassement', 'Terrassement et nivellement'], ['etudes-et-preparation', 'leve-topographique-et-bornage', 'Levé topographique et bornage'], ['services-complementaires', 'location-engins', 'Location d’engins']],
   },
   {
-    id: 'conducteur-d-engins', title: 'Conducteur d’engins', role: 'Conducteur d’engins de chantier', kw: 'avec conducteur d’engins', img: extVrd,
-    alt: 'Conducteur d’engins et équipe de voirie sur un chantier de VRD à Abidjan',
+    id: 'conducteur-d-engins', title: 'Conducteur d’engins', role: 'Conducteur d’engins de chantier', kw: 'avec conducteur d’engins', img: conducteurImg,
+    alt: 'Conducteur d’engins de chantier à Abidjan à bord d’une pelle mécanique, avec camion benne et niveleuse sur un terrassement',
     t: 'Conducteur d’engins à Abidjan | Pelle, chargeuse - ENCACI',
     m: 'Conducteur d’engins de chantier à Abidjan : pelle, chargeuse, niveleuse pour terrassement, démolition et VRD. ENCACI intervient en Côte d’Ivoire. Demandez un devis.',
     h1: 'Conducteur d’engins de chantier à Abidjan : pelle, chargeuse, niveleuse',
