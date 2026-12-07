@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as ElectricienAbidjanRouteImport } from './routes/electricien-abidjan'
 import { Route as QuiSommesNousRouteImport } from './routes/qui-sommes-nous'
 import { Route as NotreSpecialiteIndexRouteImport } from './routes/notre-specialite.index'
 import { Route as NotreSpecialiteIdRouteImport } from './routes/notre-specialite.$id'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const ContactsRoute = ContactsRouteImport.update({
   id: '/contacts',
   path: '/contacts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ElectricienAbidjanRoute = ElectricienAbidjanRouteImport.update({
+  id: '/electricien-abidjan',
+  path: '/electricien-abidjan',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QuiSommesNousRoute = QuiSommesNousRouteImport.update({
@@ -75,6 +81,7 @@ const ServicesIdItemIdRoute = ServicesIdItemIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/electricien-abidjan': typeof ElectricienAbidjanRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
   '/notre-specialite/$id': typeof NotreSpecialiteIdRoute
   '/services/$id': typeof ServicesIdRouteWithChildren
@@ -87,6 +94,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/electricien-abidjan': typeof ElectricienAbidjanRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
   '/notre-specialite/$id': typeof NotreSpecialiteIdRoute
   '/services/amenagement-terrain-terrassement': typeof ServicesAmenagementTerrainTerrassementRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contacts': typeof ContactsRoute
+  '/electricien-abidjan': typeof ElectricienAbidjanRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
   '/notre-specialite/$id': typeof NotreSpecialiteIdRoute
   '/services/$id': typeof ServicesIdRouteWithChildren
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contacts'
+    | '/electricien-abidjan'
     | '/qui-sommes-nous'
     | '/notre-specialite/$id'
     | '/services/$id'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/contacts'
+    | '/electricien-abidjan'
     | '/qui-sommes-nous'
     | '/notre-specialite/$id'
     | '/services/amenagement-terrain-terrassement'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/contacts'
+    | '/electricien-abidjan'
     | '/qui-sommes-nous'
     | '/notre-specialite/$id'
     | '/services/$id'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactsRoute: typeof ContactsRoute
+  ElectricienAbidjanRoute: typeof ElectricienAbidjanRoute
   QuiSommesNousRoute: typeof QuiSommesNousRoute
   NotreSpecialiteIdRoute: typeof NotreSpecialiteIdRoute
   ServicesIdRoute: typeof ServicesIdRouteWithChildren
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       path: '/contacts'
       fullPath: '/contacts'
       preLoaderRoute: typeof ContactsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/electricien-abidjan': {
+      id: '/electricien-abidjan'
+      path: '/electricien-abidjan'
+      fullPath: '/electricien-abidjan'
+      preLoaderRoute: typeof ElectricienAbidjanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/qui-sommes-nous': {
@@ -249,6 +269,7 @@ const ServicesIdRouteWithChildren = ServicesIdRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactsRoute: ContactsRoute,
+  ElectricienAbidjanRoute: ElectricienAbidjanRoute,
   QuiSommesNousRoute: QuiSommesNousRoute,
   NotreSpecialiteIdRoute: NotreSpecialiteIdRoute,
   ServicesIdRoute: ServicesIdRouteWithChildren,

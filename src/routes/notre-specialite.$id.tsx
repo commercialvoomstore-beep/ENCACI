@@ -149,6 +149,7 @@ function SpecialtyPage() {
           {s.scope.map((entry) => <div key={entry} className="bg-background p-6"><span className="block h-1 w-8 bg-primary" /><p className="mt-5 text-sm font-semibold leading-6">{entry}</p></div>)}
         </div>
         </>}
+        {s.id === 'electricite-du-batiment' && <p className="mt-10 leading-8 text-muted-foreground">Vous cherchez un électricien pour une installation neuve, une rénovation ou une mise en sécurité ? Consultez notre page <Link to="/electricien-abidjan" className="font-semibold text-construction underline underline-offset-4">électricien à Abidjan</Link>.</p>}
         {s.id === 'coffreur-boiseur' && <section className="mt-10">
           <h2 className="font-display text-2xl font-bold">Les métiers et travaux liés au coffrage</h2>
           <p className="mt-4 leading-8 text-muted-foreground">Le coffrage s’appuie sur une <Link to="/services/$id/$itemId" params={{ id: 'etudes-et-preparation', itemId: 'etude-structure-beton-arme' }} className="font-semibold text-construction underline underline-offset-4">étude de structure en béton armé</Link>. Il se coordonne avec le <Link to="/notre-specialite/$id" params={{ id: 'ferraillage' }} className="font-semibold text-construction underline underline-offset-4">ferraillage</Link> et la <Link to="/notre-specialite/$id" params={{ id: 'maconnerie' }} className="font-semibold text-construction underline underline-offset-4">maçonnerie</Link>.</p>
