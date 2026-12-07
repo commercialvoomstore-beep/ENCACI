@@ -1,5 +1,6 @@
 import type { TradeDef } from './new-specialties-types';
 import marbreImg from '@/assets/specialty-marbre-granit.jpg';
+import parqueteurImg from '@/assets/specialty-parqueteur.jpg';
 import interior from '@/assets/ecaci-interior.jpg';
 import study from '@/assets/ecaci-study.jpg';
 import structure from '@/assets/ecaci-structure.jpg';
@@ -55,8 +56,8 @@ export const newSpecialtiesB: TradeDef[] = [
     rel: [['finitions', 'revetements-sols-et-murs', 'Revêtements des sols et murs'], ['finitions', 'chape-et-ragreage', 'Chape et ragréage'], ['notre-specialite', 'carrelage', 'Carreleur']],
   },
   {
-    id: 'parqueteur', title: 'Parqueteur', role: 'Parqueteur', kw: 'de parquet', img: interior,
-    alt: 'Parquet et sol de finition dans un séjour d’une villa à Abidjan',
+    id: 'parqueteur', title: 'Parqueteur', role: 'Parqueteur', kw: 'de parquet', img: parqueteurImg,
+    alt: 'Parqueteur à Abidjan posant un parquet à bâton rompu, avec ponceuse à disque en arrière-plan dans un séjour',
     t: 'Parqueteur à Abidjan | Pose de parquet - ENCACI',
     m: 'Parqueteur à Abidjan : pose de parquet massif, contrecollé ou stratifié, ponçage et vitrification. Sols en bois soignés partout en Côte d’Ivoire. Devis.',
     h1: 'Parqueteur à Abidjan : pose, ponçage et finition de parquet',
