@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { ContactBand, PageIntro } from '@/components/site-shell';
 import { specialties } from '@/lib/site-data';
+import betonImg from '@/assets/beton-pret-a-l-emploi.jpg';
 
 const SITE_URL = 'https://www.encaci.ci';
 const LIST_URL = `${SITE_URL}/notre-specialite`;
@@ -18,9 +19,12 @@ export const Route = createFileRoute('/notre-specialite/')({ head: () => ({ meta
     about: { '@type': 'GeneralContractor', name: 'ENCACI', url: `${SITE_URL}/` },
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: specialties.map((s, i) => ({
-        '@type': 'ListItem', position: i + 1, name: `${s.role} à Abidjan`, url: `${LIST_URL}/${s.id}`,
-      })),
+      itemListElement: [
+        ...specialties.map((s, i) => ({
+          '@type': 'ListItem', position: i + 1, name: `${s.role} à Abidjan`, url: `${LIST_URL}/${s.id}`,
+        })),
+        { '@type': 'ListItem', position: specialties.length + 1, name: 'Béton prêt à l’emploi à Abidjan', url: `${SITE_URL}/beton-pret-a-l-emploi-abidjan` },
+      ],
     },
   }),
 }, {
@@ -47,6 +51,15 @@ function Specialites() {
           <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold uppercase tracking-wide text-construction">Découvrir ce métier <ArrowUpRight className="size-4" /></span>
         </div>
       </Link>)}
+      <Link to="/beton-pret-a-l-emploi-abidjan" className="group flex h-full flex-col border border-border bg-background">
+        <div className="aspect-[4/3] overflow-hidden"><img src={betonImg} alt="Béton prêt à l’emploi coulé par la goulotte d’un camion malaxeur à Abidjan" width={679} height={452} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+        <div className="flex flex-1 flex-col p-6">
+          <h2 className="font-display text-2xl font-bold">Béton prêt à l’emploi</h2>
+          <p className="mt-2 text-xs font-bold uppercase tracking-wide text-construction">Béton prêt à l’emploi à Abidjan</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">Les classes de béton C12/15 à C40/50, leurs résistances en N/mm² et leurs usages : fondations, dalles, poteaux et planchers.</p>
+          <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold uppercase tracking-wide text-construction">Découvrir les classes de béton <ArrowUpRight className="size-4" /></span>
+        </div>
+      </Link>
     </div></section>
     <ContactBand />
   </main>;
