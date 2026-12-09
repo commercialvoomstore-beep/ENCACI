@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BetonPretALEmploiAbidjanRouteImport } from './routes/beton-pret-a-l-emploi-abidjan'
 import { Route as ContactsRouteImport } from './routes/contacts'
 import { Route as ElectricienAbidjanRouteImport } from './routes/electricien-abidjan'
 import { Route as QuiSommesNousRouteImport } from './routes/qui-sommes-nous'
@@ -26,6 +27,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BetonPretALEmploiAbidjanRoute =
+  BetonPretALEmploiAbidjanRouteImport.update({
+    id: '/beton-pret-a-l-emploi-abidjan',
+    path: '/beton-pret-a-l-emploi-abidjan',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ContactsRoute = ContactsRouteImport.update({
   id: '/contacts',
   path: '/contacts',
@@ -80,6 +87,7 @@ const ServicesIdItemIdRoute = ServicesIdItemIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/beton-pret-a-l-emploi-abidjan': typeof BetonPretALEmploiAbidjanRoute
   '/contacts': typeof ContactsRoute
   '/electricien-abidjan': typeof ElectricienAbidjanRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
@@ -93,6 +101,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/beton-pret-a-l-emploi-abidjan': typeof BetonPretALEmploiAbidjanRoute
   '/contacts': typeof ContactsRoute
   '/electricien-abidjan': typeof ElectricienAbidjanRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
@@ -106,6 +115,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/beton-pret-a-l-emploi-abidjan': typeof BetonPretALEmploiAbidjanRoute
   '/contacts': typeof ContactsRoute
   '/electricien-abidjan': typeof ElectricienAbidjanRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/beton-pret-a-l-emploi-abidjan'
     | '/contacts'
     | '/electricien-abidjan'
     | '/qui-sommes-nous'
@@ -134,6 +145,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/beton-pret-a-l-emploi-abidjan'
     | '/contacts'
     | '/electricien-abidjan'
     | '/qui-sommes-nous'
@@ -146,6 +158,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/beton-pret-a-l-emploi-abidjan'
     | '/contacts'
     | '/electricien-abidjan'
     | '/qui-sommes-nous'
@@ -160,6 +173,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BetonPretALEmploiAbidjanRoute: typeof BetonPretALEmploiAbidjanRoute
   ContactsRoute: typeof ContactsRoute
   ElectricienAbidjanRoute: typeof ElectricienAbidjanRoute
   QuiSommesNousRoute: typeof QuiSommesNousRoute
@@ -177,6 +191,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/beton-pret-a-l-emploi-abidjan': {
+      id: '/beton-pret-a-l-emploi-abidjan'
+      path: '/beton-pret-a-l-emploi-abidjan'
+      fullPath: '/beton-pret-a-l-emploi-abidjan'
+      preLoaderRoute: typeof BetonPretALEmploiAbidjanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contacts': {
@@ -268,6 +289,7 @@ const ServicesIdRouteWithChildren = ServicesIdRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BetonPretALEmploiAbidjanRoute: BetonPretALEmploiAbidjanRoute,
   ContactsRoute: ContactsRoute,
   ElectricienAbidjanRoute: ElectricienAbidjanRoute,
   QuiSommesNousRoute: QuiSommesNousRoute,
