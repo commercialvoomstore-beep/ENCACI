@@ -6,8 +6,8 @@ import betonImg from '@/assets/beton-pret-a-l-emploi.jpg';
 
 const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/beton-pret-a-l-emploi-abidjan`;
-const TITLE = 'Béton prêt à l’emploi à Abidjan | C12/15 à C40/50 - ENCACI';
-const DESCRIPTION = 'Classes C12/15, C16/20, C20/25, C25/30, C30/35, C35/45 et C40/50 : résistances en N/mm² et usages pour fondations, dalles et planchers. Devis ENCACI.';
+const TITLE = 'Béton Prêt à l’Emploi à Abidjan Livré | ENCACI';
+const DESCRIPTION = 'Béton prêt à l’emploi à Abidjan livré sur votre chantier : bon dosage pour dalle, fondation et poteaux, qualité contrôlée. Demandez votre devis gratuit !';
 const IMG_ALT = 'Béton prêt à l’emploi coulé par la goulotte d’un camion malaxeur sur un chantier à Abidjan';
 
 // Classes de résistance (NF EN 206) : résistance caractéristique à 28 jours, sur cylindre / sur cube.
