@@ -52,7 +52,7 @@ function Specialites() {
         </div>
       </Link>)}
       <Link to="/beton-pret-a-l-emploi-abidjan" className="group flex h-full flex-col border border-border bg-background">
-        <div className="aspect-[4/3] overflow-hidden"><img src={betonImg} alt="Béton prêt à l’emploi coulé par la goulotte d’un camion malaxeur à Abidjan" width={679} height={452} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+        <div className="aspect-[4/3] overflow-hidden"><img src={betonImg} alt="Béton prêt à l’emploi coulé par la goulotte d’un camion malaxeur à Abidjan" width={1600} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
         <div className="flex flex-1 flex-col p-6">
           <h2 className="font-display text-2xl font-bold">Béton prêt à l’emploi</h2>
           <p className="mt-2 text-xs font-bold uppercase tracking-wide text-construction">Béton prêt à l’emploi à Abidjan</p>

@@ -96,7 +96,7 @@ export const Route = createFileRoute('/beton-pret-a-l-emploi-abidjan')({
 function BetonPretAEmploi() {
   return <main>
     <section className="relative flex min-h-[440px] items-end overflow-hidden bg-ink text-inverse md:min-h-[520px]">
-      <img src={betonImg} alt={IMG_ALT} width={679} height={452} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={betonImg} alt={IMG_ALT} width={1600} height={900} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <p className="text-xs font-bold uppercase tracking-[0.23em] text-highlight">Gros œuvre / ENCACI</p>
@@ -143,7 +143,7 @@ function BetonPretAEmploi() {
           {classes.map(k => <div key={k.c} className="bg-background p-6"><span className="block h-1 w-8 bg-primary" /><h3 className="mt-4 font-display text-lg font-bold">Béton {k.c} à Abidjan</h3><p className="mt-1 text-sm font-semibold text-construction">{k.cyl} N/mm² sur cylindre · {k.cube} N/mm² sur cube</p><p className="mt-2 text-sm leading-6 text-muted-foreground">{k.usage}</p></div>)}
         </div>
 
-        <figure className="mt-12 overflow-hidden"><img src={betonImg} alt={IMG_ALT} width={679} height={452} loading="lazy" decoding="async" className="aspect-[16/8] w-full object-cover" /><figcaption className="mt-3 text-sm text-muted-foreground">Coulage du béton prêt à l’emploi par goulotte depuis un camion malaxeur.</figcaption></figure>
+        <figure className="mt-12 overflow-hidden"><img src={betonImg} alt={IMG_ALT} width={1600} height={900} loading="lazy" decoding="async" className="aspect-[16/8] w-full object-cover" /><figcaption className="mt-3 text-sm text-muted-foreground">Coulage du béton prêt à l’emploi par goulotte depuis un camion malaxeur.</figcaption></figure>
 
         <h2 className="mt-12 font-display text-3xl font-bold">Pourquoi choisir le béton prêt à l’emploi ?</h2>
         <div className="mt-6 space-y-6">
