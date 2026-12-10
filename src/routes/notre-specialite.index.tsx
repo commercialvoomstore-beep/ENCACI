@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
 import { ContactBand, PageIntro } from '@/components/site-shell';
 import { specialties } from '@/lib/site-data';
 import betonImg from '@/assets/beton-pret-a-l-emploi.jpg';
@@ -60,6 +60,12 @@ function Specialites() {
           <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold uppercase tracking-wide text-construction">Découvrir les classes de béton <ArrowUpRight className="size-4" /></span>
         </div>
       </Link>
+    </div></section>
+    <section className="pb-16"><div className="site-container">
+      <div className="flex flex-col items-start justify-between gap-5 border border-border bg-secondary p-8 md:flex-row md:items-center">
+        <div><h2 className="font-display text-2xl font-bold">Téléchargez la liste de nos métiers</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">La fiche PDF des corps de métier ENCACI, à conserver ou à transmettre.</p></div>
+        <a href="/metiers-encaci.pdf" download="metiers-encaci.pdf" className="inline-flex h-12 items-center gap-2 bg-primary px-6 text-sm font-bold uppercase text-primary-foreground hover:bg-primary/90"><Download className="size-4" />Télécharger le PDF</a>
+      </div>
     </div></section>
     <ContactBand />
   </main>;
