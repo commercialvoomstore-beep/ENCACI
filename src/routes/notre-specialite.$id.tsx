@@ -31,7 +31,7 @@ const specialtyMeta: Record<string, { title: string; description: string }> = {
   ...newSpecialtyMeta,
   'coffreur-boiseur': { title: 'Coffreur-boiseur à Abidjan | Coffrage béton - ENCACI', description: coffreurBoiseurContent.metaDescription },
   charpenterie: { title: 'Charpentier à Abidjan | Charpente métallique et bois', description: 'Une charpente métallique ou bois à Abidjan ? Étude, montage et contrôle avant couverture partout en Côte d’Ivoire.' },
-  'electricite-du-batiment': { title: 'Électricien à Abidjan | ENCACI', description: 'Installation électrique de bâtiment à Abidjan : circuits, tableaux, câblage et essais avant mise en service partout en Côte d’Ivoire.' },
+  'electricite-du-batiment': { title: 'Électricité du bâtiment à Abidjan | ENCACI', description: 'Installation électrique de bâtiment à Abidjan : circuits, tableaux, câblage et essais avant mise en service partout en Côte d’Ivoire.' },
   'plomberie-sanitaire': { title: 'Plombier à Abidjan | Plomberie sanitaire', description: 'Plomberie sanitaire à Abidjan : eau froide et chaude, évacuations, raccordements et essais d’étanchéité avant mise en service, partout en Côte d’Ivoire.' },
   ferraillage: { title: 'Ferrailleur à Abidjan | Ferraillage béton armé', description: 'Armatures de fondations, poteaux, poutres et dalles à Abidjan : façonnage selon plans et contrôle avant coulage, partout en Côte d’Ivoire.' },
   maconnerie: { title: 'Maçon à Abidjan | Travaux de maçonnerie', description: 'Murs, poteaux, fondations et soubassement à Abidjan : élévation conforme aux plans, niveaux et aplombs contrôlés, partout en Côte d’Ivoire.' },
