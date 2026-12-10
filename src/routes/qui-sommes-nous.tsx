@@ -6,8 +6,8 @@ const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/qui-sommes-nous`;
 
 export const Route = createFileRoute('/qui-sommes-nous')({ head: () => ({ meta: [
-  { title: 'Qui sommes-nous ? | ENCACI, construction à Abidjan' }, { name: 'description', content: 'ENCACI, entreprise de construction et d’aménagement basée à Angré Star 14, Abidjan : études, gros œuvre, second œuvre et finitions partout en Côte d’Ivoire.' },
-  { property: 'og:title', content: 'Qui sommes-nous ? | ENCACI, construction à Abidjan' }, { property: 'og:description', content: 'ENCACI, entreprise de construction et d’aménagement basée à Angré Star 14, Abidjan : études, gros œuvre, second œuvre et finitions partout en Côte d’Ivoire.' }, { property: 'og:url', content: PAGE_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
+  { title: 'Qui sommes-nous ? — ENCACI, Entreprise de Construction et d’Aménagement en Côte d’Ivoire' }, { name: 'description', content: 'ENCACI, entreprise de construction et d’aménagement basée à Angré Star 14, Abidjan, accompagne vos projets de construction, rénovation et aménagement partout en Côte d’Ivoire.' },
+  { property: 'og:title', content: 'Qui sommes-nous ? — ENCACI, Entreprise de Construction et d’Aménagement en Côte d’Ivoire' }, { property: 'og:description', content: 'De la conception aux finitions, ENCACI intervient à Abidjan et partout en Côte d’Ivoire.' }, { property: 'og:url', content: PAGE_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
 ], links: [{ rel: 'canonical', href: PAGE_URL }], scripts: [{
   type: 'application/ld+json',
   children: JSON.stringify({

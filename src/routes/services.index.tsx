@@ -7,8 +7,8 @@ const SITE_URL = 'https://www.encaci.ci';
 const LIST_URL = `${SITE_URL}/services`;
 
 export const Route = createFileRoute('/services/')({ head: () => ({ meta: [
-  { title: 'Services de construction à Abidjan | ENCACI' }, { name: 'description', content: `Études, gros œuvre, second œuvre, finitions, extérieur et VRD : ${serviceCount} prestations de construction et d’aménagement à Abidjan et en Côte d’Ivoire. Devis ENCACI.` },
-  { property: 'og:title', content: 'Services de construction à Abidjan | ENCACI' }, { property: 'og:description', content: 'Études, gros œuvre, second œuvre, finitions et extérieur à Abidjan et partout en Côte d’Ivoire.' }, { property: 'og:url', content: LIST_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
+  { title: 'Nos services — ENCACI Abidjan et Côte d’Ivoire' }, { name: 'description', content: `Découvrez les ${serviceCount} prestations de construction et d’aménagement d’ENCACI à Abidjan et partout en Côte d’Ivoire, réparties en six domaines.` },
+  { property: 'og:title', content: 'Nos services — ENCACI Abidjan et Côte d’Ivoire' }, { property: 'og:description', content: 'Études, gros œuvre, second œuvre, finitions et extérieur à Abidjan et partout en Côte d’Ivoire.' }, { property: 'og:url', content: LIST_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
 ], links: [{ rel: 'canonical', href: LIST_URL }], scripts: [{
   type: 'application/ld+json',
   children: JSON.stringify({

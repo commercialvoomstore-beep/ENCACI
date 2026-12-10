@@ -11,8 +11,8 @@ const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/contacts`;
 
 export const Route = createFileRoute('/contacts')({ head: () => ({ meta: [
-  { title: 'Devis construction à Abidjan | Contact ENCACI' }, { name: 'description', content: 'Demandez un devis à ENCACI : construction, rénovation et aménagement à Abidjan et en Côte d’Ivoire. Appelez le 07 57 59 68 05 ou écrivez-nous.' },
-  { property: 'og:title', content: 'Devis construction à Abidjan | Contact ENCACI' }, { property: 'og:description', content: 'Demandez un devis à ENCACI : construction, rénovation et aménagement à Abidjan et en Côte d’Ivoire. Appelez le 07 57 59 68 05 ou écrivez-nous.' }, { property: 'og:url', content: PAGE_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
+  { title: 'Contacts — ENCACI, Entreprise de Construction à Abidjan, Côte d’Ivoire' }, { name: 'description', content: 'Contactez ENCACI pour votre projet de construction, rénovation ou aménagement à Abidjan et partout en Côte d’Ivoire.' },
+  { property: 'og:title', content: 'Contacts — ENCACI' }, { property: 'og:description', content: 'Parlons de votre projet à Abidjan ou partout en Côte d’Ivoire. Retrouvez ENCACI à Angré Star 14.' }, { property: 'og:url', content: PAGE_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
 ], links: [{ rel: 'canonical', href: PAGE_URL }], scripts: [{
   type: 'application/ld+json',
   children: JSON.stringify({
