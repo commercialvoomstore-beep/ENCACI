@@ -1,12 +1,16 @@
 import type { SpecialtyRichContent } from './specialty-content';
 import { newSpecialtiesA } from './new-specialties-a';
 import { newSpecialtiesB } from './new-specialties-b';
+import { newSpecialtiesC1 } from './new-specialties-c1';
+import { newSpecialtiesC2 } from './new-specialties-c2';
+import { newSpecialtiesC3 } from './new-specialties-c3';
+import { newSpecialtiesC4 } from './new-specialties-c4';
 import type { TradeDef } from './new-specialties-types';
 
 // Génère, à partir d’une définition compacte par métier, la fiche « Notre spécialité » (liste + page)
 // et son contenu long (H1, H2, H3, tableau, FAQ). Aucun prix, délai, volume ou marque n’est indiqué.
 
-const defs: TradeDef[] = [...newSpecialtiesA, ...newSpecialtiesB];
+const defs: TradeDef[] = [...newSpecialtiesA, ...newSpecialtiesB, ...newSpecialtiesC1, ...newSpecialtiesC2, ...newSpecialtiesC3, ...newSpecialtiesC4];
 
 export const newSpecialtyList = defs.map((d, i) => ({
   number: String(15 + i), id: d.id, title: d.title, role: d.role,
