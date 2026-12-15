@@ -2,6 +2,7 @@ import type { TradeDef } from './new-specialties-types';
 import structure from '@/assets/ecaci-structure.jpg';
 import technical from '@/assets/ecaci-technical.jpg';
 import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
+import echafImg from '@/assets/location-echafaudage.jpg';
 import slide3 from '@/assets/ecaci-hero-slide-3.jpg';
 import extVrd from '@/assets/exterieur-vrd-service.png';
 import charpenterie from '@/assets/charpenterie-specialty.jpg';
@@ -47,8 +48,8 @@ export const newSpecialtiesC1: TradeDef[] = [
     rel: [['gros-oeuvre', 'demolition-et-debroussaillage', 'Démolition et débroussaillage'], ['services-complementaires', 'renovation-et-rehabilitation', 'Rénovation et réhabilitation'], ['notre-specialite', 'conducteur-d-engins', 'Conducteur d’engins de chantier']],
   },
   {
-    id: 'echafaudeur', title: 'Échafaudeur', role: 'Échafaudeur', kw: 'd’échafaudage', img: slide2,
-    alt: 'Chantier de bâtiment à Abidjan où l’échafaudage permet de travailler en sécurité sur la façade et la toiture',
+    id: 'echafaudeur', title: 'Échafaudeur', role: 'Échafaudeur', kw: 'd’échafaudage', img: echafImg,
+    alt: 'Échafaudage tubulaire avec tour d’escalier et plateformes monté par un échafaudeur le long d’un bâtiment',
     t: 'Échafaudeur à Abidjan | Montage d’échafaudages - ENCACI',
     m: 'Échafaudeur à Abidjan : montage et démontage d’échafaudages pour façades, toitures et gros œuvre, en sécurité. ENCACI en Côte d’Ivoire. Devis.',
     h1: 'Échafaudeur à Abidjan : montage d’échafaudages et travail en hauteur',

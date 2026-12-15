@@ -3,12 +3,14 @@ import { ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import heroImg from '@/assets/ecaci-hero-slide-2.jpg';
+import scaffImg from '@/assets/location-echafaudage.jpg';
 
 const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/location-echafaudage-abidjan`;
 const TITLE = 'Location d’échafaudage à Abidjan | Côte d’Ivoire - ENCACI';
 const DESCRIPTION = 'Location d’échafaudage à Abidjan et en Côte d’Ivoire : fixe, roulant, de façade ou tubulaire, avec montage, démontage et contrôle sécurité. Devis ENCACI.';
 const IMG_ALT = 'Échafaudage de façade monté sur un bâtiment en construction à Abidjan';
+const SCAFF_ALT = 'Échafaudage tubulaire avec tour d’escalier et plateformes montés le long d’un bâtiment industriel et d’un silo';
 
 const types: [string, string, string][] = [
   ['Échafaudage de façade', 'Plateformes et garde-corps le long du mur, accès par escalier ou échelle intégrée.', 'Ravalement, peinture, enduit, étanchéité de façade, pose de bardage ou de menuiseries.'],
@@ -58,8 +60,8 @@ export const Route = createFileRoute('/location-echafaudage-abidjan')({
       { title: TITLE }, { name: 'description', content: DESCRIPTION },
       { property: 'og:title', content: TITLE }, { property: 'og:description', content: DESCRIPTION },
       { property: 'og:url', content: PAGE_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' },
-      { property: 'og:image', content: `${SITE_URL}${heroImg}` }, { property: 'og:image:alt', content: IMG_ALT },
-      { name: 'twitter:card', content: 'summary_large_image' }, { name: 'twitter:image', content: `${SITE_URL}${heroImg}` },
+      { property: 'og:image', content: `${SITE_URL}${scaffImg}` }, { property: 'og:image:alt', content: SCAFF_ALT },
+      { name: 'twitter:card', content: 'summary_large_image' }, { name: 'twitter:image', content: `${SITE_URL}${scaffImg}` },
     ],
     links: [{ rel: 'canonical', href: PAGE_URL }],
     scripts: [{
@@ -116,7 +118,7 @@ function LocationEchafaudage() {
           {types.map(([n, d, u]) => <div key={n} className="bg-background p-6"><span className="block h-1 w-8 bg-primary" /><h3 className="mt-4 font-display text-lg font-bold">{n}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{d}</p><p className="mt-2 text-sm font-semibold leading-6 text-construction">Usage : {u}</p></div>)}
         </div>
 
-        <figure className="mt-12 overflow-hidden"><img src={heroImg} alt={IMG_ALT} width={1600} height={900} loading="lazy" decoding="async" className="aspect-[16/8] w-full object-cover" /><figcaption className="mt-3 text-sm text-muted-foreground">Échafaudage de façade sur un chantier de bâtiment.</figcaption></figure>
+        <figure className="mt-12"><img src={scaffImg} alt={SCAFF_ALT} width={768} height={1024} loading="lazy" decoding="async" className="mx-auto aspect-[3/4] w-full max-w-md object-cover" /><figcaption className="mt-3 text-center text-sm text-muted-foreground">Échafaudage tubulaire avec tour d’escalier et plateformes de travail.</figcaption></figure>
 
         <h2 className="mt-12 font-display text-3xl font-bold">Ce que comprend notre service de location</h2>
         <div className="mt-6 space-y-6">
