@@ -30,7 +30,7 @@ const safety: [string, string][] = [
   ['Un sol stable', 'Les pieds reposent sur des semelles ou des madriers répartissant la charge, sur un terrain compacté et drainé. Après une forte pluie, l’appui est revérifié.'],
   ['Des ancrages au bâtiment', 'Les ancrages limitent le déplacement de la structure sous l’effet du vent et des charges. Leur nombre et leur position suivent la notice du système.'],
   ['Garde-corps, plinthes et trappes', 'Chaque plateforme est équipée de garde-corps, de plinthes et d’accès sécurisés pour éviter les chutes de personnes et d’objets.'],
-  ['Une charge maîtrisée', 'Les plateformes ne sont pas des zones de stockage : la charge admissible est respectée et le matériel lourd est répartie ou montée autrement.'],
+  ['Une charge maîtrisée', 'Les plateformes ne sont pas des zones de stockage : la charge admissible est respectée et le matériel lourd est acheminé autrement.'],
   ['Des équipements de protection', 'Casque, chaussures de sécurité et harnais si nécessaire sont portés par les équipes qui montent, démontent ou travaillent sur l’échafaudage.'],
 ];
 
