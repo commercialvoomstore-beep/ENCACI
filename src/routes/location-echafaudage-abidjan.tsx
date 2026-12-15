@@ -2,14 +2,14 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
-import heroImg from '@/assets/ecaci-hero-slide-2.jpg';
+import heroImg from '@/assets/location-echafaudage-banniere.jpg';
 import scaffImg from '@/assets/location-echafaudage.jpg';
 
 const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/location-echafaudage-abidjan`;
 const TITLE = 'Location d’échafaudage à Abidjan | Côte d’Ivoire - ENCACI';
 const DESCRIPTION = 'Location d’échafaudage à Abidjan et en Côte d’Ivoire : fixe, roulant, de façade ou tubulaire, avec montage, démontage et contrôle sécurité. Devis ENCACI.';
-const IMG_ALT = 'Échafaudage de façade monté sur un bâtiment en construction à Abidjan';
+const IMG_ALT = 'Échafaudage tubulaire avec tours d’escalier et plateformes en bois montés contre la façade d’un bâtiment industriel';
 const SCAFF_ALT = 'Échafaudage tubulaire avec tour d’escalier et plateformes montés le long d’un bâtiment industriel et d’un silo';
 
 const types: [string, string, string][] = [
@@ -94,7 +94,7 @@ export const Route = createFileRoute('/location-echafaudage-abidjan')({
 function LocationEchafaudage() {
   return <main>
     <section className="relative flex min-h-[440px] items-end overflow-hidden bg-ink text-inverse md:min-h-[520px]">
-      <img src={heroImg} alt={IMG_ALT} width={1600} height={900} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={heroImg} alt={IMG_ALT} width={1672} height={941} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <p className="text-xs font-bold uppercase tracking-[0.23em] text-highlight">Location de matériel / ENCACI</p>
