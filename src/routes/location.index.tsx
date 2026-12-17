@@ -79,14 +79,6 @@ function Location() {
       {[[String(total), 'équipements à la location'], ['14', 'familles de matériel'], ['Abidjan', 'et toute la Côte d’Ivoire']].map(([v, l]) => <div key={l} className="border-l-2 border-primary pl-5"><p className="font-display text-3xl font-bold">{v}</p><p className="mt-1 text-sm text-muted-foreground">{l}</p></div>)}
     </div></section>
 
-    <section className="bg-ink py-12 text-inverse"><div className="site-container flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-      <div><h2 className="font-display text-2xl font-bold md:text-3xl">Une question sur nos tarifs ?</h2><p className="mt-2 text-lg text-inverse/90">{PRICE_NOTE}</p></div>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <Button asChild className="h-12 rounded-none bg-primary font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/contacts">Demander un prix <ArrowUpRight /></Link></Button>
-        <Button asChild variant="outline" className="h-12 rounded-none border-inverse/60 bg-transparent font-bold uppercase text-inverse hover:bg-inverse/10 hover:text-inverse"><a href="tel:+2250757596805"><Phone className="size-4" />07 57 59 68 05</a></Button>
-      </div>
-    </div></section>
-
     <section className="section-pad pt-0 md:pt-0"><div className="site-container">
       {rentalCatalog.map(c => <section key={c.n} id={`famille-${c.n}`} className="mt-14 first:mt-0 scroll-mt-28">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-primary pb-3">
@@ -115,5 +107,13 @@ function Location() {
       </div>
     </div></section>
     <ContactBand />
+
+    <section className="bg-ink py-12 text-inverse"><div className="site-container flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div><h2 className="font-display text-2xl font-bold md:text-3xl">Une question sur nos tarifs ?</h2><p className="mt-2 text-lg text-inverse/90">{PRICE_NOTE}</p></div>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Button asChild className="h-12 rounded-none bg-primary font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/contacts">Demander un prix <ArrowUpRight /></Link></Button>
+        <Button asChild variant="outline" className="h-12 rounded-none border-inverse/60 bg-transparent font-bold uppercase text-inverse hover:bg-inverse/10 hover:text-inverse"><a href="tel:+2250757596805"><Phone className="size-4" />07 57 59 68 05</a></Button>
+      </div>
+    </div></section>
   </main>;
 }
