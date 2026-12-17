@@ -17,9 +17,11 @@ import peinture from '@/assets/peinture-specialty.png';
 import technical from '@/assets/ecaci-technical.jpg';
 
 import chargeuseImg from '@/assets/location-chargeuse.jpg';
+import pelleImg from '@/assets/location-pelle-hydraulique.jpg';
 
 // Photos propres à un équipement (clé : famille/équipement).
 const itemImages: Record<string, { src: string; alt: string }> = {
+  'engins-terrassement/pelle-hydraulique': { src: pelleImg, alt: 'Pelle hydraulique sur chenilles chargeant de la terre rouge dans une fouille sur un chantier à Abidjan' },
   'engins-terrassement/bulldozer': { src: chargeuseImg, alt: 'Engin de terrassement jaune sur un terrain de chantier à Abidjan, disponible à la location avec bulldozer' },
 };
 
