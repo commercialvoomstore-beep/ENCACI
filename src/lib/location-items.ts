@@ -20,7 +20,7 @@ import chargeuseImg from '@/assets/location-chargeuse.jpg';
 
 // Photos propres à un équipement (clé : famille/équipement).
 const itemImages: Record<string, { src: string; alt: string }> = {
-  'engins-terrassement/chargeuse-sur-pneus': { src: chargeuseImg, alt: 'Chargeuse sur pneus à godet sur un terrain de chantier à Abidjan, disponible à la location' },
+  'engins-terrassement/bulldozer': { src: chargeuseImg, alt: 'Engin de terrassement jaune sur un terrain de chantier à Abidjan, disponible à la location avec bulldozer' },
 };
 
 const familyImages: string[] = [terrassier, paveur, extVrd, structure, echafaudage, betonnier, coffreur, maconnerie, electricite, plomberie, geometre, soudeur, peinture, technical];
