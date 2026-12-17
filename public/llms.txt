@@ -8,7 +8,7 @@
 - [Qui sommes-nous ?](https://www.encaci.ci/qui-sommes-nous)
 - [Électricien à Abidjan](https://www.encaci.ci/electricien-abidjan) : installation électrique neuve, rénovation, tableau, mise à la terre, éclairage, climatisation, onduleur et solaire.
 - [Béton prêt à l’emploi à Abidjan](https://www.encaci.ci/beton-pret-a-l-emploi-abidjan) : classes C12/15, C16/20, C20/25, C25/30, C30/35, C35/45 et C40/50, résistances en N/mm² et usages
-- [Location de matériel de chantier à Abidjan](https://www.encaci.ci/location) : engins, échafaudages, levage, béton, coffrage, énergie, outillage et base-vie (107 équipements)
+- [Location de matériel de chantier à Abidjan](https://www.encaci.ci/location) : engins, échafaudages, levage, béton, coffrage, énergie, outillage et base-vie (108 équipements)
 - [Location d’échafaudage à Abidjan](https://www.encaci.ci/location-echafaudage-abidjan) : échafaudages de façade, tubulaires, roulants, étaiement, montage et démontage
 - [Nos services](https://www.encaci.ci/services)
 - [Contacts et devis](https://www.encaci.ci/contacts)
@@ -177,7 +177,8 @@
 - [Location de chargeuse sur pneus à Abidjan](https://www.encaci.ci/location/engins-terrassement/chargeuse-sur-pneus)
 - [Location de bulldozer à Abidjan](https://www.encaci.ci/location/engins-terrassement/bulldozer)
 - [Location de niveleuse à Abidjan](https://www.encaci.ci/location/engins-terrassement/niveleuse)
-- [Location de tombereau / dumper à Abidjan](https://www.encaci.ci/location/engins-terrassement/tombereau-dumper)
+- [Location de tombereau à Abidjan](https://www.encaci.ci/location/engins-terrassement/tombereau)
+- [Location de dumper à Abidjan](https://www.encaci.ci/location/engins-terrassement/dumper)
 - [Location de mini-dumper sur chenilles à Abidjan](https://www.encaci.ci/location/engins-terrassement/mini-dumper-sur-chenilles)
 - [Location de trancheuse de sol à Abidjan](https://www.encaci.ci/location/engins-terrassement/trancheuse-de-sol)
 - [Location de foreuse / tarière hydraulique à Abidjan](https://www.encaci.ci/location/engins-terrassement/foreuse-tariere-hydraulique)

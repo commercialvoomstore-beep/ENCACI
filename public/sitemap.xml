@@ -91,7 +91,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.encaci.ci/location/engins-terrassement/tombereau-dumper</loc>
+    <loc>https://www.encaci.ci/location/engins-terrassement/tombereau</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.encaci.ci/location/engins-terrassement/dumper</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

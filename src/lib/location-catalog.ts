@@ -30,7 +30,11 @@ export const rentalCatalog: RentalCategory[] = [
     "grader"
    ],
    [
-    "Location de tombereau / dumper",
+    "Location de tombereau",
+    "articulé ou rigide"
+   ],
+   [
+    "Location de dumper",
     "articulé ou rigide"
    ],
    [
