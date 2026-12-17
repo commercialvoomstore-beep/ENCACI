@@ -11,6 +11,7 @@ const links = [
   { to: '/', label: 'Accueil' },
   { to: '/notre-specialite', label: 'Nos spécialités' },
   { to: '/services', label: 'Nos services' },
+  { to: '/location-echafaudage-abidjan', label: 'Location' },
   { to: '/qui-sommes-nous', label: 'Qui sommes-nous ?' },
   { to: '/contacts', label: 'Contacts' },
 ] as const;
