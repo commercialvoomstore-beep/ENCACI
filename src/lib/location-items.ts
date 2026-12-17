@@ -16,6 +16,13 @@ import soudeur from '@/assets/specialty-soudeur-metallier.jpg';
 import peinture from '@/assets/peinture-specialty.png';
 import technical from '@/assets/ecaci-technical.jpg';
 
+import chargeuseImg from '@/assets/location-chargeuse.jpg';
+
+// Photos propres à un équipement (clé : famille/équipement).
+const itemImages: Record<string, { src: string; alt: string }> = {
+  'engins-terrassement/chargeuse-sur-pneus': { src: chargeuseImg, alt: 'Chargeuse sur pneus à godet sur un terrain de chantier à Abidjan, disponible à la location' },
+};
+
 const familyImages: string[] = [terrassier, paveur, extVrd, structure, echafaudage, betonnier, coffreur, maconnerie, electricite, plomberie, geometre, soudeur, peinture, technical];
 
 export type RentalItem = {
@@ -44,7 +51,7 @@ export const rentalItems: RentalItem[] = rentalCatalog.flatMap(c => c.items.map(
   if (metaDescription.length > 160) metaDescription = `${name} à Abidjan. Pour toute demande de prix, contactez-nous.`;
   return {
     slug, familySlug: page.slug, familyShort: page.short, familyN: c.n, name, subject, detail,
-    image: familyImages[c.n - 1]!, alt: `${name} à Abidjan : ${page.short.toLowerCase()} pour chantiers`,
+    image: itemImages[`${page.slug}/${slug}`]?.src ?? familyImages[c.n - 1]!, alt: itemImages[`${page.slug}/${slug}`]?.alt ?? `${name} à Abidjan : ${page.short.toLowerCase()} pour chantiers`,
     title, metaDescription, use, check,
     summary: detail ? `${cap(detail)}.` : `${page.short}.`,
   };
