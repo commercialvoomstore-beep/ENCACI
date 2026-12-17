@@ -1,5 +1,6 @@
 import { rentalCatalog } from './location-catalog';
 import { rentalPages } from './location-pages';
+import { rentalDetails } from './location-details';
 import terrassier from '@/assets/specialty-terrassier.jpg';
 import paveur from '@/assets/specialty-paveur-vrd.jpg';
 import extVrd from '@/assets/exterieur-vrd-service.png';
@@ -20,14 +21,16 @@ const familyImages: string[] = [terrassier, paveur, extVrd, structure, echafauda
 export type RentalItem = {
   slug: string; familySlug: string; familyShort: string; familyN: number;
   name: string; subject: string; detail: string; image: string; alt: string;
-  title: string; metaDescription: string; summary: string;
+  title: string; metaDescription: string; summary: string; use: string; check: string;
 };
 
 const slugify = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '-').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const used = new Set<string>();
+let idx = -1;
 export const rentalItems: RentalItem[] = rentalCatalog.flatMap(c => c.items.map(([name, detail]) => {
+  idx += 1; const [use, check] = rentalDetails[idx]!;
   const page = rentalPages[c.n - 1]!;
   const subject = name.replace(/^Location d(e |’)/, '');
   let slug = slugify(subject).slice(0, 70).replace(/-+$/, '');
@@ -42,7 +45,7 @@ export const rentalItems: RentalItem[] = rentalCatalog.flatMap(c => c.items.map(
   return {
     slug, familySlug: page.slug, familyShort: page.short, familyN: c.n, name, subject, detail,
     image: familyImages[c.n - 1]!, alt: `${name} à Abidjan : ${page.short.toLowerCase()} pour chantiers`,
-    title, metaDescription,
+    title, metaDescription, use, check,
     summary: detail ? `${cap(detail)}.` : `${page.short}.`,
   };
 }));

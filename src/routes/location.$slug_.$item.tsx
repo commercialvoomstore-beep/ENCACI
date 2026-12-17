@@ -86,6 +86,11 @@ function RentalItemPage() {
         <p className="mt-6 text-lg leading-8 text-muted-foreground">{i.name}{i.detail ? ` (${i.detail})` : ''} fait partie de notre catalogue « {i.familyShort} ». {family.intro}</p>
         <p className="mt-4 border-l-2 border-primary bg-secondary p-5 text-lg font-bold">{PRICE_NOTE}</p>
 
+        <h2 className="mt-12 font-display text-3xl font-bold">À quoi sert {i.subject} ?</h2>
+        <p className="mt-4 text-lg leading-8 text-muted-foreground">{i.use}</p>
+        <h3 className="mt-8 font-display text-xl font-bold">À vérifier avant de louer</h3>
+        <p className="mt-3 leading-8 text-muted-foreground">{i.check}</p>
+
         <h2 className="mt-12 font-display text-3xl font-bold">Pour quels travaux louer {i.subject} ?</h2>
         <p className="mt-4 leading-8 text-muted-foreground">Ce matériel s’utilise dans le cadre de la famille « {i.familyShort} », notamment pour :</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">{family.uses.map(u => <li key={u} className="flex gap-3 border border-border p-4 text-sm font-semibold"><Check className="mt-0.5 size-4 shrink-0 text-construction" aria-hidden="true" />{u}</li>)}</ul>
