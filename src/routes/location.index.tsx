@@ -87,9 +87,7 @@ function Location() {
     </div></section>
 
     <section className="section-pad pt-0 md:pt-0"><div className="site-container">
-      <h2 className="section-title">Tout le matériel, famille par famille</h2>
-      <nav aria-label="Familles de matériel" className="mt-6"><ul className="flex flex-wrap gap-2">{rentalCatalog.map(c => <li key={c.n}><a href={`#famille-${c.n}`} className="block border border-border bg-secondary px-3 py-1.5 text-xs font-semibold hover:border-primary">{c.n}. {rentalPages[c.n - 1]!.short}</a></li>)}</ul></nav>
-      {rentalCatalog.map(c => <section key={c.n} id={`famille-${c.n}`} className="mt-14 scroll-mt-28">
+      {rentalCatalog.map(c => <section key={c.n} id={`famille-${c.n}`} className="mt-14 first:mt-0 scroll-mt-28">
         <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-primary pb-3">
           <h3 className="font-display text-2xl font-bold md:text-3xl">{c.n}. {c.title}</h3>
           <Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-construction hover:underline">Voir la famille <ArrowUpRight className="size-4" /></Link>
