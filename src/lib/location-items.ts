@@ -23,9 +23,11 @@ import tractopelleImg from '@/assets/location-tractopelle.jpg';
 import chargeusePneusImg from '@/assets/location-chargeuse-pneus.jpg';
 import niveleuseImg from '@/assets/location-niveleuse.jpg';
 import trancheuseImg from '@/assets/location-trancheuse.jpg';
+import tombereauImg from '@/assets/location-tombereau.jpg';
 
 // Photos propres à un équipement (clé : famille/équipement).
 const itemImages: Record<string, { src: string; alt: string }> = {
+  'engins-terrassement/tombereau': { src: tombereauImg, alt: 'Tombereau articulé jaune chargé de terre par une pelle dans une carrière, disponible à la location à Abidjan' },
   'engins-terrassement/trancheuse-de-sol': { src: trancheuseImg, alt: 'Trancheuse de sol à chaîne creusant une tranchée étroite pour réseaux enterrés, disponible à la location à Abidjan' },
   'engins-terrassement/niveleuse': { src: niveleuseImg, alt: 'Niveleuse jaune et noire avec lame, disponible à la location pour préparer une plateforme à Abidjan' },
   'engins-terrassement/chargeuse-sur-pneus': { src: chargeusePneusImg, alt: 'Engins de chantier sur pneus avec fourches, disponibles à la location pour un chantier à Abidjan' },
