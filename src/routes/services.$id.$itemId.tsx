@@ -38,7 +38,7 @@ export const Route = createFileRoute('/services/$id/$itemId')({
     const enrichment = getEnrichment(service.id, item.id);
     const faq = getFaq(service.id, item.id);
     const title = enrichment?.seoTitle ?? `${item.title} à Abidjan — ENCACI`;
-    const description = `${enrichment?.metaDescription ?? `${item.detail} Découvrez l’accompagnement professionnel d’ENCACI à Abidjan.`} Intervention à Abidjan et partout en Côte d’Ivoire.`;
+    const description = `${item.detail} Appelez-nous, demandez votre devis !`;
     const url = `${SITE_URL}/services/${service.id}/${item.id}`;
     return { meta: [
       { title }, { name: 'description', content: description },

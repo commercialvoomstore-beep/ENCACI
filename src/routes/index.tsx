@@ -37,9 +37,9 @@ const homeFaq = [
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
     { title: "Entreprise de construction et d'aménagement à Abidjan" },
-    { name: 'description', content: 'Entreprise de construction et aménagement à Abidjan et partout en Côte d’Ivoire : maçonnerie, plomberie, électricité, carrelage, menuiserie, ferronnerie.' },
+    { name: 'description', content: 'Maçonnerie, plomberie, électricité, carrelage, menuiserie : confiez votre chantier à des équipes qualifiées. Appelez-nous, demandez votre devis !' },
     { property: 'og:title', content: "Entreprise de construction et d'aménagement à Abidjan" },
-    { property: 'og:description', content: 'Entreprise de construction et aménagement à Abidjan et partout en Côte d’Ivoire : maçonnerie, plomberie, électricité, carrelage, menuiserie, ferronnerie.' },
+    { property: 'og:description', content: 'Maçonnerie, plomberie, électricité, carrelage, menuiserie : confiez votre chantier à des équipes qualifiées. Appelez-nous, demandez votre devis !' },
     { property: 'og:type', content: 'website' },
     { property: 'og:url', content: `${SITE}/` },
     { property: 'og:locale', content: 'fr_CI' },

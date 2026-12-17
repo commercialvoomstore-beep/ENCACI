@@ -8,6 +8,15 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 
 const SITE_URL = 'https://www.encaci.ci';
 
+const domainMeta: Record<string, string> = {
+  'etudes-et-preparation': 'Plans, étude de structure, relevés de terrain, estimation et permis : sécurisez votre projet avant le premier coup de pioche. Demandez votre devis !',
+  'gros-oeuvre': 'Terrassement, fondations, maçonnerie, planchers et couverture : une structure solide pour votre bâtiment. Appelez-nous, demandez votre devis !',
+  'second-oeuvre': 'Plomberie, électricité, climatisation et cloisons : des installations fiables pour des espaces prêts à vivre. Appelez-nous, demandez votre devis !',
+  finitions: 'Enduits, carrelage, peinture, menuiseries intérieures : donnez à votre bâtiment un rendu soigné. Appelez-nous, demandez votre devis !',
+  'exterieur-et-vrd': 'Voiries, réseaux, clôtures, espaces verts et abords : aménagez l’extérieur de votre propriété. Appelez-nous, demandez votre devis !',
+  'services-complementaires': 'Entretien, rénovation, expertise et assistance : un accompagnement utile avant, pendant et après vos travaux. Appelez-nous, demandez votre devis !',
+};
+
 export const Route = createFileRoute('/services/$id/')({
   loader: ({ params }) => {
     if (params.id === 'amenagement-et-decoration') throw redirect({ to: '/services/$id', params: { id: 'finitions' }, replace: true });
@@ -19,7 +28,7 @@ export const Route = createFileRoute('/services/$id/')({
     const s = loaderData ? services[loaderData.index] : undefined;
     if (!s) return { meta: [{ title: 'Service introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
     const title = `${s.title} — ENCACI Abidjan et Côte d’Ivoire`;
-    const description = `${s.description} ENCACI intervient à Abidjan et partout en Côte d’Ivoire.`;
+    const description = domainMeta[s.id] ?? `${s.intro} Demandez votre devis !`;
     const url = `${SITE_URL}/services/${s.id}`;
     return { meta: [
        { title }, { name: 'description', content: description },
