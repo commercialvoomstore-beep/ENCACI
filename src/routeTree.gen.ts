@@ -22,6 +22,7 @@ import { Route as NotreSpecialiteIdRouteImport } from './routes/notre-specialite
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesIdRouteImport } from './routes/services.$id'
 import { Route as ServicesAmenagementTerrainTerrassementRouteImport } from './routes/services.amenagement-terrain-terrassement'
+import { Route as LocationSlugItemRouteImport } from './routes/location.$slug_.$item'
 import { Route as ServicesIdIndexRouteImport } from './routes/services.$id.index'
 import { Route as ServicesIdItemIdRouteImport } from './routes/services.$id.$itemId'
 
@@ -93,6 +94,11 @@ const ServicesAmenagementTerrainTerrassementRoute =
     path: '/services/amenagement-terrain-terrassement',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LocationSlugItemRoute = LocationSlugItemRouteImport.update({
+  id: '/location/$slug_/$item',
+  path: '/location/$slug/$item',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIdIndexRoute = ServicesIdIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/location/': typeof LocationIndexRoute
   '/notre-specialite/': typeof NotreSpecialiteIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/location/$slug/$item': typeof LocationSlugItemRoute
   '/services/$id/$itemId': typeof ServicesIdItemIdRoute
   '/services/$id/': typeof ServicesIdIndexRoute
 }
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/location': typeof LocationIndexRoute
   '/notre-specialite': typeof NotreSpecialiteIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/location/$slug/$item': typeof LocationSlugItemRoute
   '/services/$id/$itemId': typeof ServicesIdItemIdRoute
   '/services/$id': typeof ServicesIdIndexRoute
 }
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/location/': typeof LocationIndexRoute
   '/notre-specialite/': typeof NotreSpecialiteIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/location/$slug_/$item': typeof LocationSlugItemRoute
   '/services/$id/$itemId': typeof ServicesIdItemIdRoute
   '/services/$id/': typeof ServicesIdIndexRoute
 }
@@ -171,6 +180,7 @@ export interface FileRouteTypes {
     | '/location/'
     | '/notre-specialite/'
     | '/services/'
+    | '/location/$slug/$item'
     | '/services/$id/$itemId'
     | '/services/$id/'
   fileRoutesByTo: FileRoutesByTo
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/location'
     | '/notre-specialite'
     | '/services'
+    | '/location/$slug/$item'
     | '/services/$id/$itemId'
     | '/services/$id'
   id:
@@ -204,6 +215,7 @@ export interface FileRouteTypes {
     | '/location/'
     | '/notre-specialite/'
     | '/services/'
+    | '/location/$slug_/$item'
     | '/services/$id/$itemId'
     | '/services/$id/'
   fileRoutesById: FileRoutesById
@@ -222,6 +234,7 @@ export interface RootRouteChildren {
   LocationIndexRoute: typeof LocationIndexRoute
   NotreSpecialiteIndexRoute: typeof NotreSpecialiteIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  LocationSlugItemRoute: typeof LocationSlugItemRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -317,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesAmenagementTerrainTerrassementRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/location/$slug_/$item': {
+      id: '/location/$slug_/$item'
+      path: '/location/$slug/$item'
+      fullPath: '/location/$slug/$item'
+      preLoaderRoute: typeof LocationSlugItemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/$id/': {
       id: '/services/$id/'
       path: '/'
@@ -363,6 +383,7 @@ const rootRouteChildren: RootRouteChildren = {
   LocationIndexRoute: LocationIndexRoute,
   NotreSpecialiteIndexRoute: NotreSpecialiteIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  LocationSlugItemRoute: LocationSlugItemRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

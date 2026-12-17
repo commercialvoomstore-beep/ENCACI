@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { rentalCatalog } from '@/lib/location-catalog';
 import { rentalPages } from '@/lib/location-pages';
+import { rentalItems } from '@/lib/location-items';
 import heroImg from '@/assets/ecaci-hero-slide-2.jpg';
 
 const SITE_URL = 'https://www.encaci.ci';
@@ -82,11 +83,18 @@ function Location() {
 
         {rentalCatalog.map(c => <section key={c.n} id={`famille-${c.n}`} className="mt-12 scroll-mt-28">
           <h2 className="font-display text-3xl font-bold"><Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="hover:text-construction">{c.n}. {c.title}</Link></h2>
-          <ul className="mt-5 divide-y divide-border border-y border-border">
-            {c.items.map(([name, detail]) => <li key={name} className="flex gap-3 py-3 leading-7"><Check className="mt-1.5 size-4 shrink-0 text-construction" aria-hidden="true" /><span><span className="font-semibold">{name}</span>{detail && <span className="text-muted-foreground"> ({detail})</span>}</span></li>)}
-          </ul>
-          <p className="mt-4 text-sm"><Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="inline-flex items-center gap-2 font-bold text-construction hover:underline">Voir la page {c.title.toLowerCase()} <ArrowUpRight className="size-4" /></Link></p>
-          {c.n === 5 && <p className="mt-2 text-sm"><Link to="/location-echafaudage-abidjan" className="inline-flex items-center gap-2 font-bold text-construction hover:underline">Voir la page Location d’échafaudage <ArrowUpRight className="size-4" /></Link></p>}
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            {rentalItems.filter(i => i.familyN === c.n).map(i => <Link key={i.slug} to="/location/$slug/$item" params={{ slug: i.familySlug, item: i.slug }} className="group flex h-full flex-col border border-border bg-background">
+              <div className="aspect-[4/3] overflow-hidden"><img src={i.image} alt={i.alt} width={1600} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="font-display text-xl font-bold">{i.name}</h3>
+                <p className="mt-2 text-xs font-bold uppercase tracking-wide text-construction">{i.familyShort}</p>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">{i.summary}</p>
+                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold uppercase tracking-wide text-construction">Découvrir cette location <ArrowUpRight className="size-4" /></span>
+              </div>
+            </Link>)}
+          </div>
+          <p className="mt-5 text-sm"><Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="inline-flex items-center gap-2 font-bold text-construction hover:underline">Voir la page {c.title.toLowerCase()} <ArrowUpRight className="size-4" /></Link></p>
         </section>)}
 
         <p className="mt-12 border-l-2 border-primary bg-secondary p-5 text-lg font-bold">{PRICE_NOTE}</p>
