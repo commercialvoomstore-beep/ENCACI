@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
 import { rentalCatalog } from '@/lib/location-catalog';
+import { rentalPages } from '@/lib/location-pages';
 import heroImg from '@/assets/ecaci-hero-slide-2.jpg';
 
 const SITE_URL = 'https://www.encaci.ci';
@@ -20,7 +21,7 @@ const faq: [string, string][] = [
   ['Comment demander une location ?', 'Appelez le 07 57 59 68 05 ou utilisez la page contact, en précisant le matériel, la durée et le lieu du chantier.'],
 ];
 
-export const Route = createFileRoute('/location')({
+export const Route = createFileRoute('/location/')({
   head: () => ({
     meta: [
       { title: TITLE }, { name: 'description', content: DESCRIPTION },
@@ -77,14 +78,15 @@ function Location() {
         <h2 className="section-title">Le matériel disponible à la location</h2>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">ENCACI propose la location de matériel et d’outillage de chantier à Abidjan et partout en Côte d’Ivoire, pour les particuliers, les entreprises et les professionnels du bâtiment et des travaux publics.</p>
         <p className="mt-4 rounded-none border-l-2 border-primary bg-secondary p-5 text-lg font-bold">{PRICE_NOTE}</p>
-        <nav aria-label="Familles de matériel" className="mt-8"><ul className="flex flex-wrap gap-3">{rentalCatalog.map(c => <li key={c.n}><a href={`#famille-${c.n}`} className="block border border-border bg-secondary px-4 py-2 text-sm font-semibold hover:border-primary">{c.n}. {c.title}</a></li>)}</ul></nav>
+        <nav aria-label="Familles de matériel" className="mt-8"><ul className="flex flex-wrap gap-3">{rentalCatalog.map(c => <li key={c.n}><Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="block border border-border bg-secondary px-4 py-2 text-sm font-semibold hover:border-primary">{c.n}. {c.title}</Link></li>)}</ul></nav>
 
         {rentalCatalog.map(c => <section key={c.n} id={`famille-${c.n}`} className="mt-12 scroll-mt-28">
-          <h2 className="font-display text-3xl font-bold">{c.n}. {c.title}</h2>
+          <h2 className="font-display text-3xl font-bold"><Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="hover:text-construction">{c.n}. {c.title}</Link></h2>
           <ul className="mt-5 divide-y divide-border border-y border-border">
             {c.items.map(([name, detail]) => <li key={name} className="flex gap-3 py-3 leading-7"><Check className="mt-1.5 size-4 shrink-0 text-construction" aria-hidden="true" /><span><span className="font-semibold">{name}</span>{detail && <span className="text-muted-foreground"> ({detail})</span>}</span></li>)}
           </ul>
-          {c.n === 5 && <p className="mt-4 text-sm"><Link to="/location-echafaudage-abidjan" className="inline-flex items-center gap-2 font-bold text-construction hover:underline">Voir la page Location d’échafaudage <ArrowUpRight className="size-4" /></Link></p>}
+          <p className="mt-4 text-sm"><Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="inline-flex items-center gap-2 font-bold text-construction hover:underline">Voir la page {c.title.toLowerCase()} <ArrowUpRight className="size-4" /></Link></p>
+          {c.n === 5 && <p className="mt-2 text-sm"><Link to="/location-echafaudage-abidjan" className="inline-flex items-center gap-2 font-bold text-construction hover:underline">Voir la page Location d’échafaudage <ArrowUpRight className="size-4" /></Link></p>}
         </section>)}
 
         <p className="mt-12 border-l-2 border-primary bg-secondary p-5 text-lg font-bold">{PRICE_NOTE}</p>

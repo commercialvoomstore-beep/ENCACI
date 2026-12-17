@@ -13,9 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BetonPretALEmploiAbidjanRouteImport } from './routes/beton-pret-a-l-emploi-abidjan'
 import { Route as ContactsRouteImport } from './routes/contacts'
 import { Route as ElectricienAbidjanRouteImport } from './routes/electricien-abidjan'
-import { Route as LocationRouteImport } from './routes/location'
 import { Route as LocationEchafaudageAbidjanRouteImport } from './routes/location-echafaudage-abidjan'
 import { Route as QuiSommesNousRouteImport } from './routes/qui-sommes-nous'
+import { Route as LocationIndexRouteImport } from './routes/location.index'
+import { Route as LocationSlugRouteImport } from './routes/location.$slug'
 import { Route as NotreSpecialiteIndexRouteImport } from './routes/notre-specialite.index'
 import { Route as NotreSpecialiteIdRouteImport } from './routes/notre-specialite.$id'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
@@ -45,11 +46,6 @@ const ElectricienAbidjanRoute = ElectricienAbidjanRouteImport.update({
   path: '/electricien-abidjan',
   getParentRoute: () => rootRouteImport,
 } as any)
-const LocationRoute = LocationRouteImport.update({
-  id: '/location',
-  path: '/location',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LocationEchafaudageAbidjanRoute =
   LocationEchafaudageAbidjanRouteImport.update({
     id: '/location-echafaudage-abidjan',
@@ -59,6 +55,16 @@ const LocationEchafaudageAbidjanRoute =
 const QuiSommesNousRoute = QuiSommesNousRouteImport.update({
   id: '/qui-sommes-nous',
   path: '/qui-sommes-nous',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationIndexRoute = LocationIndexRouteImport.update({
+  id: '/location/',
+  path: '/location/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationSlugRoute = LocationSlugRouteImport.update({
+  id: '/location/$slug',
+  path: '/location/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotreSpecialiteIndexRoute = NotreSpecialiteIndexRouteImport.update({
@@ -103,12 +109,13 @@ export interface FileRoutesByFullPath {
   '/beton-pret-a-l-emploi-abidjan': typeof BetonPretALEmploiAbidjanRoute
   '/contacts': typeof ContactsRoute
   '/electricien-abidjan': typeof ElectricienAbidjanRoute
-  '/location': typeof LocationRoute
   '/location-echafaudage-abidjan': typeof LocationEchafaudageAbidjanRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/location/$slug': typeof LocationSlugRoute
   '/notre-specialite/$id': typeof NotreSpecialiteIdRoute
   '/services/$id': typeof ServicesIdRouteWithChildren
   '/services/amenagement-terrain-terrassement': typeof ServicesAmenagementTerrainTerrassementRoute
+  '/location/': typeof LocationIndexRoute
   '/notre-specialite/': typeof NotreSpecialiteIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/services/$id/$itemId': typeof ServicesIdItemIdRoute
@@ -119,11 +126,12 @@ export interface FileRoutesByTo {
   '/beton-pret-a-l-emploi-abidjan': typeof BetonPretALEmploiAbidjanRoute
   '/contacts': typeof ContactsRoute
   '/electricien-abidjan': typeof ElectricienAbidjanRoute
-  '/location': typeof LocationRoute
   '/location-echafaudage-abidjan': typeof LocationEchafaudageAbidjanRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/location/$slug': typeof LocationSlugRoute
   '/notre-specialite/$id': typeof NotreSpecialiteIdRoute
   '/services/amenagement-terrain-terrassement': typeof ServicesAmenagementTerrainTerrassementRoute
+  '/location': typeof LocationIndexRoute
   '/notre-specialite': typeof NotreSpecialiteIndexRoute
   '/services': typeof ServicesIndexRoute
   '/services/$id/$itemId': typeof ServicesIdItemIdRoute
@@ -135,12 +143,13 @@ export interface FileRoutesById {
   '/beton-pret-a-l-emploi-abidjan': typeof BetonPretALEmploiAbidjanRoute
   '/contacts': typeof ContactsRoute
   '/electricien-abidjan': typeof ElectricienAbidjanRoute
-  '/location': typeof LocationRoute
   '/location-echafaudage-abidjan': typeof LocationEchafaudageAbidjanRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/location/$slug': typeof LocationSlugRoute
   '/notre-specialite/$id': typeof NotreSpecialiteIdRoute
   '/services/$id': typeof ServicesIdRouteWithChildren
   '/services/amenagement-terrain-terrassement': typeof ServicesAmenagementTerrainTerrassementRoute
+  '/location/': typeof LocationIndexRoute
   '/notre-specialite/': typeof NotreSpecialiteIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/services/$id/$itemId': typeof ServicesIdItemIdRoute
@@ -153,12 +162,13 @@ export interface FileRouteTypes {
     | '/beton-pret-a-l-emploi-abidjan'
     | '/contacts'
     | '/electricien-abidjan'
-    | '/location'
     | '/location-echafaudage-abidjan'
     | '/qui-sommes-nous'
+    | '/location/$slug'
     | '/notre-specialite/$id'
     | '/services/$id'
     | '/services/amenagement-terrain-terrassement'
+    | '/location/'
     | '/notre-specialite/'
     | '/services/'
     | '/services/$id/$itemId'
@@ -169,11 +179,12 @@ export interface FileRouteTypes {
     | '/beton-pret-a-l-emploi-abidjan'
     | '/contacts'
     | '/electricien-abidjan'
-    | '/location'
     | '/location-echafaudage-abidjan'
     | '/qui-sommes-nous'
+    | '/location/$slug'
     | '/notre-specialite/$id'
     | '/services/amenagement-terrain-terrassement'
+    | '/location'
     | '/notre-specialite'
     | '/services'
     | '/services/$id/$itemId'
@@ -184,12 +195,13 @@ export interface FileRouteTypes {
     | '/beton-pret-a-l-emploi-abidjan'
     | '/contacts'
     | '/electricien-abidjan'
-    | '/location'
     | '/location-echafaudage-abidjan'
     | '/qui-sommes-nous'
+    | '/location/$slug'
     | '/notre-specialite/$id'
     | '/services/$id'
     | '/services/amenagement-terrain-terrassement'
+    | '/location/'
     | '/notre-specialite/'
     | '/services/'
     | '/services/$id/$itemId'
@@ -201,12 +213,13 @@ export interface RootRouteChildren {
   BetonPretALEmploiAbidjanRoute: typeof BetonPretALEmploiAbidjanRoute
   ContactsRoute: typeof ContactsRoute
   ElectricienAbidjanRoute: typeof ElectricienAbidjanRoute
-  LocationRoute: typeof LocationRoute
   LocationEchafaudageAbidjanRoute: typeof LocationEchafaudageAbidjanRoute
   QuiSommesNousRoute: typeof QuiSommesNousRoute
+  LocationSlugRoute: typeof LocationSlugRoute
   NotreSpecialiteIdRoute: typeof NotreSpecialiteIdRoute
   ServicesIdRoute: typeof ServicesIdRouteWithChildren
   ServicesAmenagementTerrainTerrassementRoute: typeof ServicesAmenagementTerrainTerrassementRoute
+  LocationIndexRoute: typeof LocationIndexRoute
   NotreSpecialiteIndexRoute: typeof NotreSpecialiteIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
@@ -241,13 +254,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ElectricienAbidjanRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/location': {
-      id: '/location'
-      path: '/location'
-      fullPath: '/location'
-      preLoaderRoute: typeof LocationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/location-echafaudage-abidjan': {
       id: '/location-echafaudage-abidjan'
       path: '/location-echafaudage-abidjan'
@@ -260,6 +266,20 @@ declare module '@tanstack/react-router' {
       path: '/qui-sommes-nous'
       fullPath: '/qui-sommes-nous'
       preLoaderRoute: typeof QuiSommesNousRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/location/': {
+      id: '/location/'
+      path: '/location'
+      fullPath: '/location/'
+      preLoaderRoute: typeof LocationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/location/$slug': {
+      id: '/location/$slug'
+      path: '/location/$slug'
+      fullPath: '/location/$slug'
+      preLoaderRoute: typeof LocationSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notre-specialite/': {
@@ -333,13 +353,14 @@ const rootRouteChildren: RootRouteChildren = {
   BetonPretALEmploiAbidjanRoute: BetonPretALEmploiAbidjanRoute,
   ContactsRoute: ContactsRoute,
   ElectricienAbidjanRoute: ElectricienAbidjanRoute,
-  LocationRoute: LocationRoute,
   LocationEchafaudageAbidjanRoute: LocationEchafaudageAbidjanRoute,
   QuiSommesNousRoute: QuiSommesNousRoute,
+  LocationSlugRoute: LocationSlugRoute,
   NotreSpecialiteIdRoute: NotreSpecialiteIdRoute,
   ServicesIdRoute: ServicesIdRouteWithChildren,
   ServicesAmenagementTerrainTerrassementRoute:
     ServicesAmenagementTerrainTerrassementRoute,
+  LocationIndexRoute: LocationIndexRoute,
   NotreSpecialiteIndexRoute: NotreSpecialiteIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
