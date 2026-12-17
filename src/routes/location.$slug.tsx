@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
+import { ZonesBlock } from '@/components/zones-block';
 import { rentalCatalog } from '@/lib/location-catalog';
 import { rentalPages } from '@/lib/location-pages';
 import heroImg from '@/assets/ecaci-hero-slide-2.jpg';
@@ -85,6 +86,8 @@ function RentalFamily() {
         <div className="mt-6 space-y-6">
           {p.tips.map(([t, d]) => <div key={t} className="border-l-2 border-primary pl-5"><h3 className="font-display text-xl font-bold">{t}</h3><p className="mt-2 leading-7 text-muted-foreground">{d}</p></div>)}
         </div>
+
+        <ZonesBlock subject={p.h1.replace(/ à Abidjan.*$/, '')} />
 
         <h2 className="mt-12 font-display text-3xl font-bold">Questions fréquentes</h2>
         <div className="mt-6 divide-y divide-border border-y border-border">

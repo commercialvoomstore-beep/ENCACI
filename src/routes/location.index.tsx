@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
+import { ZonesBlock } from '@/components/zones-block';
 import { rentalCatalog } from '@/lib/location-catalog';
 import { rentalPages } from '@/lib/location-pages';
 import { rentalItems } from '@/lib/location-items';
@@ -104,6 +105,8 @@ function Location() {
         </div>
       </section>)}
     </div></section>
+
+    <section className="section-pad"><div className="site-container max-w-4xl"><ZonesBlock subject="Location de matériel de chantier" /></div></section>
 
     <section className="section-pad bg-secondary"><div className="site-container max-w-4xl">
       <h2 className="section-title">Location de matériel à Abidjan : vos questions fréquentes</h2>

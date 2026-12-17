@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
+import { ZonesBlock } from '@/components/zones-block';
 import { specialties, services } from '@/lib/site-data';
 import { newSpecialtyContent, newSpecialtyMeta, newSpecialtyLinks, newSpecialtyAlt } from '@/lib/new-specialties';
 import {
@@ -138,6 +139,7 @@ function SpecialtyPage() {
           <ul className="mt-5 list-disc space-y-3 pl-5 leading-7 text-muted-foreground">{content.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}</ul>
           <h2 className="mt-10 font-display text-2xl font-bold">{content.faqHeading}</h2>
           <div className="mt-6 divide-y divide-border border-y border-border">{content.faq.map(({ q, a }) => <section key={q} className="py-6"><h3 className="font-display text-lg font-bold">{q}</h3><p className="mt-3 leading-7 text-muted-foreground">{a}</p></section>)}</div>
+          <ZonesBlock subject={s.title} />
           <h2 className="mt-10 font-display text-2xl font-bold">{content.quoteHeading}</h2>
           <p className="mt-4 leading-8 text-muted-foreground">{content.quoteText}</p>
           <Button asChild className="mt-6 rounded-none"><Link to="/contacts">Demander un devis <ArrowUpRight /></Link></Button>

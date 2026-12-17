@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ContactBand } from '@/components/site-shell';
+import { ZonesBlock } from '@/components/zones-block';
 import { rentalPages } from '@/lib/location-pages';
 import { findRentalItem, rentalItems } from '@/lib/location-items';
 
@@ -98,6 +99,8 @@ function RentalItemPage() {
         <ol className="mt-6 space-y-6">
           {[['Contactez-nous', `Indiquez le matériel souhaité (${i.subject}), la durée et l’adresse du chantier.`], ['Conseil et devis', 'Nous vérifions que le matériel correspond à vos travaux et vous répondons avec une proposition.'], ['Mise à disposition', 'Le matériel est mis à disposition selon les modalités convenues avec vous.']].map(([t, d], n) => <li key={t} className="border-l-2 border-primary pl-5"><span className="text-sm font-bold text-construction">0{n + 1}</span><h3 className="mt-2 font-display text-lg font-bold">{t}</h3><p className="mt-2 leading-7 text-muted-foreground">{d}</p></li>)}
         </ol>
+
+        <ZonesBlock subject={i.name} />
 
         <h2 className="mt-12 font-display text-3xl font-bold">{i.name} : vos questions fréquentes</h2>
         <div className="mt-6 divide-y divide-border border-y border-border">
