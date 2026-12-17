@@ -46,7 +46,11 @@ export const rentalCatalog: RentalCategory[] = [
     "pour réseaux enterrés"
    ],
    [
-    "Location de foreuse / tarière hydraulique",
+    "Location de foreuse",
+    "pour pieux, puits et fondations profondes"
+   ],
+   [
+    "Location de tarière hydraulique",
     "pour pieux et fondations profondes"
    ]
   ]
