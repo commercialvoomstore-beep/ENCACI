@@ -28,9 +28,11 @@ import dumperImg from '@/assets/location-dumper.jpg';
 import miniDumperImg from '@/assets/location-mini-dumper.jpg';
 import foreuseImg from '@/assets/location-foreuse.jpg';
 import tariereImg from '@/assets/location-tariere.jpg';
+import rouleauImg from '@/assets/location-rouleau-monocylindre.jpg';
 
 // Photos propres à un équipement (clé : famille/équipement).
 const itemImages: Record<string, { src: string; alt: string }> = {
+  'compactage-vrd/rouleau-compresseur-monocylindre': { src: rouleauImg, alt: 'Rouleau compresseur monocylindre jaune à cabine, compactant un sol en terre sur un chantier, disponible à la location à Abidjan' },
   'engins-terrassement/tariere-hydraulique': { src: tariereImg, alt: 'Tarière hydraulique à grande vis hélicoïdale montée sur un engin jaune, forant le sol d’un terrain à Abidjan, disponible à la location' },
   'engins-terrassement/foreuse': { src: foreuseImg, alt: 'Foreuse sur chenilles forant un pieu dans la terre rouge d’un chantier, disponible à la location à Abidjan' },
   'engins-terrassement/mini-dumper-sur-chenilles': { src: miniDumperImg, alt: 'Dumper jaune à benne basculante, matériel de transport de terres disponible à la location à Abidjan' },
