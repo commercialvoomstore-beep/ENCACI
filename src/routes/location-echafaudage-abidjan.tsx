@@ -8,7 +8,7 @@ import scaffImg from '@/assets/location-echafaudage.jpg';
 const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/location-echafaudage-abidjan`;
 const TITLE = 'Location d’échafaudage à Abidjan | Côte d’Ivoire - ENCACI';
-const DESCRIPTION = 'Location d’échafaudage à Abidjan et en Côte d’Ivoire : fixe, roulant, de façade ou tubulaire, avec montage, démontage et contrôle sécurité. Devis ENCACI.';
+const DESCRIPTION = 'Structures fixes, roulantes, de façade ou tubulaires, avec montage, démontage et contrôle de sécurité pour vos travaux en hauteur. Demandez votre devis.';
 const IMG_ALT = 'Échafaudage tubulaire avec tours d’escalier et plateformes en bois montés contre la façade d’un bâtiment industriel';
 const SCAFF_ALT = 'Échafaudage tubulaire avec tour d’escalier et plateformes montés le long d’un bâtiment industriel et d’un silo';
 

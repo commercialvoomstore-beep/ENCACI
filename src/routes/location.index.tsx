@@ -10,7 +10,7 @@ import heroImg from '@/assets/ecaci-hero-slide-2.jpg';
 const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/location`;
 const TITLE = 'Location de matériel de chantier à Abidjan | ENCACI';
-const DESCRIPTION = 'Location de matériel de chantier à Abidjan et en Côte d’Ivoire : engins, échafaudages, grues, béton, coffrage, groupes électrogènes et outillage BTP. ENCACI.';
+const DESCRIPTION = 'Engins, grues, béton, coffrage, groupes électrogènes et outillage BTP : 107 équipements en 14 familles pour vos chantiers en Côte d’Ivoire. Pour toute demande de prix, contactez-nous.';
 const IMG_ALT = 'Matériel et engins de chantier disponibles à la location pour les chantiers de construction à Abidjan';
 const PRICE_NOTE = 'Pour toute demande de prix, contactez-nous.';
 const total = rentalCatalog.reduce((n, c) => n + c.items.length, 0);

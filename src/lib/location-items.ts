@@ -35,10 +35,10 @@ export const rentalItems: RentalItem[] = rentalCatalog.flatMap(c => c.items.map(
   used.add(`${page.slug}/${slug}`);
   const withCity = `${name} à Abidjan | ENCACI`;
   const title = withCity.length <= 60 ? withCity : `${name} | ENCACI`.length <= 60 ? `${name} | ENCACI` : name.slice(0, 60);
-  const extra = detail ? ` (${detail})` : '';
-  let metaDescription = `${name}${extra} à Abidjan et en Côte d’Ivoire. Pour toute demande de prix, contactez-nous. ENCACI.`;
-  if (metaDescription.length > 160) metaDescription = `${name} à Abidjan et en Côte d’Ivoire. Pour toute demande de prix, contactez-nous. ENCACI.`;
-  if (metaDescription.length > 160) metaDescription = `${name} à Abidjan. Pour toute demande de prix, contactez-nous.`;
+  const tail = 'Pour toute demande de prix, contactez-nous.';
+  let metaDescription = detail ? `Matériel professionnel (${detail}) pour vos chantiers en Côte d’Ivoire, famille ${page.short.toLowerCase()}. ${tail}` : `Matériel professionnel de la famille ${page.short.toLowerCase()} pour vos chantiers en Côte d’Ivoire. ${tail}`;
+  if (metaDescription.length > 160) metaDescription = detail ? `Matériel professionnel (${detail}) pour vos chantiers en Côte d’Ivoire. ${tail}` : `Matériel professionnel pour vos chantiers en Côte d’Ivoire. ${tail}`;
+  if (metaDescription.length > 160) metaDescription = `Matériel professionnel pour vos chantiers en Côte d’Ivoire. ${tail}`;
   return {
     slug, familySlug: page.slug, familyShort: page.short, familyN: c.n, name, subject, detail,
     image: familyImages[c.n - 1]!, alt: `${name} à Abidjan : ${page.short.toLowerCase()} pour chantiers`,
