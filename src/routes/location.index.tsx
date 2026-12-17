@@ -78,21 +78,6 @@ function Location() {
       {[[String(total), 'équipements à la location'], ['14', 'familles de matériel'], ['Abidjan', 'et toute la Côte d’Ivoire']].map(([v, l]) => <div key={l} className="border-l-2 border-primary pl-5"><p className="font-display text-3xl font-bold">{v}</p><p className="mt-1 text-sm text-muted-foreground">{l}</p></div>)}
     </div></section>
 
-    <section className="section-pad"><div className="site-container">
-      <p className="max-w-3xl text-lg leading-8 text-muted-foreground">ENCACI propose la location de matériel et d’outillage de chantier à Abidjan et partout en Côte d’Ivoire, pour les particuliers, les entreprises et les professionnels du bâtiment et des travaux publics.</p>
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {rentalCatalog.map(c => { const page = rentalPages[c.n - 1]!; const first = rentalItems.find(i => i.familyN === c.n)!; return <Link key={c.n} to="/location/$slug" params={{ slug: page.slug }} className="group flex h-full flex-col border border-border bg-background">
-          <div className="aspect-[16/10] overflow-hidden"><img src={first.image} alt={`${page.short} : matériel de location à Abidjan`} width={1600} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
-          <div className="flex flex-1 flex-col p-6">
-            <p className="text-xs font-bold uppercase tracking-wide text-construction">{String(c.n).padStart(2, '0')} · {c.items.length} équipements</p>
-            <h3 className="mt-2 font-display text-xl font-bold">{page.short}</h3>
-            <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">{page.intro}</p>
-            <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold uppercase tracking-wide text-construction">Voir la famille <ArrowUpRight className="size-4" /></span>
-          </div>
-        </Link>; })}
-      </div>
-    </div></section>
-
     <section className="bg-ink py-12 text-inverse"><div className="site-container flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
       <div><h2 className="font-display text-2xl font-bold md:text-3xl">Une question sur nos tarifs ?</h2><p className="mt-2 text-lg text-inverse/90">{PRICE_NOTE}</p></div>
       <div className="flex flex-col gap-3 sm:flex-row">
