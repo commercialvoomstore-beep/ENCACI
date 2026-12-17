@@ -79,9 +79,7 @@ function Location() {
     </div></section>
 
     <section className="section-pad"><div className="site-container">
-      <p className="text-xs font-bold uppercase tracking-[0.23em] text-construction">Catalogue</p>
-      <h2 className="section-title mt-3">Choisissez une famille de matériel</h2>
-      <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">ENCACI propose la location de matériel et d’outillage de chantier à Abidjan et partout en Côte d’Ivoire, pour les particuliers, les entreprises et les professionnels du bâtiment et des travaux publics.</p>
+      <p className="max-w-3xl text-lg leading-8 text-muted-foreground">ENCACI propose la location de matériel et d’outillage de chantier à Abidjan et partout en Côte d’Ivoire, pour les particuliers, les entreprises et les professionnels du bâtiment et des travaux publics.</p>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {rentalCatalog.map(c => { const page = rentalPages[c.n - 1]!; const first = rentalItems.find(i => i.familyN === c.n)!; return <Link key={c.n} to="/location/$slug" params={{ slug: page.slug }} className="group flex h-full flex-col border border-border bg-background">
           <div className="aspect-[16/10] overflow-hidden"><img src={first.image} alt={`${page.short} : matériel de location à Abidjan`} width={1600} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
@@ -113,9 +111,10 @@ function Location() {
         </div>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {rentalItems.filter(i => i.familyN === c.n).map(i => <Link key={i.slug} to="/location/$slug/$item" params={{ slug: i.familySlug, item: i.slug }} className="group flex h-full flex-col border border-border bg-background transition-colors hover:border-primary">
-            <div className="flex flex-1 flex-col border-t-2 border-primary p-5">
+            <div className="aspect-[16/10] overflow-hidden"><img src={i.image} alt={i.alt} width={1600} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+            <div className="flex flex-1 flex-col p-5">
               <h4 className="font-display text-base font-bold leading-snug">{i.name}</h4>
-              <p className="mt-2 text-sm leading-5 text-muted-foreground">{i.detail ? i.summary : '\u00a0'}</p>
+              {i.detail && <p className="mt-2 text-sm leading-5 text-muted-foreground">{i.summary}</p>}
               <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-bold uppercase tracking-wide text-construction">Découvrir <ArrowUpRight className="size-3.5" /></span>
             </div>
           </Link>)}
