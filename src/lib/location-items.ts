@@ -43,7 +43,7 @@ export const rentalItems: RentalItem[] = rentalCatalog.flatMap(c => c.items.map(
     slug, familySlug: page.slug, familyShort: page.short, familyN: c.n, name, subject, detail,
     image: familyImages[c.n - 1]!, alt: `${name} à Abidjan : ${page.short.toLowerCase()} pour chantiers`,
     title, metaDescription,
-    summary: detail ? `${cap(detail)}. Pour toute demande de prix, contactez-nous.` : `Matériel de la famille « ${page.short} », disponible à Abidjan. Pour toute demande de prix, contactez-nous.`,
+    summary: detail ? `${cap(detail)}.` : `${page.short}.`,
   };
 }));
 

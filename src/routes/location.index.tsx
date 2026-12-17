@@ -74,44 +74,60 @@ function Location() {
       </div>
     </section>
 
-    <section className="section-pad"><div className="site-container grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:gap-20">
-      <div className="min-w-0">
-        <h2 className="section-title">Le matériel disponible à la location</h2>
-        <p className="mt-6 text-lg leading-8 text-muted-foreground">ENCACI propose la location de matériel et d’outillage de chantier à Abidjan et partout en Côte d’Ivoire, pour les particuliers, les entreprises et les professionnels du bâtiment et des travaux publics.</p>
-        <p className="mt-4 rounded-none border-l-2 border-primary bg-secondary p-5 text-lg font-bold">{PRICE_NOTE}</p>
-        <nav aria-label="Familles de matériel" className="mt-8"><ul className="flex flex-wrap gap-3">{rentalCatalog.map(c => <li key={c.n}><Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="block border border-border bg-secondary px-4 py-2 text-sm font-semibold hover:border-primary">{c.n}. {c.title}</Link></li>)}</ul></nav>
+    <section className="border-b border-border bg-secondary"><div className="site-container grid gap-6 py-8 sm:grid-cols-3">
+      {[[String(total), 'équipements à la location'], ['14', 'familles de matériel'], ['Abidjan', 'et toute la Côte d’Ivoire']].map(([v, l]) => <div key={l} className="border-l-2 border-primary pl-5"><p className="font-display text-3xl font-bold">{v}</p><p className="mt-1 text-sm text-muted-foreground">{l}</p></div>)}
+    </div></section>
 
-        {rentalCatalog.map(c => <section key={c.n} id={`famille-${c.n}`} className="mt-12 scroll-mt-28">
-          <h2 className="font-display text-3xl font-bold"><Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="hover:text-construction">{c.n}. {c.title}</Link></h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {rentalItems.filter(i => i.familyN === c.n).map(i => <Link key={i.slug} to="/location/$slug/$item" params={{ slug: i.familySlug, item: i.slug }} className="group flex h-full flex-col border border-border bg-background">
-              <div className="aspect-[4/3] overflow-hidden"><img src={i.image} alt={i.alt} width={1600} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="font-display text-xl font-bold">{i.name}</h3>
-                <p className="mt-2 text-xs font-bold uppercase tracking-wide text-construction">{i.familyShort}</p>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{i.summary}</p>
-                <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold uppercase tracking-wide text-construction">Découvrir cette location <ArrowUpRight className="size-4" /></span>
-              </div>
-            </Link>)}
+    <section className="section-pad"><div className="site-container">
+      <p className="text-xs font-bold uppercase tracking-[0.23em] text-construction">Catalogue</p>
+      <h2 className="section-title mt-3">Choisissez une famille de matériel</h2>
+      <p className="mt-5 max-w-3xl text-lg leading-8 text-muted-foreground">ENCACI propose la location de matériel et d’outillage de chantier à Abidjan et partout en Côte d’Ivoire, pour les particuliers, les entreprises et les professionnels du bâtiment et des travaux publics.</p>
+      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {rentalCatalog.map(c => { const page = rentalPages[c.n - 1]!; const first = rentalItems.find(i => i.familyN === c.n)!; return <Link key={c.n} to="/location/$slug" params={{ slug: page.slug }} className="group flex h-full flex-col border border-border bg-background">
+          <div className="aspect-[16/10] overflow-hidden"><img src={first.image} alt={`${page.short} : matériel de location à Abidjan`} width={1600} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
+          <div className="flex flex-1 flex-col p-6">
+            <p className="text-xs font-bold uppercase tracking-wide text-construction">{String(c.n).padStart(2, '0')} · {c.items.length} équipements</p>
+            <h3 className="mt-2 font-display text-xl font-bold">{page.short}</h3>
+            <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-foreground">{page.intro}</p>
+            <span className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-bold uppercase tracking-wide text-construction">Voir la famille <ArrowUpRight className="size-4" /></span>
           </div>
-          <p className="mt-5 text-sm"><Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="inline-flex items-center gap-2 font-bold text-construction hover:underline">Voir la page {c.title.toLowerCase()} <ArrowUpRight className="size-4" /></Link></p>
-        </section>)}
-
-        <p className="mt-12 border-l-2 border-primary bg-secondary p-5 text-lg font-bold">{PRICE_NOTE}</p>
-
-        <h2 className="mt-12 font-display text-3xl font-bold">Location de matériel à Abidjan : vos questions fréquentes</h2>
-        <div className="mt-6 divide-y divide-border border-y border-border">
-          {faq.map(([q, a]) => <section key={q} className="py-6"><h3 className="font-display text-lg font-bold">{q}</h3><p className="mt-3 leading-7 text-muted-foreground">{a}</p></section>)}
-        </div>
+        </Link>; })}
       </div>
-      <aside className="h-fit bg-ink p-8 text-inverse lg:sticky lg:top-28">
-        <h2 className="font-display text-2xl font-bold">Besoin de matériel ?</h2>
-        <ul className="mt-6 space-y-4 text-sm text-inverse-muted">
-          {['Conseil sur le matériel adapté', 'Livraison sur chantier sur demande', 'Intervention à Abidjan et en Côte d’Ivoire', PRICE_NOTE].map(t => <li key={t} className="flex gap-3"><Check className="size-5 shrink-0 text-highlight" />{t}</li>)}
-        </ul>
-        <Button asChild className="mt-8 h-12 w-full rounded-none bg-primary font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/contacts">Demander un prix <ArrowUpRight /></Link></Button>
-        <a href="tel:+2250757596805" className="mt-4 flex items-center justify-center gap-2 text-sm font-bold text-inverse hover:underline"><Phone className="size-4" />07 57 59 68 05</a>
-      </aside>
+    </div></section>
+
+    <section className="bg-ink py-12 text-inverse"><div className="site-container flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+      <div><h2 className="font-display text-2xl font-bold md:text-3xl">Une question sur nos tarifs ?</h2><p className="mt-2 text-lg text-inverse/90">{PRICE_NOTE}</p></div>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Button asChild className="h-12 rounded-none bg-primary font-bold uppercase text-primary-foreground hover:bg-primary/90"><Link to="/contacts">Demander un prix <ArrowUpRight /></Link></Button>
+        <Button asChild variant="outline" className="h-12 rounded-none border-inverse/60 bg-transparent font-bold uppercase text-inverse hover:bg-inverse/10 hover:text-inverse"><a href="tel:+2250757596805"><Phone className="size-4" />07 57 59 68 05</a></Button>
+      </div>
+    </div></section>
+
+    <section className="section-pad pt-0 md:pt-0"><div className="site-container">
+      <h2 className="section-title">Tout le matériel, famille par famille</h2>
+      <nav aria-label="Familles de matériel" className="mt-6"><ul className="flex flex-wrap gap-2">{rentalCatalog.map(c => <li key={c.n}><a href={`#famille-${c.n}`} className="block border border-border bg-secondary px-3 py-1.5 text-xs font-semibold hover:border-primary">{c.n}. {rentalPages[c.n - 1]!.short}</a></li>)}</ul></nav>
+      {rentalCatalog.map(c => <section key={c.n} id={`famille-${c.n}`} className="mt-14 scroll-mt-28">
+        <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-primary pb-3">
+          <h3 className="font-display text-2xl font-bold md:text-3xl">{c.n}. {c.title}</h3>
+          <Link to="/location/$slug" params={{ slug: rentalPages[c.n - 1]!.slug }} className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-construction hover:underline">Voir la famille <ArrowUpRight className="size-4" /></Link>
+        </div>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {rentalItems.filter(i => i.familyN === c.n).map(i => <Link key={i.slug} to="/location/$slug/$item" params={{ slug: i.familySlug, item: i.slug }} className="group flex h-full flex-col border border-border bg-background transition-colors hover:border-primary">
+            <div className="flex flex-1 flex-col border-t-2 border-primary p-5">
+              <h4 className="font-display text-base font-bold leading-snug">{i.name}</h4>
+              <p className="mt-2 text-sm leading-5 text-muted-foreground">{i.detail ? i.summary : '\u00a0'}</p>
+              <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-bold uppercase tracking-wide text-construction">Découvrir <ArrowUpRight className="size-3.5" /></span>
+            </div>
+          </Link>)}
+        </div>
+      </section>)}
+    </div></section>
+
+    <section className="section-pad bg-secondary"><div className="site-container max-w-4xl">
+      <h2 className="section-title">Location de matériel à Abidjan : vos questions fréquentes</h2>
+      <div className="mt-8 divide-y divide-border border-y border-border bg-background px-6">
+        {faq.map(([q, a]) => <section key={q} className="py-6"><h3 className="font-display text-lg font-bold">{q}</h3><p className="mt-3 leading-7 text-muted-foreground">{a}</p></section>)}
+      </div>
     </div></section>
     <ContactBand />
   </main>;
