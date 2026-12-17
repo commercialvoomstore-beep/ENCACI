@@ -66,9 +66,12 @@ export const rentalItems: RentalItem[] = rentalCatalog.flatMap(c => c.items.map(
   const withCity = `${name} à Abidjan | ENCACI`;
   const title = withCity.length <= 60 ? withCity : `${name} | ENCACI`.length <= 60 ? `${name} | ENCACI` : name.slice(0, 60);
   const extra = detail ? ` (${detail})` : '';
-  let metaDescription = `${name}${extra} à Abidjan et en Côte d’Ivoire. Pour toute demande de prix, contactez-nous. ENCACI.`;
-  if (metaDescription.length > 160) metaDescription = `${name} à Abidjan et en Côte d’Ivoire. Pour toute demande de prix, contactez-nous. ENCACI.`;
-  if (metaDescription.length > 160) metaDescription = `${name} à Abidjan. Pour toute demande de prix, contactez-nous.`;
+  const lead = use.replace(/\.$/, '');
+  const first = lead.split(/,| et /)[0]!;
+  const tails = [' Pour toute demande de prix, contactez-nous !', ' Demandez votre prix dès maintenant !', ' Contactez-nous !'];
+  let metaDescription = '';
+  for (const t of tails) { if (`${lead}.${t}`.length <= 160) { metaDescription = `${lead}.${t}`; break; } }
+  if (!metaDescription) metaDescription = `${first}. Pour toute demande de prix, contactez-nous !`;
   return {
     slug, familySlug: page.slug, familyShort: page.short, familyN: c.n, name, subject, detail,
     image: itemImages[`${page.slug}/${slug}`]?.src ?? familyImages[c.n - 1]!, alt: itemImages[`${page.slug}/${slug}`]?.alt ?? `${name} à Abidjan : ${page.short.toLowerCase()} pour chantiers`,
