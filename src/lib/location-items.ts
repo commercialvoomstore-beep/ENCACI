@@ -21,9 +21,11 @@ import pelleImg from '@/assets/location-pelle-hydraulique.jpg';
 import miniPelleImg from '@/assets/location-mini-pelle.jpg';
 import tractopelleImg from '@/assets/location-tractopelle.jpg';
 import chargeusePneusImg from '@/assets/location-chargeuse-pneus.jpg';
+import niveleuseImg from '@/assets/location-niveleuse.jpg';
 
 // Photos propres à un équipement (clé : famille/équipement).
 const itemImages: Record<string, { src: string; alt: string }> = {
+  'engins-terrassement/niveleuse': { src: niveleuseImg, alt: 'Niveleuse jaune et noire avec lame, disponible à la location pour préparer une plateforme à Abidjan' },
   'engins-terrassement/chargeuse-sur-pneus': { src: chargeusePneusImg, alt: 'Engins de chantier sur pneus avec fourches, disponibles à la location pour un chantier à Abidjan' },
   'engins-terrassement/tractopelle': { src: tractopelleImg, alt: 'Tractopelle jaune avec chargeur frontal et pelle arrière, disponible à la location pour un chantier à Abidjan' },
   'engins-terrassement/mini-pelle': { src: miniPelleImg, alt: 'Mini-pelle jaune sur chenilles avec lame et godets, prête à la location pour un chantier à Abidjan' },
