@@ -20,9 +20,11 @@ import chargeuseImg from '@/assets/location-chargeuse.jpg';
 import pelleImg from '@/assets/location-pelle-hydraulique.jpg';
 import miniPelleImg from '@/assets/location-mini-pelle.jpg';
 import tractopelleImg from '@/assets/location-tractopelle.jpg';
+import chargeusePneusImg from '@/assets/location-chargeuse-pneus.jpg';
 
 // Photos propres à un équipement (clé : famille/équipement).
 const itemImages: Record<string, { src: string; alt: string }> = {
+  'engins-terrassement/chargeuse-sur-pneus': { src: chargeusePneusImg, alt: 'Engins de chantier sur pneus avec fourches, disponibles à la location pour un chantier à Abidjan' },
   'engins-terrassement/tractopelle': { src: tractopelleImg, alt: 'Tractopelle jaune avec chargeur frontal et pelle arrière, disponible à la location pour un chantier à Abidjan' },
   'engins-terrassement/mini-pelle': { src: miniPelleImg, alt: 'Mini-pelle jaune sur chenilles avec lame et godets, prête à la location pour un chantier à Abidjan' },
   'engins-terrassement/pelle-hydraulique': { src: pelleImg, alt: 'Pelle hydraulique sur chenilles chargeant de la terre rouge dans une fouille sur un chantier à Abidjan' },
