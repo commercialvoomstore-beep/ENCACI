@@ -6,13 +6,13 @@ import { ZonesBlock } from '@/components/zones-block';
 import { rentalCatalog } from '@/lib/location-catalog';
 import { rentalPages } from '@/lib/location-pages';
 import { rentalItems } from '@/lib/location-items';
-import heroImg from '@/assets/ecaci-hero-slide-2.jpg';
+import heroImg from '@/assets/location-accueil.jpg';
 
 const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/location`;
 const TITLE = 'Location de matériel de chantier à Abidjan | ENCACI';
 const DESCRIPTION = 'Location de matériel de chantier à Abidjan et en Côte d’Ivoire : engins, échafaudages, grues, béton, coffrage, groupes électrogènes et outillage BTP. ENCACI.';
-const IMG_ALT = 'Matériel et engins de chantier disponibles à la location pour les chantiers de construction à Abidjan';
+const IMG_ALT = 'Foreuses sur chenilles et chargeuse de chantier, matériel de forage et de terrassement disponible à la location';
 const PRICE_NOTE = 'Pour toute demande de prix, contactez-nous.';
 const total = rentalCatalog.reduce((n, c) => n + c.items.length, 0);
 
@@ -62,7 +62,7 @@ export const Route = createFileRoute('/location/')({
 function Location() {
   return <main>
     <section className="relative flex min-h-[420px] items-end overflow-hidden bg-ink text-inverse md:min-h-[500px]">
-      <img src={heroImg} alt={IMG_ALT} width={1600} height={900} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={heroImg} alt={IMG_ALT} width={1672} height={941} loading="eager" decoding="async" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-hero-shade" />
       <div className="site-container relative z-10 w-full py-14 md:py-20">
         <p className="text-xs font-bold uppercase tracking-[0.23em] text-highlight">Location / ENCACI</p>
