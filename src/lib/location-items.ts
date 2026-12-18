@@ -53,6 +53,11 @@ const itemImages: Record<string, { src: string; alt: string }> = {
   'engins-terrassement/bulldozer': { src: chargeuseImg, alt: 'Engin de terrassement jaune sur un terrain de chantier à Abidjan, disponible à la location avec bulldozer' },
 };
 
+const metaOverrides: Record<string, { title: string; description: string }> = {
+  'transport-logistique-chantier/camion': { title: 'Location de camion à Abidjan : demandez votre prix', description: 'Benne, plateau ou citerne, avec ou sans chauffeur : le bon camion pour votre chantier. Appelez-nous, demandez votre prix dès maintenant !' },
+  'transport-logistique-chantier/camion-grue': { title: 'Location de camion-grue à Abidjan : prix sur demande', description: 'Chargez et déchargez sans engin de levage séparé : camion à bras de grue disponible. Appelez-nous, demandez votre prix dès maintenant !' },
+};
+
 const familyImages: string[] = [terrassier, paveur, extVrd, structure, echafaudage, betonnier, coffreur, maconnerie, electricite, plomberie, geometre, soudeur, peinture, technical];
 
 export type RentalItem = {
@@ -82,10 +87,11 @@ export const rentalItems: RentalItem[] = rentalCatalog.flatMap(c => c.items.map(
   let metaDescription = '';
   for (const t of tails) { if (`${lead}.${t}`.length <= 160) { metaDescription = `${lead}.${t}`; break; } }
   if (!metaDescription) metaDescription = `${first}. Pour toute demande de prix, contactez-nous !`;
+  const o = metaOverrides[`${page.slug}/${slug}`];
   return {
     slug, familySlug: page.slug, familyShort: page.short, familyN: c.n, name, subject, detail,
     image: itemImages[`${page.slug}/${slug}`]?.src ?? familyImages[c.n - 1]!, alt: itemImages[`${page.slug}/${slug}`]?.alt ?? `${name} à Abidjan : ${page.short.toLowerCase()} pour chantiers`,
-    title, metaDescription, use, check,
+    title: o?.title ?? title, metaDescription: o?.description ?? metaDescription, use, check,
     summary: detail ? `${cap(detail)}.` : `${page.short}.`,
   };
 }));
