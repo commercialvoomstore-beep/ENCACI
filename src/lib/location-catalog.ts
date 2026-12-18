@@ -94,12 +94,20 @@ export const rentalCatalog: RentalCategory[] = [
   "title": "Transport et logistique de chantier",
   "items": [
    [
+    "Location de camion",
+    "benne, plateau, citerne, avec ou sans chauffeur"
+   ],
+   [
     "Location de camion-benne",
     "3,5 T, 6x4, 8x4, semi-remorque"
    ],
    [
     "Location de camion-plateau",
     "avec ou sans grue auxiliaire / bras de grue"
+   ],
+   [
+    "Location de camion-grue",
+    "camion à bras de grue pour charger et décharger"
    ],
    [
     "Location de camion-citerne à eau",
