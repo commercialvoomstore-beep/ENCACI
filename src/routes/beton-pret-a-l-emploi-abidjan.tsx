@@ -6,7 +6,7 @@ import betonImg from '@/assets/beton-pret-a-l-emploi.jpg';
 
 const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/beton-pret-a-l-emploi-abidjan`;
-const TITLE = 'Béton Prêt à l’Emploi à Abidjan Livré sous 24h | ENCACI';
+const TITLE = 'Béton prêt à l’emploi à Abidjan : devis rapide';
 const DESCRIPTION = 'Dalle, fondation, poteaux : un béton bien dosé et contrôlé, livré sur votre chantier. Appelez-nous, demandez votre devis gratuit !';
 const IMG_ALT = 'Béton prêt à l’emploi coulé par la goulotte d’un camion malaxeur sur un chantier à Abidjan';
 

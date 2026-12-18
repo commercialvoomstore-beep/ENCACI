@@ -7,7 +7,7 @@ const SITE_URL = 'https://www.encaci.ci';
 const LIST_URL = `${SITE_URL}/services`;
 
 export const Route = createFileRoute('/services/')({ head: () => ({ meta: [
-  { title: 'Nos services — ENCACI Abidjan et Côte d’Ivoire' }, { name: 'description', content: `${serviceCount} prestations, des études aux finitions et à l’entretien : trouvez celle qu’il vous faut. Appelez-nous, demandez votre devis !` },
+  { title: 'Nos services de construction à Abidjan : devis rapide' }, { name: 'description', content: `${serviceCount} prestations, des études aux finitions et à l’entretien : trouvez celle qu’il vous faut. Appelez-nous, demandez votre devis !` },
   { property: 'og:title', content: 'Nos services — ENCACI Abidjan et Côte d’Ivoire' }, { property: 'og:description', content: 'Études, gros œuvre, second œuvre, finitions et extérieur à Abidjan et partout en Côte d’Ivoire.' }, { property: 'og:url', content: LIST_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
 ], links: [{ rel: 'canonical', href: LIST_URL }], scripts: [{
   type: 'application/ld+json',

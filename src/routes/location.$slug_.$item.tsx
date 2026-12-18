@@ -1,3 +1,4 @@
+import { actionTitle, DEVIS, PRIX } from '@/lib/seo';
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,7 @@ export const Route = createFileRoute('/location/$slug_/$item')({
     const faq = faqFor(i);
     return {
       meta: [
-        { title: i.title }, { name: 'description', content: i.metaDescription },
+        { title: actionTitle(i.title, PRIX) }, { name: 'description', content: i.metaDescription },
         { property: 'og:title', content: i.title }, { property: 'og:description', content: i.metaDescription },
         { property: 'og:url', content: url }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' },
         { property: 'og:image', content: `${SITE_URL}${i.image}` }, { property: 'og:image:alt', content: i.alt },

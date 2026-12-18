@@ -1,3 +1,4 @@
+import { actionTitle, DEVIS, PRIX } from '@/lib/seo';
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -19,7 +20,7 @@ export const Route = createFileRoute('/location/$slug')({
     const items = rentalCatalog.find(c => c.n === p.n)!.items;
     return {
       meta: [
-        { title: p.t }, { name: 'description', content: p.m },
+        { title: actionTitle(p.t, PRIX) }, { name: 'description', content: p.m },
         { property: 'og:title', content: p.t }, { property: 'og:description', content: p.m },
         { property: 'og:url', content: url }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' },
         { property: 'og:image', content: `${SITE_URL}${heroImg}` }, { name: 'twitter:card', content: 'summary_large_image' },

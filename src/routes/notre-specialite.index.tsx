@@ -8,7 +8,7 @@ const SITE_URL = 'https://www.encaci.ci';
 const LIST_URL = `${SITE_URL}/notre-specialite`;
 
 export const Route = createFileRoute('/notre-specialite/')({ head: () => ({ meta: [
-  { title: 'Spécialités du bâtiment à Abidjan | ENCACI' }, { name: 'description', content: 'Maçon, électricien, plombier, frigoriste, terrassier, paysagiste, chef de chantier : 81 métiers à votre service. Appelez-nous, demandez votre devis !' },
+  { title: '81 métiers du bâtiment à Abidjan : devis rapide' }, { name: 'description', content: 'Maçon, électricien, plombier, frigoriste, terrassier, paysagiste, chef de chantier : 81 métiers à votre service. Appelez-nous, demandez votre devis !' },
   { property: 'og:title', content: 'Spécialités du bâtiment à Abidjan | ENCACI' }, { property: 'og:description', content: '81 métiers du bâtiment à Abidjan : maçon, électricien, plombier, frigoriste, terrassier, paysagiste, pisciniste, chef de chantier. Devis ENCACI partout en Côte d’Ivoire.' },
   { property: 'og:url', content: LIST_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
 ], links: [{ rel: 'canonical', href: LIST_URL }], scripts: [{

@@ -36,7 +36,7 @@ const homeFaq = [
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
-    { title: "Entreprise de construction et d'aménagement à Abidjan" },
+    { title: 'Entreprise de construction à Abidjan : devis rapide' },
     { name: 'description', content: 'Maçonnerie, plomberie, électricité, carrelage, menuiserie : confiez votre chantier à des équipes qualifiées. Appelez-nous, demandez votre devis !' },
     { property: 'og:title', content: "Entreprise de construction et d'aménagement à Abidjan" },
     { property: 'og:description', content: 'Maçonnerie, plomberie, électricité, carrelage, menuiserie : confiez votre chantier à des équipes qualifiées. Appelez-nous, demandez votre devis !' },

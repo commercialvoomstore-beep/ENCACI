@@ -1,3 +1,4 @@
+import { actionTitle, DEVIS, PRIX } from '@/lib/seo';
 import { createFileRoute, Link, notFound, redirect } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -27,7 +28,7 @@ export const Route = createFileRoute('/services/$id/')({
   head: ({ loaderData }) => {
     const s = loaderData ? services[loaderData.index] : undefined;
     if (!s) return { meta: [{ title: 'Service introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
-    const title = `${s.title} — ENCACI Abidjan et Côte d’Ivoire`;
+    const title = actionTitle(`${s.title} à Abidjan`);
     const description = domainMeta[s.id] ?? `${s.intro} Demandez votre devis !`;
     const url = `${SITE_URL}/services/${s.id}`;
     return { meta: [

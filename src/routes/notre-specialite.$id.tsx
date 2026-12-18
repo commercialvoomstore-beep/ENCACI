@@ -1,3 +1,4 @@
+import { actionTitle, DEVIS, PRIX } from '@/lib/seo';
 import { createFileRoute, Link, notFound } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -57,7 +58,7 @@ export const Route = createFileRoute('/notre-specialite/$id')({
     if (!s) return { meta: [{ title: 'Métier introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
     const content = specialtyContent[s.id];
     const meta = specialtyMeta[s.id];
-    const title = meta?.title ?? (content ? `${content.h1}, Côte d’Ivoire | ENCACI` : `${s.metaTitle} | ENCACI`);
+    const title = actionTitle(meta?.title ?? (content ? `${content.h1}, Côte d’Ivoire` : s.metaTitle));
     const description = `${s.summary} Appelez-nous, demandez votre devis !`;
     const pageOrigin = SITE_URL;
     const url = `${pageOrigin}/notre-specialite/${s.id}`;

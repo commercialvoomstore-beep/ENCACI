@@ -7,7 +7,7 @@ import technicalImg from '@/assets/ecaci-technical.jpg';
 
 const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/electricien-abidjan`;
-const TITLE = 'Électricien à Abidjan - Côte d’Ivoire | ENCACI';
+const TITLE = 'Électricien à Abidjan : devis rapide';
 const DESCRIPTION = 'Installation neuve, rénovation, tableau, mise à la terre, éclairage, climatisation : villas, immeubles, bureaux. Appelez-nous, demandez votre devis !';
 
 const interventions: [string, string][] = [

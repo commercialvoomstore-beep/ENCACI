@@ -1,3 +1,4 @@
+import { actionTitle, DEVIS, PRIX } from '@/lib/seo';
 import { createFileRoute, Link, notFound, redirect } from '@tanstack/react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Phone } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -37,7 +38,7 @@ export const Route = createFileRoute('/services/$id/$itemId')({
     if (!service || !item) return { meta: [{ title: 'Prestation introuvable — ENCACI' }, { name: 'robots', content: 'noindex' }] };
     const enrichment = getEnrichment(service.id, item.id);
     const faq = getFaq(service.id, item.id);
-    const title = enrichment?.seoTitle ?? `${item.title} à Abidjan — ENCACI`;
+    const title = actionTitle(enrichment?.seoTitle ?? `${item.title} à Abidjan`);
     const description = `${item.detail} Appelez-nous, demandez votre devis !`;
     const url = `${SITE_URL}/services/${service.id}/${item.id}`;
     return { meta: [

@@ -6,7 +6,7 @@ const SITE_URL = 'https://www.encaci.ci';
 const PAGE_URL = `${SITE_URL}/qui-sommes-nous`;
 
 export const Route = createFileRoute('/qui-sommes-nous')({ head: () => ({ meta: [
-  { title: 'Qui sommes-nous ? — ENCACI, Entreprise de Construction et d’Aménagement en Côte d’Ivoire' }, { name: 'description', content: 'Découvrez notre équipe, notre méthode et nos engagements, de la conception aux finitions. Appelez-nous ou passez nous voir à Angré Star 14 !' },
+  { title: 'Découvrez ENCACI, entreprise de construction à Abidjan' }, { name: 'description', content: 'Découvrez notre équipe, notre méthode et nos engagements, de la conception aux finitions. Appelez-nous ou passez nous voir à Angré Star 14 !' },
   { property: 'og:title', content: 'Qui sommes-nous ? — ENCACI, Entreprise de Construction et d’Aménagement en Côte d’Ivoire' }, { property: 'og:description', content: 'De la conception aux finitions, ENCACI intervient à Abidjan et partout en Côte d’Ivoire.' }, { property: 'og:url', content: PAGE_URL }, { property: 'og:type', content: 'website' }, { property: 'og:locale', content: 'fr_CI' }, { name: 'twitter:card', content: 'summary_large_image' },
 ], links: [{ rel: 'canonical', href: PAGE_URL }], scripts: [{
   type: 'application/ld+json',
