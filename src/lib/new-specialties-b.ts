@@ -1,24 +1,24 @@
 import type { TradeDef } from './new-specialties-types';
-import marbreImg from '@/assets/specialty-marbre-granit.jpg';
-import parqueteurImg from '@/assets/specialty-parqueteur.jpg';
-import interior from '@/assets/ecaci-interior.jpg';
-import study from '@/assets/ecaci-study.jpg';
-import structure from '@/assets/ecaci-structure.jpg';
-import hero from '@/assets/hero-ecaci.jpg';
-import slide3 from '@/assets/ecaci-hero-slide-3.jpg';
-import extVrd from '@/assets/exterieur-vrd-service.png';
-import vitrerie from '@/assets/vitrerie-specialty.jpg';
-import ferronnerie from '@/assets/ferronnerie-specialty.png';
-import soudeurImg from '@/assets/specialty-soudeur-metallier.jpg';
-import portailImg from '@/assets/specialty-portail-automatique.jpg';
-import pavesImg from '@/assets/specialty-poseur-paves.jpg';
-import paysagisteImg from '@/assets/specialty-paysagiste.jpg';
-import piscinisteImg from '@/assets/specialty-pisciniste.jpg';
-import cuisinisteImg from '@/assets/specialty-cuisiniste-agenceur.jpg';
-import revetementsImg from '@/assets/specialty-revetements-sol.jpg';
-import geometreImg from '@/assets/specialty-geometre-topographe.jpg';
-import dessinateurImg from '@/assets/specialty-dessinateur-projeteur.jpg';
-import peinture from '@/assets/peinture-specialty.png';
+const marbreImg = '/assets/specialty-marbre-granit.jpg';
+const parqueteurImg = '/assets/specialty-parqueteur.jpg';
+const interior = '/assets/ecaci-interior.jpg';
+const study = '/assets/ecaci-study.jpg';
+const structure = '/assets/ecaci-structure.jpg';
+const hero = '/assets/hero-ecaci.jpg';
+const slide3 = '/assets/ecaci-hero-slide-3.jpg';
+const extVrd = '/assets/exterieur-vrd-service.png';
+const vitrerie = '/assets/vitrerie-specialty.jpg';
+const ferronnerie = '/assets/ferronnerie-specialty.png';
+const soudeurImg = '/assets/specialty-soudeur-metallier.jpg';
+const portailImg = '/assets/specialty-portail-automatique.jpg';
+const pavesImg = '/assets/specialty-poseur-paves.jpg';
+const paysagisteImg = '/assets/specialty-paysagiste.jpg';
+const piscinisteImg = '/assets/specialty-pisciniste.jpg';
+const cuisinisteImg = '/assets/specialty-cuisiniste-agenceur.jpg';
+const revetementsImg = '/assets/specialty-revetements-sol.jpg';
+const geometreImg = '/assets/specialty-geometre-topographe.jpg';
+const dessinateurImg = '/assets/specialty-dessinateur-projeteur.jpg';
+const peinture = '/assets/peinture-specialty.png';
 
 // Finitions, extérieur et études / conduite de chantier.
 export const newSpecialtiesB: TradeDef[] = [

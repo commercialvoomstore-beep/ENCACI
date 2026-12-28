@@ -1,24 +1,24 @@
 import type { TradeDef } from './new-specialties-types';
-import structure from '@/assets/ecaci-structure.jpg';
-import conducteurImg from '@/assets/specialty-conducteur-engins.jpg';
-import foreurImg from '@/assets/specialty-foreur-puisatier.jpg';
-import paveurVrdImg from '@/assets/specialty-paveur-vrd.jpg';
-import couvreurTolierImg from '@/assets/specialty-couvreur-tolier.jpg';
-import frigoristeImg from '@/assets/specialty-frigoriste-climaticien.jpg';
-import betonnierImg from '@/assets/specialty-betonnier.jpg';
-import solaireImg from '@/assets/specialty-installateur-solaire.jpg';
-import courantFaibleImg from '@/assets/specialty-courant-faible.jpg';
-import ventilationImg from '@/assets/specialty-ventilation.jpg';
-import alarmeImg from '@/assets/specialty-alarme-videosurveillance.jpg';
-import terrassierImg from '@/assets/specialty-terrassier.jpg';
-import technical from '@/assets/ecaci-technical.jpg';
-import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
-import extVrd from '@/assets/exterieur-vrd-service.png';
-import servicesComp from '@/assets/services-complementaires-service.png';
-import charpenterie from '@/assets/charpenterie-specialty.jpg';
-import etancheite from '@/assets/etancheite-specialty.jpg';
-import maconnerie from '@/assets/maconnerie-specialty.jpg';
-import plaquisterie from '@/assets/plaquisterie-specialty.jpg';
+const structure = '/assets/ecaci-structure.jpg';
+const conducteurImg = '/assets/specialty-conducteur-engins.jpg';
+const foreurImg = '/assets/specialty-foreur-puisatier.jpg';
+const paveurVrdImg = '/assets/specialty-paveur-vrd.jpg';
+const couvreurTolierImg = '/assets/specialty-couvreur-tolier.jpg';
+const frigoristeImg = '/assets/specialty-frigoriste-climaticien.jpg';
+const betonnierImg = '/assets/specialty-betonnier.jpg';
+const solaireImg = '/assets/specialty-installateur-solaire.jpg';
+const courantFaibleImg = '/assets/specialty-courant-faible.jpg';
+const ventilationImg = '/assets/specialty-ventilation.jpg';
+const alarmeImg = '/assets/specialty-alarme-videosurveillance.jpg';
+const terrassierImg = '/assets/specialty-terrassier.jpg';
+const technical = '/assets/ecaci-technical.jpg';
+const slide2 = '/assets/ecaci-hero-slide-2.jpg';
+const extVrd = '/assets/exterieur-vrd-service.png';
+const servicesComp = '/assets/services-complementaires-service.png';
+const charpenterie = '/assets/charpenterie-specialty.jpg';
+const etancheite = '/assets/etancheite-specialty.jpg';
+const maconnerie = '/assets/maconnerie-specialty.jpg';
+const plaquisterie = '/assets/plaquisterie-specialty.jpg';
 
 // Gros œuvre et second œuvre.
 export const newSpecialtiesA: TradeDef[] = [

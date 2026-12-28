@@ -1,11 +1,12 @@
-import { Link } from '@tanstack/react-router';
+'use client';
+import { Link } from '@/compat/link';
 import { ArrowDown, ArrowUp, ArrowUpRight, Menu, X, Phone, MapPin, Mail, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { images, offices, services } from '@/lib/site-data';
 import { whatsappUrl } from '@/lib/contact-links';
-import headerLogo from '@/assets/encaci-logo-header.png';
-import footerLogo from '@/assets/encaci-white.png';
+const headerLogo = '/assets/encaci-logo-header.png';
+const footerLogo = '/assets/encaci-white.png';
 
 const links = [
   { to: '/', label: 'Accueil' },
