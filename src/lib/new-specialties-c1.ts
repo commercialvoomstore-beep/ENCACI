@@ -1,16 +1,16 @@
 import type { TradeDef } from './new-specialties-types';
-import structure from '@/assets/ecaci-structure.jpg';
-import technical from '@/assets/ecaci-technical.jpg';
-import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
-import echafImg from '@/assets/location-echafaudage.jpg';
-import slide3 from '@/assets/ecaci-hero-slide-3.jpg';
-import extVrd from '@/assets/exterieur-vrd-service.png';
-import charpenterie from '@/assets/charpenterie-specialty.jpg';
-import etancheite from '@/assets/etancheite-specialty.jpg';
-import maconnerie from '@/assets/maconnerie-specialty.jpg';
-import ferronnerieImg from '@/assets/specialty-ferronnier.jpg';
-import portailImg from '@/assets/specialty-portail-automatique.jpg';
-import plomberie from '@/assets/plomberie-specialty.jpg';
+const structure = '/assets/ecaci-structure.jpg';
+const technical = '/assets/ecaci-technical.jpg';
+const slide2 = '/assets/ecaci-hero-slide-2.jpg';
+const echafImg = '/assets/location-echafaudage.jpg';
+const slide3 = '/assets/ecaci-hero-slide-3.jpg';
+const extVrd = '/assets/exterieur-vrd-service.png';
+const charpenterie = '/assets/charpenterie-specialty.jpg';
+const etancheite = '/assets/etancheite-specialty.jpg';
+const maconnerie = '/assets/maconnerie-specialty.jpg';
+const ferronnerieImg = '/assets/specialty-ferronnier.jpg';
+const portailImg = '/assets/specialty-portail-automatique.jpg';
+const plomberie = '/assets/plomberie-specialty.jpg';
 
 // Gros œuvre (démolition, échafaudage, levage, pierre, construction métallique) et premiers métiers du second œuvre.
 export const newSpecialtiesC1: TradeDef[] = [

@@ -20,3 +20,5 @@
 - Keep supplied long-form specialty copy in `src/lib/specialty-content.ts` and render each entry conditionally in the shared specialty route; this enriches individual trades without changing sibling pages.
 - Pages flagged as not indexed get unique long-form content (method steps, Abidjan context, extra FAQ) in `src/lib/deep-content.ts`, rendered by the shared service routes with FAQPage and BreadcrumbList JSON-LD; this differentiates pages built from the shared template.
 - New trade pages (67 building trades beyond the first 14) live in `src/lib/new-specialties-{a,b,c1,c2,c3,c4}.ts` as compact definitions, expanded by `src/lib/new-specialties.ts` into specialty list entries, rich content, meta and internal links; reuse existing local images with unique alt text.
+
+- Branche `claude/nextjs-coolify` : version Next.js 16 (App Router) du site pour Coolify ; les routes TanStack deviennent des vues (`src/views`) rendues par `src/app/**/page.tsx` via `src/compat`, les images sont servies depuis `public/assets`. `main` reste la version TanStack Start synchronisée avec Lovable : ne pas fusionner cette branche dans `main`.

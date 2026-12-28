@@ -1,26 +1,35 @@
-# ENCACI
+# ENCACI — site web (Next.js)
 
-creer l'application qui soit pareil que le site : https://www.h-btp.com
+Site de l'entreprise de construction ENCACI (Abidjan, Côte d'Ivoire), `https://www.encaci.ci`.
+Cette branche (`claude/nextjs-coolify`) est la version **Next.js 16 (App Router)** du site, prévue pour être
+déployée avec **Coolify** sur un VPS Hostinger. Le contenu, les URL, les meta et les données structurées
+sont identiques à la version TanStack Start de `main`.
 
-This project was built with [Lovable](https://lovable.dev).
+## Développement
 
-**Live app**: https://www.encaci.ci
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ff4409f6-92fe-4ecb-b413-7c6bd6dfcb85).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # build de production (282 pages statiques + API contact)
+npm start        # serveur de production
 ```
+
+## Architecture
+
+- `src/app/` : routes Next.js. Chaque `page.tsx` délègue à une vue de `src/views/`.
+- `src/views/` : contenu de chaque page (head SEO + JSON-LD + composant), repris du site d'origine.
+- `src/compat/` : petite couche qui garde l'API `createFileRoute` / `Link` des vues (chargeur, `head`, liens avec `params`).
+- `src/lib/` : données du site (services, métiers, location, SEO).
+- `public/assets/` : images locales (servies en `/assets/…`, cache longue durée).
+- `src/app/api/contact/route.ts` : envoi du formulaire de contact via Resend.
+- Redirections (`next.config.mjs`) : anciennes URL `/services/amenagement-et-decoration` et `/services/amenagement-terrain-terrassement`.
+
+## Déploiement sur Coolify (VPS Hostinger)
+
+1. Dans Coolify : **New Resource → Application → Public/Private Repository**, choisir ce dépôt et la branche `claude/nextjs-coolify`.
+2. **Build Pack : Dockerfile** (le `Dockerfile` à la racine construit l'image « standalone »). Port exposé : `3000`.
+3. Variables d'environnement (onglet *Environment Variables*) :
+   - `RESEND_API_KEY` : clé Resend pour le formulaire de contact ;
+   - `RESEND_FROM_EMAIL` (facultatif) : expéditeur, par défaut `ENCACI <contact@encaci.ci>`.
+4. Domaine : `https://www.encaci.ci` dans l'onglet *Domains* (Coolify gère le certificat HTTPS). Pointer l'enregistrement DNS `A` du domaine vers l'IP du VPS.
+5. Activer le déploiement automatique (webhook GitHub) pour déployer à chaque push.

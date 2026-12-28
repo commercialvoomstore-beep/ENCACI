@@ -1,15 +1,15 @@
 import type { TradeDef } from './new-specialties-types';
-import interior from '@/assets/ecaci-interior.jpg';
-import structure from '@/assets/ecaci-structure.jpg';
-import slide2 from '@/assets/ecaci-hero-slide-2.jpg';
-import peinture from '@/assets/peinture-specialty.png';
-import carrelage from '@/assets/carrelage-specialty.jpg';
-import maconnerie from '@/assets/maconnerie-specialty.jpg';
-import charpenterie from '@/assets/charpenterie-specialty.jpg';
-import extVrd from '@/assets/exterieur-vrd-service.png';
-import servicesComp from '@/assets/services-complementaires-service.png';
-import soudeurImg from '@/assets/specialty-soudeur-metallier.jpg';
-import portailImg from '@/assets/specialty-portail-automatique.jpg';
+const interior = '/assets/ecaci-interior.jpg';
+const structure = '/assets/ecaci-structure.jpg';
+const slide2 = '/assets/ecaci-hero-slide-2.jpg';
+const peinture = '/assets/peinture-specialty.png';
+const carrelage = '/assets/carrelage-specialty.jpg';
+const maconnerie = '/assets/maconnerie-specialty.jpg';
+const charpenterie = '/assets/charpenterie-specialty.jpg';
+const extVrd = '/assets/exterieur-vrd-service.png';
+const servicesComp = '/assets/services-complementaires-service.png';
+const soudeurImg = '/assets/specialty-soudeur-metallier.jpg';
+const portailImg = '/assets/specialty-portail-automatique.jpg';
 
 // Finitions, rénovation, protection du bâtiment et clôtures.
 export const newSpecialtiesC3: TradeDef[] = [

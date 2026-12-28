@@ -1,14 +1,14 @@
 import type { TradeDef } from './new-specialties-types';
-import technical from '@/assets/ecaci-technical.jpg';
-import interior from '@/assets/ecaci-interior.jpg';
-import structure from '@/assets/ecaci-structure.jpg';
-import slide3 from '@/assets/ecaci-hero-slide-3.jpg';
-import electricite from '@/assets/electricite-specialty.jpg';
-import plomberie from '@/assets/plomberie-specialty.jpg';
-import platrerie from '@/assets/platrerie-specialty.png';
-import vitrerie from '@/assets/vitrerie-specialty.jpg';
-import plaquisterie from '@/assets/plaquisterie-specialty.jpg';
-import menuiserie from '@/assets/menuiserie-specialty.webp';
+const technical = '/assets/ecaci-technical.jpg';
+const interior = '/assets/ecaci-interior.jpg';
+const structure = '/assets/ecaci-structure.jpg';
+const slide3 = '/assets/ecaci-hero-slide-3.jpg';
+const electricite = '/assets/electricite-specialty.jpg';
+const plomberie = '/assets/plomberie-specialty.jpg';
+const platrerie = '/assets/platrerie-specialty.png';
+const vitrerie = '/assets/vitrerie-specialty.jpg';
+const plaquisterie = '/assets/plaquisterie-specialty.jpg';
+const menuiserie = '/assets/menuiserie-specialty.webp';
 
 // Installations techniques et agencement intérieur.
 export const newSpecialtiesC2: TradeDef[] = [

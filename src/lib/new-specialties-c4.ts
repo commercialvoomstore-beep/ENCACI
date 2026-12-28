@@ -1,12 +1,12 @@
 import type { TradeDef } from './new-specialties-types';
-import paysagiste from '@/assets/specialty-paysagiste.jpg';
-import extVrd from '@/assets/exterieur-vrd-service.png';
-import interior from '@/assets/ecaci-interior.jpg';
-import study from '@/assets/ecaci-study.jpg';
-import technical from '@/assets/ecaci-technical.jpg';
-import dessinateur from '@/assets/specialty-dessinateur-projeteur.jpg';
-import geometre from '@/assets/specialty-geometre-topographe.jpg';
-import slide3 from '@/assets/ecaci-hero-slide-3.jpg';
+const paysagiste = '/assets/specialty-paysagiste.jpg';
+const extVrd = '/assets/exterieur-vrd-service.png';
+const interior = '/assets/ecaci-interior.jpg';
+const study = '/assets/ecaci-study.jpg';
+const technical = '/assets/ecaci-technical.jpg';
+const dessinateur = '/assets/specialty-dessinateur-projeteur.jpg';
+const geometre = '/assets/specialty-geometre-topographe.jpg';
+const slide3 = '/assets/ecaci-hero-slide-3.jpg';
 
 // Aménagements extérieurs, conception et pilotage de projet.
 export const newSpecialtiesC4: TradeDef[] = [
