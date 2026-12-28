@@ -14,10 +14,7 @@ const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 async function sendContactEmail(data: z.infer<typeof contactSchema>) {
-    const apiKey = process.env['RESEND_API_KEY'];
-    if (!apiKey) throw new Error('RESEND_API_KEY manquante');
-
-    const from = process.env['RESEND_FROM_EMAIL'] ?? `ENCACI <${CONTACT_EMAIL}>`;
+    const sender = process.env['MS_SENDER'] ?? CONTACT_EMAIL;
     const fullName = `${data.nom} ${data.prenoms}`;
     const rows: [string, string][] = [
       ['Nom', fullName],
@@ -33,23 +30,45 @@ async function sendContactEmail(data: z.infer<typeof contactSchema>) {
 <h3 style="margin:24px 0 8px">Projet</h3>
 <p style="white-space:pre-wrap;margin:0">${escapeHtml(data.message)}</p>
 </div>`;
-    const text = `${rows.map(([k, v]) => `${k} : ${v}`).join('\n')}\n\n${data.message}`;
 
-    const response = await fetch('https://api.resend.com/emails', {
+    const tenant = process.env['MS_TENANT_ID'];
+    const clientId = process.env['MS_CLIENT_ID'];
+    const clientSecret = process.env['MS_CLIENT_SECRET'];
+    if (!tenant || !clientId || !clientSecret) throw new Error('Configuration Microsoft 365 manquante');
+
+    // Jeton d'application (client credentials) puis envoi par Microsoft Graph depuis la boîte ENCACI.
+    const tokenRes = await fetch(`https://login.microsoftonline.com/${encodeURIComponent(tenant)}/oauth2/v2.0/token`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: clientId,
+        client_secret: clientSecret,
+        scope: 'https://graph.microsoft.com/.default',
+        grant_type: 'client_credentials',
+      }),
+    });
+    if (!tokenRes.ok) {
+      console.error('Microsoft token error', tokenRes.status, await tokenRes.text());
+      throw new Error('Envoi impossible');
+    }
+    const { access_token: token } = (await tokenRes.json()) as { access_token: string };
+
+    const response = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(sender)}/sendMail`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from,
-        to: [CONTACT_EMAIL],
-        reply_to: data.email,
-        subject: `Demande de contact ENCACI : ${data.objet}`,
-        html,
-        text,
+        message: {
+          subject: `Demande de contact ENCACI : ${data.objet}`,
+          body: { contentType: 'HTML', content: html },
+          toRecipients: [{ emailAddress: { address: CONTACT_EMAIL } }],
+          replyTo: [{ emailAddress: { address: data.email, name: fullName } }],
+        },
+        saveToSentItems: true,
       }),
     });
 
     if (!response.ok) {
-      console.error('Resend error', response.status, await response.text());
+      console.error('Microsoft Graph error', response.status, await response.text());
       throw new Error('Envoi impossible');
     }
     return { ok: true as const };
